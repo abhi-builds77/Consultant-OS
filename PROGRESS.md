@@ -15,3 +15,14 @@ Pending at setup — implement, test, evaluate and document all three workflows.
 8. Added Compose health dependency order, persistent storage, CI and local fallback. Native stack up. Inner Docker needs the Cloud proxy CA, so retrying with a temporary BuildKit secret.
 
 9. Full public run on 12 December 2026 checked 1,560 URLs. 1,559 documents, 6,236 image references and 11,053 vectors. Rechecked the missing 800-essential-business-categories URL and confirmed HTTP 404. Decoded 23/23 sampled images. No paid vision analysis. All three Docker health checks passed with a session CA mounted for dependency installation. Local integration, 16 distinct tests, static checks, browser, restart and approval boundary checks passed. Baseline and final deterministic results retained. No live Claude measurements.
+
+10. Completed README, DESIGN, EVALS, AI_LOG, API and operating notes, demo timing and 36 technical review questions. The printable rendering is seven pages. Full-index replay passed 27/33 versus 32/33 for the excerpt knowledge tests. Confirmed the SDK migration to MCPServer and successfully negotiated both stdio servers. The live knowledge search tool returned the footer guide.
+
+11. Final local deployment serves all 1,559 indexed public articles on port 3000. Docker on temporary host ports passed all three health checks with eight demo emails and 30 excerpts. The full SQLite state and generated dependency folders are excluded from distribution.
+
+## Outstanding evidence and limits
+
+- No Anthropic API key or account-specific rates were supplied. Live text, vision, speed, cost, token usage and model comparisons remain unverified. Commands are in docs/OPERATIONS.md.
+- The one missing article returned 404. The separate image test verified decoding, not visual reasoning.
+- No external mail delivery, public repository publication or student submission was performed. The workspace is a trusted local prototype with one admin and simulated transport.
+- The student still needs genuine recorded meetings, complete Codex conversations, four additional real prompts, a human rejection, a face-led video and a live review. Actual commits were made during this session. No backdating.

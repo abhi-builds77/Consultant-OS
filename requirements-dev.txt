@@ -6,5 +6,5 @@ ruff
 mypy
 types-defusedxml
 playwright
-mcp
+mcp>=2.3,<3
 python-dotenv

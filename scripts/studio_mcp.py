@@ -3,10 +3,10 @@
 import os
 
 import httpx
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 from pydantic import BaseModel
 
-mcp = FastMCP("ConsultantOS projects")
+mcp = MCPServer("ConsultantOS projects")
 
 
 class Project(BaseModel):

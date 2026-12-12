@@ -3,9 +3,9 @@
 import os
 
 import httpx
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
-mcp = FastMCP("ConsultantOS")
+mcp = MCPServer("ConsultantOS")
 
 
 @mcp.tool()
