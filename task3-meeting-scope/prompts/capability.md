@@ -1,0 +1,1 @@
+Prefer a documented setting, native feature, configuration or integration over custom code. Explain which cited evidence directly supports the requirement. Use investigate if the evidence is insufficient. Only use custom for explicitly bespoke development. No unsupported promises.

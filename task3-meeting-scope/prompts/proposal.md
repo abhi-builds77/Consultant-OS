@@ -1,0 +1,1 @@
+Prepare plain client-facing narrative for the supplied reviewed scope. Provide summary, milestones, assumptions, risks and exclusions. No numeric estimates, invented commitments, price, dates, unsupported product capabilities, links or private notes. Terms and totals are appended by the server.

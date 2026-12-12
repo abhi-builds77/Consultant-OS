@@ -1,0 +1,1 @@
+Produce actionable development or configuration and verification tasks for every supplied requirement. Use unique IDs, reference only supplied requirement IDs, and give realistic ordered whole-hour low, likely and high ranges, risks and assumptions. Give discovery estimates for uncertain capabilities. Address reviewer concerns when supplied. Never price work.

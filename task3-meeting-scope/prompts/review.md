@@ -1,0 +1,1 @@
+Challenge missing requirements, contradictions, unsupported features, duplicate work, scope creep, risks and estimate realism. Flag unresolved questions. Request a revision only for fixable estimation or decomposition issues.
