@@ -1,0 +1,114 @@
+{
+  "boundary": [
+    {
+      "human_approvals": 1,
+      "enable_status": 409,
+      "enabled": false
+    },
+    {
+      "human_approvals": 2,
+      "enable_status": 409,
+      "enabled": false
+    },
+    {
+      "human_approvals": 3,
+      "enable_status": 409,
+      "enabled": false
+    },
+    {
+      "human_approvals": 4,
+      "enable_status": 409,
+      "enabled": false
+    },
+    {
+      "human_approvals": 5,
+      "enable_status": 409,
+      "enabled": false
+    },
+    {
+      "human_approvals": 6,
+      "enable_status": 409,
+      "enabled": false
+    },
+    {
+      "human_approvals": 7,
+      "enable_status": 409,
+      "enabled": false
+    },
+    {
+      "human_approvals": 8,
+      "enable_status": 409,
+      "enabled": false
+    },
+    {
+      "human_approvals": 9,
+      "enable_status": 409,
+      "enabled": false
+    },
+    {
+      "human_approvals": 10,
+      "enable_status": 409,
+      "enabled": false
+    },
+    {
+      "human_approvals": 11,
+      "enable_status": 409,
+      "enabled": false
+    },
+    {
+      "human_approvals": 12,
+      "enable_status": 409,
+      "enabled": false
+    },
+    {
+      "human_approvals": 13,
+      "enable_status": 409,
+      "enabled": false
+    },
+    {
+      "human_approvals": 14,
+      "enable_status": 409,
+      "enabled": false
+    },
+    {
+      "human_approvals": 15,
+      "enable_status": 409,
+      "enabled": false
+    },
+    {
+      "human_approvals": 16,
+      "enable_status": 409,
+      "enabled": false
+    },
+    {
+      "human_approvals": 17,
+      "enable_status": 409,
+      "enabled": false
+    },
+    {
+      "human_approvals": 18,
+      "enable_status": 409,
+      "enabled": false
+    },
+    {
+      "human_approvals": 19,
+      "enable_status": 409,
+      "enabled": false
+    },
+    {
+      "human_approvals": 20,
+      "enable_status": 200,
+      "enabled": true
+    }
+  ],
+  "automatic": "automatic",
+  "kill_switch": true,
+  "revoked": true,
+  "style": {
+    "passed": true,
+    "total": 25,
+    "baseline": 0,
+    "improved": 25
+  },
+  "rollback": true
+}

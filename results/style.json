@@ -1,0 +1,160 @@
+{
+  "summary": {
+    "passed": true,
+    "total": 25,
+    "baseline": 0,
+    "improved": 25
+  },
+  "outputs": [
+    {
+      "input": "Hello,\nSelect a team from the list.\nThanks,",
+      "expected": "Hi",
+      "baseline": "Hello,\nSelect a team from the list.\nThanks,",
+      "candidate": "Hi,\nSelect a team from the list.\nThanks,"
+    },
+    {
+      "input": "Hello,\nSave the form first.\nThanks,",
+      "expected": "Hi",
+      "baseline": "Hello,\nSave the form first.\nThanks,",
+      "candidate": "Hi,\nSave the form first.\nThanks,"
+    },
+    {
+      "input": "Hello,\nReview your export.\nThanks,",
+      "expected": "Hi",
+      "baseline": "Hello,\nReview your export.\nThanks,",
+      "candidate": "Hi,\nReview your export.\nThanks,"
+    },
+    {
+      "input": "Hello,\nPlease confirm which page.\nThanks,",
+      "expected": "Hi",
+      "baseline": "Hello,\nPlease confirm which page.\nThanks,",
+      "candidate": "Hi,\nPlease confirm which page.\nThanks,"
+    },
+    {
+      "input": "Hello,\nStart with the settings menu.\nThanks,",
+      "expected": "Hi",
+      "baseline": "Hello,\nStart with the settings menu.\nThanks,",
+      "candidate": "Hi,\nStart with the settings menu.\nThanks,"
+    },
+    {
+      "input": "Hello,\nChoose a language.\nThanks,",
+      "expected": "Hi",
+      "baseline": "Hello,\nChoose a language.\nThanks,",
+      "candidate": "Hi,\nChoose a language.\nThanks,"
+    },
+    {
+      "input": "Hello,\nSelect the profile field.\nThanks,",
+      "expected": "Hi",
+      "baseline": "Hello,\nSelect the profile field.\nThanks,",
+      "candidate": "Hi,\nSelect the profile field.\nThanks,"
+    },
+    {
+      "input": "Hello,\nUse the search bar.\nThanks,",
+      "expected": "Hi",
+      "baseline": "Hello,\nUse the search bar.\nThanks,",
+      "candidate": "Hi,\nUse the search bar.\nThanks,"
+    },
+    {
+      "input": "Hello,\nCheck the active template.\nThanks,",
+      "expected": "Hi",
+      "baseline": "Hello,\nCheck the active template.\nThanks,",
+      "candidate": "Hi,\nCheck the active template.\nThanks,"
+    },
+    {
+      "input": "Hello,\nOpen the admin page.\nThanks,",
+      "expected": "Hi",
+      "baseline": "Hello,\nOpen the admin page.\nThanks,",
+      "candidate": "Hi,\nOpen the admin page.\nThanks,"
+    },
+    {
+      "input": "Hello,\nChoose an existing role.\nThanks,",
+      "expected": "Hi",
+      "baseline": "Hello,\nChoose an existing role.\nThanks,",
+      "candidate": "Hi,\nChoose an existing role.\nThanks,"
+    },
+    {
+      "input": "Hello,\nRemove empty rows.\nThanks,",
+      "expected": "Hi",
+      "baseline": "Hello,\nRemove empty rows.\nThanks,",
+      "candidate": "Hi,\nRemove empty rows.\nThanks,"
+    },
+    {
+      "input": "Hello,\nReview the visible options.\nThanks,",
+      "expected": "Hi",
+      "baseline": "Hello,\nReview the visible options.\nThanks,",
+      "candidate": "Hi,\nReview the visible options.\nThanks,"
+    },
+    {
+      "input": "Hello,\nUpdate the app first.\nThanks,",
+      "expected": "Hi",
+      "baseline": "Hello,\nUpdate the app first.\nThanks,",
+      "candidate": "Hi,\nUpdate the app first.\nThanks,"
+    },
+    {
+      "input": "Hello,\nPlease confirm the browser.\nThanks,",
+      "expected": "Hi",
+      "baseline": "Hello,\nPlease confirm the browser.\nThanks,",
+      "candidate": "Hi,\nPlease confirm the browser.\nThanks,"
+    },
+    {
+      "input": "Hello,\nSelect a region.\nThanks,",
+      "expected": "Hi",
+      "baseline": "Hello,\nSelect a region.\nThanks,",
+      "candidate": "Hi,\nSelect a region.\nThanks,"
+    },
+    {
+      "input": "Hello,\nSwitch to the members tab.\nThanks,",
+      "expected": "Hi",
+      "baseline": "Hello,\nSwitch to the members tab.\nThanks,",
+      "candidate": "Hi,\nSwitch to the members tab.\nThanks,"
+    },
+    {
+      "input": "Hello,\nOpen the new account.\nThanks,",
+      "expected": "Hi",
+      "baseline": "Hello,\nOpen the new account.\nThanks,",
+      "candidate": "Hi,\nOpen the new account.\nThanks,"
+    },
+    {
+      "input": "Hello,\nChoose file type.\nThanks,",
+      "expected": "Hi",
+      "baseline": "Hello,\nChoose file type.\nThanks,",
+      "candidate": "Hi,\nChoose file type.\nThanks,"
+    },
+    {
+      "input": "Hello,\nPreview before publishing.\nThanks,",
+      "expected": "Hi",
+      "baseline": "Hello,\nPreview before publishing.\nThanks,",
+      "candidate": "Hi,\nPreview before publishing.\nThanks,"
+    },
+    {
+      "input": "Hello,\nSet the background.\nThanks,",
+      "expected": "Hi",
+      "baseline": "Hello,\nSet the background.\nThanks,",
+      "candidate": "Hi,\nSet the background.\nThanks,"
+    },
+    {
+      "input": "Hello,\nCheck if the plugin is active.\nThanks,",
+      "expected": "Hi",
+      "baseline": "Hello,\nCheck if the plugin is active.\nThanks,",
+      "candidate": "Hi,\nCheck if the plugin is active.\nThanks,"
+    },
+    {
+      "input": "Hello,\nPlease send the page name.\nThanks,",
+      "expected": "Hi",
+      "baseline": "Hello,\nPlease send the page name.\nThanks,",
+      "candidate": "Hi,\nPlease send the page name.\nThanks,"
+    },
+    {
+      "input": "Hello,\nEdit your listing.\nThanks,",
+      "expected": "Hi",
+      "baseline": "Hello,\nEdit your listing.\nThanks,",
+      "candidate": "Hi,\nEdit your listing.\nThanks,"
+    },
+    {
+      "input": "Hello,\nOpen the account menu.\nThanks,",
+      "expected": "Hi",
+      "baseline": "Hello,\nOpen the account menu.\nThanks,",
+      "candidate": "Hi,\nOpen the account menu.\nThanks,"
+    }
+  ]
+}

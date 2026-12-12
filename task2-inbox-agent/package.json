@@ -1,1 +1,37 @@
-{"name":"consultant-inbox","version":"1.0.0","private":true,"type":"module","scripts":{"build":"tsc && esbuild src/ui.ts --bundle --external:/layers.svg --minify --outdir=public/build --loader:.woff2=file --loader:.woff=file","start":"node dist/src/server.js","dev":"tsx src/server.ts","lint":"eslint src tests","test":"vitest run","check":"tsc --noEmit"},"dependencies":{"@anthropic-ai/sdk":"^1.20.0","@fontsource-variable/inter":"^5.3.2","csv-parse":"^7.0.3","diff":"^9.0.0","express":"^5.3.0","express-rate-limit":"^8.7.6","helmet":"^9.0.0","lucide":"^1.91.0","zod":"^4.6.7"},"devDependencies":{"@types/express":"^5.0.6","@types/node":"^24.19.5","esbuild":"^0.28.2","eslint":"^9.39.5","prettier":"^3.10.2","tsx":"^4.23.15","typescript":"^5.9.3","typescript-eslint":"^8.75.0","vitest":"^4.1.12"}}
+{
+  "name": "consultant-inbox",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc && esbuild src/ui.ts --bundle --external:/layers.svg --minify --outdir=public/build --loader:.woff2=file --loader:.woff=file",
+    "start": "node dist/src/server.js",
+    "dev": "tsx src/server.ts",
+    "lint": "eslint src tests",
+    "test": "vitest run --dir tests",
+    "eval:style": "tsx src/style-eval.ts",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@fontsource-variable/inter": "^5.3.2",
+    "csv-parse": "^7.0.3",
+    "diff": "^9.0.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "lucide": "^1.91.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "prettier": "^3.10.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^4.1.12"
+  }
+}

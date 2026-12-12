@@ -7,3 +7,4 @@ mypy
 types-defusedxml
 playwright
 mcp
+python-dotenv

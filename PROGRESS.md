@@ -9,3 +9,9 @@ Pending at setup — implement, test, evaluate and document all three workflows.
 5. Meeting pipeline, structured handoffs, version approval and export implemented. Fixed SQLite binding during approval. All four Studio tests passed.
 
 6. Connected the responsive dashboard, source inspection, inbox, meetings, approvals and settings. Local three-service startup succeeded. Desktop and phone captures exposed a mismatched sibling margin on cards. Corrected the selector.
+
+7. Added 64 synthetic emails, three role-play scripts, separate held-out test inputs, source-based vision checks and a style regression set.
+
+8. Added Compose health dependency order, persistent storage, CI and local fallback. Native stack up. Inner Docker needs the Cloud proxy CA, so retrying with a temporary BuildKit secret.
+
+9. Full public run on 12 December 2026 checked 1,560 URLs. 1,559 documents, 6,236 image references and 11,053 vectors. Rechecked the missing 800-essential-business-categories URL and confirmed HTTP 404. Decoded 23/23 sampled images. No paid vision analysis. All three Docker health checks passed with a session CA mounted for dependency installation. Local integration, 16 distinct tests, static checks, browser, restart and approval boundary checks passed. Baseline and final deterministic results retained. No live Claude measurements.

@@ -1,0 +1,117 @@
+[
+  {
+    "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186415571/original/RZeo352MqabGoEI0c8gTg14iv2wFXZtSLQ.png?1791392587",
+    "parent": "https://support.brilliantdirectories.com/support/solutions/articles/5000558475-how-to-import-members-via-csv-file",
+    "expected": "The ALL fields member import template open in Google Sheets with row 1, the column headers, highlighted."
+  },
+  {
+    "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186415566/original/_lApz_l-6xTA4OMVw-a-80IKNpAkVY4kRA.png?1791392586",
+    "parent": "https://support.brilliantdirectories.com/support/solutions/articles/5000558475-how-to-import-members-via-csv-file",
+    "expected": "The member import template in Google Sheets with rows 2 to 4, the explanation rows to delete before importing, highlighted."
+  },
+  {
+    "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12188037495/original/lI83CDpWOnJJGDbSludd_i99bHvdiuBAUQ.png?1793985517",
+    "parent": "https://support.brilliantdirectories.com/support/solutions/articles/5000558389-settings-general-settings-social-media-tab",
+    "expected": "The Social Media tab's Brand Social Links section with the ten link fields numbered 1 to 10."
+  },
+  {
+    "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12188037492/original/_913lkGRvkWonZE33ol-4yMkfUZoBt8ZpA.png?1793985516",
+    "parent": "https://support.brilliantdirectories.com/support/solutions/articles/5000558389-settings-general-settings-social-media-tab",
+    "expected": "The website footer with the email, Facebook, X and Instagram icons framed."
+  },
+  {
+    "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186358597/original/VJD5ebuo2MSVnjmV9iUW09e7i8XsEAqvDA.png?1791318602",
+    "parent": "https://support.brilliantdirectories.com/support/solutions/articles/5000559800-how-to-access-webmail-through-the-admin-area",
+    "expected": "Mailboxes card with a catch-all mailbox address (1) and its Open webmail button (2) beside Set up and More."
+  },
+  {
+    "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186357130/original/1NFdX8I1exwsFDfbF_jFpkWytTJ7X5Da0w.png?1791317381",
+    "parent": "https://support.brilliantdirectories.com/support/solutions/articles/5000559709-how-to-override-and-edit-default-css-stylesheets",
+    "expected": "Design Settings Custom CSS / HEAD tab with the empty Additional CSS editor and a green CSS looks valid status line below it."
+  },
+  {
+    "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186357131/original/6oV_41TIrh9J8povHKYPKBQ0Z9eV7b_ImQ.png?1791317383",
+    "parent": "https://support.brilliantdirectories.com/support/solutions/articles/5000559709-how-to-override-and-edit-default-css-stylesheets",
+    "expected": "Additional CSS editor with an unclosed rule marked in red on line 1 and the red error status line below it."
+  },
+  {
+    "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186368588/original/OFRFxy9hvIIdcIBhMYvryHZBAdZkn9O7RQ.png?1791331910",
+    "parent": "https://support.brilliantdirectories.com/support/solutions/articles/5000619186-member-profile-analytics",
+    "expected": "Membership Plans list in the admin with Finance (1) expanded in the left menu and Membership Plans (2) highlighted."
+  },
+  {
+    "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186368589/original/U5BNdJoZX0gS7ICBxptBnGqbIIXhJS8HLg.png?1791331912",
+    "parent": "https://support.brilliantdirectories.com/support/solutions/articles/5000619186-member-profile-analytics",
+    "expected": "Membership Plans table with the Edit button (1) highlighted on the Featured plan row."
+  },
+  {
+    "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186736389/original/Yq_j755kJCuLRyEu_ijV-SrTH-1TcnsVWw.png?1791934484",
+    "parent": "https://support.brilliantdirectories.com/support/solutions/articles/5000657865-predictive-keyword-search",
+    "expected": "The Developer Hub page with the Developer Hub menu item marked 1 and the Autosuggest Settings card and its Manage Autosuggest button marked 2."
+  },
+  {
+    "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186736397/original/d-a4hePJR-TKD3hO9GA5D15QRVlcgfhLwg.png?1791934485",
+    "parent": "https://support.brilliantdirectories.com/support/solutions/articles/5000657865-predictive-keyword-search",
+    "expected": "The Autosuggest Settings page listing the rules, with New Autosuggest Rule, Restore Default, the table column headings and a row's Actions button numbered 1 to 4."
+  },
+  {
+    "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12187052048/original/xYikc-NnXOWXR4ZhMUNHu5JIx5kj1V1-vQ.png?1792461718",
+    "parent": "https://support.brilliantdirectories.com/support/solutions/articles/5000673365-toolbox-sidebar-manager",
+    "expected": "The Sidebar Manager list with New Sidebar (1), the status filter (2), search (3), the date filter (4), a custom sidebar's Edit and Actions buttons (5), its Disabled status (6), and a default sidebar's Customize and Actions buttons (7)."
+  },
+  {
+    "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12187052049/original/9F8P-LjHkovHe74CW7-1glsTnzC4XqttzA.png?1792461720",
+    "parent": "https://support.brilliantdirectories.com/support/solutions/articles/5000673365-toolbox-sidebar-manager",
+    "expected": "The Actions menu of a custom sidebar listing Copy Shortcode, Clone Sidebar, Save History, Disable Sidebar and Delete Sidebar."
+  },
+  {
+    "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12188963807/original/vs96dp72Xqgewg-e009vFyyf2DdUDo7Pig.png?1795630286",
+    "parent": "https://support.brilliantdirectories.com/support/solutions/articles/12000002341-how-to-post-a-coupon",
+    "expected": "A member's Coupons page with Coupons in the dashboard sidebar numbered 1 and the New Coupon button numbered 2."
+  },
+  {
+    "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12188963808/original/PO990S4U9EoAQUe4ptKbK1YM9PYI6IrOFQ.png?1795630288",
+    "parent": "https://support.brilliantdirectories.com/support/solutions/articles/12000002341-how-to-post-a-coupon",
+    "expected": "The coupon form's photo box with the Choose From My Images button outlined below Upload Image and Stock Photos."
+  },
+  {
+    "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12187555628/original/oU-NSUv3PjfV5NmIDD8kWkTHQjRNx3WemA.png?1793214044",
+    "parent": "https://support.brilliantdirectories.com/support/solutions/articles/12000039479-export-member-data",
+    "expected": "The Search Members page with Search Members marked in the sidebar, List Actions opened and Export List of Current Member Results marked."
+  },
+  {
+    "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12187555629/original/QqE_QjODMjEbzgwUteotRaLI9LRKP7TsgA.png?1793214045",
+    "parent": "https://support.brilliantdirectories.com/support/solutions/articles/12000039479-export-member-data",
+    "expected": "The Export Members window with the Select All Fields checkbox and the Continue with Export button marked."
+  },
+  {
+    "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186739992/original/hhAWkUmiFrng0ucH9AB6Sqi0pyD1mNgTmA.png?1791943286",
+    "parent": "https://support.brilliantdirectories.com/support/solutions/articles/12000001016-how-to-set-a-default-social-media-image",
+    "expected": "General Settings in the admin with Settings > General Settings, the Brand Images tab and the Default Social Media Image card highlighted."
+  },
+  {
+    "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186739993/original/8tP_9IEmDEAo1fulAE-sPunPx6UVjWa9XA.png?1791943287",
+    "parent": "https://support.brilliantdirectories.com/support/solutions/articles/12000001016-how-to-set-a-default-social-media-image",
+    "expected": "A front-end article page titled Planning a Community Cleanup Day that has no post image, highlighted."
+  },
+  {
+    "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186737946/original/WaOLCane6OPX393YFZrzJtC3NCXa5gsQTA.png?1791937686",
+    "parent": "https://support.brilliantdirectories.com/support/solutions/articles/12000032881-easy-coupon-codes",
+    "expected": "Finance \u00bb Coupon Codes highlighted in the admin menu, with the Coupon Codes list open beside it."
+  },
+  {
+    "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186737951/original/7e12uNzgra54HTGo0shwjFnWQML4mJS8fw.png?1791937688",
+    "parent": "https://support.brilliantdirectories.com/support/solutions/articles/12000032881-easy-coupon-codes",
+    "expected": "The status filter above the Coupon Codes list, set to Show All."
+  },
+  {
+    "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186415572/original/0_RFHNGWzxRNTrt3i385M8zCmScYPSCYpg.png?1791392588",
+    "parent": "https://support.brilliantdirectories.com/support/solutions/articles/5000558363-emails-email-accounts",
+    "expected": "Admin Emails menu with Email Accounts highlighted (1) and Domain Manager opening on its Mailboxes tab (2)."
+  },
+  {
+    "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186358595/original/8ZBIk7xdczVdG2JjzsZeChbSSdKHPbks4Q.png?1791318600",
+    "parent": "https://support.brilliantdirectories.com/support/solutions/articles/5000558363-emails-email-accounts",
+    "expected": "Manage Email Accounts message saying a live domain must be connected first, with the Connect Live Domain button highlighted."
+  }
+]

@@ -1,0 +1,52 @@
+x-base: &base
+  restart: unless-stopped
+  env_file:
+    - path: .env
+      required: false
+  volumes:
+    - storage:/state
+  environment: &env
+    STATE_DIR: /state
+    BRAIN_URL: http://brain:8101
+    STUDIO_URL: http://studio:8103
+services:
+  brain:
+    <<: *base
+    build:
+      context: .
+      dockerfile: task1-knowledge-brain/Dockerfile
+    ports: ["127.0.0.1:${BRAIN_PORT:-8101}:8101"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request;urllib.request.urlopen('http://localhost:8101/health')"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  studio:
+    <<: *base
+    build:
+      context: .
+      dockerfile: task3-meeting-scope/Dockerfile
+    ports: ["127.0.0.1:${STUDIO_PORT:-8103}:8103"]
+    depends_on:
+      brain: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request;urllib.request.urlopen('http://localhost:8103/health')"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  inbox:
+    <<: *base
+    build:
+      context: .
+      dockerfile: task2-inbox-agent/Dockerfile
+    depends_on:
+      brain: {condition: service_healthy}
+      studio: {condition: service_healthy}
+    ports: ["127.0.0.1:${UI_PORT:-3000}:3000"]
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+volumes:
+  storage:

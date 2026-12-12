@@ -1,0 +1,16 @@
+name: Verify ConsultantOS
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - run: bash scripts/setup.sh
+      - run: bash scripts/check.sh
+      - run: .venv/bin/python scripts/evaluate.py
+      - run: docker compose up --build -d --wait
+      - run: curl -fsS http://127.0.0.1:3000/api/workspace > /dev/null

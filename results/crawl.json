@@ -1,0 +1,39 @@
+{
+  "id": 1,
+  "started": "2026-12-12T14:14:34+00:00",
+  "finished": "2026-12-12T14:40:47+00:00",
+  "status": "complete",
+  "counts": {
+    "total": 1560,
+    "checked": 1560,
+    "updated": 1559,
+    "removed": 0,
+    "failed": 0,
+    "images_failed": 0,
+    "categories": 12,
+    "folders": 145
+  },
+  "documents": {
+    "articles": 1559,
+    "image_refs": 6236
+  },
+  "checks": [
+    {
+      "question": "How do I import members via CSV?",
+      "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000558475-how-to-import-members-via-csv-file",
+      "ms": 3957.72
+    },
+    {
+      "question": "How do I edit the footer?",
+      "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000033058-how-to-edit-the-footer",
+      "ms": 308.27
+    },
+    {
+      "question": "How to access webmail through the admin area?",
+      "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000559800-how-to-access-webmail-through-the-admin-area",
+      "ms": 753.65
+    }
+  ],
+  "vectors": 11053,
+  "vision": "not run"
+}
