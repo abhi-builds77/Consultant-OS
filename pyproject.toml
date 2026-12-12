@@ -1,0 +1,7 @@
+[tool.ruff]
+line-length=108
+[tool.mypy]
+ignore_missing_imports=true
+check_untyped_defs=true
+[tool.pytest.ini_options]
+asyncio_mode="auto"

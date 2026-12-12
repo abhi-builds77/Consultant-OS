@@ -1,0 +1,3 @@
+-r ../common/requirements.txt
+python-multipart>=0.0.20
+reportlab>=4.3

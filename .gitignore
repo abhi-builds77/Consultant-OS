@@ -1,0 +1,11 @@
+.venv/
+.env
+runtime/
+node_modules/
+dist/
+public/build/
+__pycache__/
+*.pyc
+*.sqlite*
+.*cache/
+*.log

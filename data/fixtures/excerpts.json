@@ -1,0 +1,787 @@
+[
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000558475-how-to-import-members-via-csv-file",
+    "title": "How To Import Members Via CSV File",
+    "body": "## How To Import Members Via CSV File\n## Overview\nImporting members can be a bit of a tricky process due to the fact that all of the data entered must be simple, clean text (no formatting, line breaks, or other things that can break a CSV file), and the data must all be in the proper columns in order to import properly.\nTo start, here are some files that will help with understanding how the import process works:\n• Import template with ALL fields and explanations of each field\n• Import template with only the simple / basic required fields\n• Example of a completed import file with ALL fields\n• Example of a completed simple / basic import file\nThe template and example files that have \"ALL fields\" included show all of the different fields that can be filled out for a member during import.\nHowever, not all imports will need to make use of all of these fields, so we also included a simple / basic version of each that has the most commonly used fields. Importing custom variables is also possible.\n## Downloading the File\n• Download one of the CSV import templates shown above.\nIn row 1 of this file, one will see all of the headers required to import the data. Make sure not to edit the spelling of any of these headers, as doing so will cause the import to fail. In rows 2 to 4 of this file, one will see an explanation of what kind of text should be added into each column (in the listing_type column, rows 2 and 3 show its only two values, Company and Individual).\n• Once the required content for each column is understood, delete rows 2 to 4 from the spreadsheet (if they are not removed, the explanations will be imported as members of the site!)\n• Enter all of the member data into the correct columns\n• Delete any empty columns from the spreadsheet - for example, if no data is entered",
+    "breadcrumb": [
+      "Solution home",
+      "Section: My Members",
+      "Import Members",
+      "How To Import Members Via CSV File"
+    ],
+    "links": [
+      "https://bootstrap.brilliantdirectories.com/helpdesk/attachments/12183769417",
+      "https://support.brilliantdirectories.com/helpdesk/attachments/12099955581"
+    ],
+    "images": [
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186415571/original/RZeo352MqabGoEI0c8gTg14iv2wFXZtSLQ.png?1791392587",
+        "alt": "The ALL fields member import template open in Google Sheets with row 1, the column headers, highlighted.",
+        "status": "unprocessed"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186415566/original/_lApz_l-6xTA4OMVw-a-80IKNpAkVY4kRA.png?1791392586",
+        "alt": "The member import template in Google Sheets with rows 2 to 4, the explanation rows to delete before importing, highlighted.",
+        "status": "unprocessed"
+      }
+    ],
+    "stamp": "2026-10-13T14:46:39-07:00",
+    "captured": "2026-12-12T14:14:06+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000558401-how-to-import-categories-via-csv-file",
+    "title": "How To Import Categories Via CSV File",
+    "body": "## How To Import Categories Via CSV File\nTo import a category structure via CSV file (useful for quickly importing large category structures), please follow the steps below for creating the file.\nThis can be used to import up to 3 levels of categories: Top Level Categories, Sub Level Categories, and Sub-Sub Level Categories (for a total of three tiers).\n## Step 1: Create The Category Structure in a CSV file\n• Download the Category Structure Import Template (attached at the bottom of the article).\n• Open up the file and expand the width of the columns so all of the text can be seen in each one.\n• Column A will have all of the Top-Level Categories\nColumn B will have all of the Sub Categories (optional)\nColumn C will have all of the Sub-Sub Categories (optional)\n4. Fill out the spreadsheet with the categories by replacing the placeholders in the template.\n## Step 2: Import The Category Structure\nNavigate to Members >> Member Categories select Import Categories:\nThe button will lead to a new page where it is possible to import the file:\n• CRITICAL WARNING: Checking the option to delete existing categories will permanently remove all current categories from the database. This action will also unassign all current members from their categories, requiring them to be manually recategorized or re-imported. Only check this box if starting a completely brand-new directory or performing a total category reset.\n• Upload the file here.\nFind the Category Import template attached to this article.\nIMPORTANT NOTE: By default, all members can be listed in 1 Top Level / Main Category and multiple Sub Categories. However, there is a workaround : Workaround: Members Selecting Multiple Top-Level Categories",
+    "breadcrumb": [
+      "Solution home",
+      "Section: My Members",
+      "Member Categories",
+      "How To Import Categories Via CSV File"
+    ],
+    "links": [
+      "https://support.brilliantdirectories.com/support/solutions/articles/12000057947"
+    ],
+    "images": [
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12074693982/original/QORGDzC_aYpnRbZBCdD-Mnr1BdDKdexnWA.png?1583248842",
+        "alt": "",
+        "status": "unprocessed"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12074694409/original/_CpKps0VX60nBTIrY3r1GfXBvyjYylQJXg.png?1583249244",
+        "alt": "",
+        "status": "unprocessed"
+      }
+    ],
+    "stamp": "2026-06-09T04:43:28-07:00",
+    "captured": "2026-12-12T14:14:07+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000558389-settings-general-settings-social-media-tab",
+    "title": "Settings » General Settings » Social Media Tab",
+    "body": "## Settings » General Settings » Social Media Tab\nThe Social Media tab of the General Settings page holds the links to the website's own social media pages. Members and visitors can then reach every profile the website has, which links the website to its social media presence.\nOpen it from Settings » General Settings, then click the Social Media tab. All the links are in its Brand Social Links section. The layout of the page and how changes are saved are explained in Settings » General Settings Tab.\n## Entering the Links\nPaste the full link to each page, EG https://www.facebook.com/CompanyFacebook. When the link is typed without https://, EG www.facebook.com/CompanyFacebook, it is added automatically. Leave a field empty for a social media site the website does not use.\nA link that is not a full web address is not saved, and a message under the field says what to fix:\n• Remove the spaces from this link. when the link contains a space.\n• Enter a full link that starts with https:// or http:// when the link is not a web address, EG it has no domain such as facebook.com.\n## Social Media Links\n• Facebook: EG https://www.facebook.com/CompanyFacebook\n• Instagram: EG https://www.instagram.com/CompanyInstagram\n• YouTube: EG https://www.youtube.com/@CompanyYouTube\n• TikTok: EG https://www.tiktok.com/@name\n• LinkedIn: EG https://www.linkedin.com/company/CompanyLinkedIn\n• X (formerly Twitter): EG https://x.com/CompanyX\n• WhatsApp: EG https://wa.me/1XXXXXXXXXX\n• Pinterest: EG https://www.pinterest.com/CompanyPinterest\n• Snapchat: EG https://www.snapchat.com/@username\n• Blog or RSS Feed: a link to the website's blog or RSS feed, EG https://www.yourwebsite.com/blog\n## Where Do These Links Appear?\nEach saved link shows as an icon in the footer of the website. In this example, Facebook,",
+    "breadcrumb": [
+      "Solution home",
+      "Section: Settings",
+      "General Settings",
+      "Settings » General Settings » Social Media Tab"
+    ],
+    "links": [
+      "https://support.brilliantdirectories.com/support/solutions/articles/12000042195"
+    ],
+    "images": [
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12188037495/original/lI83CDpWOnJJGDbSludd_i99bHvdiuBAUQ.png?1793985517",
+        "alt": "The Social Media tab's Brand Social Links section with the ten link fields numbered 1 to 10.",
+        "status": "unprocessed"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12188037492/original/_913lkGRvkWonZE33ol-4yMkfUZoBt8ZpA.png?1793985516",
+        "alt": "The website footer with the email, Facebook, X and Instagram icons framed.",
+        "status": "unprocessed"
+      }
+    ],
+    "stamp": "2026-11-06T11:11:29-07:00",
+    "captured": "2026-12-12T14:14:08+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000558373-email-forwarders",
+    "title": "Email Forwarders",
+    "body": "## Email Forwarders\n## Email Forwarders Not Supported\nIMPORTANT: The Email Forwarders functionality has been removed from our implementation of cPanel as of June, 2024.\nDue to the way this functionality works in cPanel, it caused several issues for users. Some of these issue included:\n• Not all emails being forwarded properly based on the domain settings of the email sender and the receiver of the forwarded email\n• Sendgrid blocking emails from being sent to accounts hosted in cPanel, preventing the Admins of sites from getting notification emails\n• The domain reputation and reputation of the server being harmed when SPAM emails are forwarded through this system\nWhile email forwarders can no longer be added or modified, any existing email forwarders will remain in place. If an email forwarder needs to be removed from a site, please submit a ticket to our Support Team for assistance.\n## Recommendations to Replace Email Forwarders\nThe recommended alternative for using email forwarders is to use an email app that can send and receive emails from multiple email accounts in one place:\n## Gmail\nPaid Google Workspace email accounts can connect to 3rd party email accounts to send and receive emails. For this, the MX record would need to be pointed to Google workspace, for more information: How To Change Email MX Records\n## Thunderbird\nThis is a free desktop email application from Mozilla, the makers of the FireFox browser. Thunderbird offers an app for Windows, MacOS, and Linux operating systems.\n## Apple Mail\nApple includes a free email client that can connect to 3rd party email accounts for all of their devices and operating systems.\n## Microsoft\nWindows Mail and Microsoft Outlook - Microsoft includes the Windows Mail and Outlook for Windows applications for free on devices u",
+    "breadcrumb": [
+      "Solution home",
+      "Section: Emails",
+      "Email Accounts",
+      "Email Forwarders"
+    ],
+    "links": [
+      "https://workspace.google.com/",
+      "https://bootstrap.brilliantdirectories.com/support/solutions/articles/12000034035-how-to-change-email-mx-records"
+    ],
+    "images": [],
+    "stamp": "2026-06-17T12:40:33-07:00",
+    "captured": "2026-12-12T14:14:09+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000559800-how-to-access-webmail-through-the-admin-area",
+    "title": "How To Access Webmail Through the Admin Area",
+    "body": "## How To Access Webmail Through the Admin Area\nWebmail reads and sends a mailbox's email in the browser, with no mail program to set up. The admin opens it from Settings > Domain Manager > Mailboxes, and for administrators whose role can open the website's cPanel it signs in to the mailbox without asking for the mailbox password.\n## Before starting\n• The website must use a custom domain with at least one mailbox on its hosting. See Settings » Domain Manager » Mailboxes and Email Routing to create one.\n• Allow pop-ups for the admin, because webmail opens in a new browser window.\n## Open a mailbox in webmail\n• Open Emails > Email Accounts, or Settings > Domain Manager and select Mailboxes.\n• Find the mailbox in the Mailboxes list.\n• Click Open webmail.\n• The mailbox's inbox opens in a new window, already signed in.\nOpen webmail (2) on a mailbox row. The Catch-all label (1) marks the mailbox that receives mail sent to addresses that do not exist.\n## If the password is requested\n• The administrator's role cannot open cPanel. Signing in without the password is limited to administrators who can already open the website's cPanel, where cPanel's own Check Email does the same. For other administrators, Open webmail opens the webmail sign-in page; enter the full email address and the mailbox password there. A forgotten mailbox password can be replaced with More > Change the password on the mailbox row.\n• The mail server could not sign in. The new window shows the webmail sign-in page instead, and a message explains that the mailbox password is needed there.\n• The browser blocked the window. A message asks to allow pop-ups for the page. Allow them, then click Open webmail again.\n## Catch-all mail\nMail sent to addresses at the domain that do not exist can be kept in the account's ",
+    "breadcrumb": [
+      "Solution home",
+      "Section: Emails",
+      "Email FAQ",
+      "How To Access Webmail Through the Admin Area"
+    ],
+    "links": [
+      "https://support.brilliantdirectories.com/support/solutions/articles/12000109760",
+      "https://docs.cpanel.net/"
+    ],
+    "images": [
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186358597/original/VJD5ebuo2MSVnjmV9iUW09e7i8XsEAqvDA.png?1791318602",
+        "alt": "Mailboxes card with a catch-all mailbox address (1) and its Open webmail button (2) beside Set up and More.",
+        "status": "unprocessed"
+      }
+    ],
+    "stamp": "2026-10-13T14:46:44-07:00",
+    "captured": "2026-12-12T14:14:10+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000559709-how-to-override-and-edit-default-css-stylesheets",
+    "title": "How to Override and Edit Default CSS stylesheets",
+    "body": "## How to Override and Edit Default CSS stylesheets\nThe Additional CSS field applies custom CSS to every page of the website. It is useful for changing the header, the footer, the page background, or any other area that should look the same on all pages. CSS added here overrides the default CSS of the template.\n## Adding Custom CSS\n• Go to Settings >> Design Settings and open the Custom CSS / HEAD tab (1).\n• Add the custom CSS rules to the Additional CSS editor (2).\n• Check the status line under the editor (3). It should read CSS looks valid. (see Live CSS Checker below).\n• Click Save Changes.\nImportant: there is no need to include <style> tags.\nEnter the CSS rules only. The website already places the contents of this field inside a style block.\nTo go back to the default styles, delete the CSS from this field and save. The styles reset to the template defaults.\nNOTE: Be careful when removing CSS from this field, as the custom CSS will be permanently deleted and cannot be retrieved.\n## Live CSS Checker\nThe Additional CSS editor checks the CSS while it is typed. A single missing closing brace (}) can break the layout of every page, because the custom CSS is placed in the same style block as the page’s other CSS, so the checker catches these mistakes before they are saved.\nThe checker reports in two places:\n• The status line under the editor. It shows ✓ CSS looks valid. in green when nothing is wrong, or a count of the problems found with the line number and description of the first one.\n• A marker in the editor margin next to the line with the problem: red for an error, amber for a warning.\nThe clip below types a rule with a missing closing brace, shows the red error appear, then adds the brace so the status line returns to CSS looks valid.\n## Errors (Saving Is Blocked)\nE",
+    "breadcrumb": [
+      "Solution home",
+      "Section: Settings",
+      "Design Settings",
+      "How to Override and Edit Default CSS stylesheets"
+    ],
+    "links": [
+      "https://support.brilliantdirectories.com/support/solutions/articles/5000559709-how-to-override-and-edit-default-css-stylesheets#live-css-checker"
+    ],
+    "images": [
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186357130/original/1NFdX8I1exwsFDfbF_jFpkWytTJ7X5Da0w.png?1791317381",
+        "alt": "Design Settings Custom CSS / HEAD tab with the empty Additional CSS editor and a green CSS looks valid status line below it.",
+        "status": "unprocessed"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186357131/original/6oV_41TIrh9J8povHKYPKBQ0Z9eV7b_ImQ.png?1791317383",
+        "alt": "Additional CSS editor with an unclosed rule marked in red on line 1 and the red error status line below it.",
+        "status": "unprocessed"
+      }
+    ],
+    "stamp": "2026-10-13T14:46:43-07:00",
+    "captured": "2026-12-12T14:14:11+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000568062-mandatory-fields-for-member-imports",
+    "title": "Mandatory Fields For Member Imports",
+    "body": "## Mandatory Fields For Member Imports\nIf there are any issues during the import process, it may be caused by one of the following mandatory fields missing.\n## Name or Company (name, company)\nField Variable: name, company\nInclude either the \"name\" or \"company\" fields. It is also possible to include both.\nName: Combines the first and last name.\nCompany: Company name\n## Listing Type (listing_type)\nField Variable: listing_type\nCompany: Will display the company name in search results\nIndividual: Displays the individual's name in search results (commonly used for medical or professional directories).\n## Country Code (country_code)\nField Variable: country_code\nTwo-letter country codes are assigned to each listing. Although only the country_code is strictly required, omitting the zip_code and city fields prevents accurate geo-coding, resulting in an incomplete user experience.\n## Profession Name (profession_name)\nField Variable: profession_name\nTop-level categories associated with each member. This is the minimum required to have members import and display properly.\n## Subscription & Billing Fields\nThe following fields are optional for standard member imports. However, when importing existing subscription information, both fields must be provided together.\nIMPORTANT: Subscription and billing fields are optional and are not required for standard member imports. However, if importing subscription information, both subscription_start_date and billing_cycle must be included together.\n## Subscription Start Date\nField Variable: subscription_start_date\nDefines the subscription start date for an imported member on a paid membership plan. This field must be provided together with billing_cycle.\nAccepted date formats:\n• YYYY-MM-DD (example: 2024-06-15)\n• YYYYMMDD (example: 20240615)\n• T",
+    "breadcrumb": [
+      "Solution home",
+      "Section: My Members",
+      "Import Members",
+      "Mandatory Fields For Member Imports"
+    ],
+    "links": [
+      "https://bootstrap.brilliantdirectories.com/en/support/solutions/articles/12000001204"
+    ],
+    "images": [],
+    "stamp": "2026-08-17T17:52:57-07:00",
+    "captured": "2026-12-12T14:14:12+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000619186-member-profile-analytics",
+    "title": "Member Profile Analytics",
+    "body": "## Member Profile Analytics\nThe Member Profile Analytics add-on is a click tracking tool, provides insights for admins and members with valuable data such as profile views, clicks to their website, visits to their social media profiles and member posts – all broken down by day, month and year.\nUse these statistics to show the members how they are analytically benefiting from the website.\nHow To Get This Add-On\n• Websites with the VIP Add-Ons Club automatically have this add-on available:\nJoin The VIP Add-Ons Club\n• Purchase Individually: Member Profile Analytics Add-On\n## Enabling the Add-On\nSelect which membership plan is allowed to view Profile Stats in Finance > Membership Plans:\nClick Edit to enable the statistics inside the plan settings:\nOpen the Member's Dashboard tab:\nScroll down to the option for \"Enable Profile Statistics\" and select the option that the admin wishes to have:\n• Enable Only For Admin\n• Enable For Member And Admin\n• Disabled\n## Tracked Links\nHere is a list of the links that the website tracks in the Profile Analytics for members.\n## Member Profile Clicks\n• Profile Visit\n• Phone Number\n• Member Website URL\n• Member Social Media Links\n• Contact Form (Send Message): counted once per submission, whichever option the form uses under What Happens After Form Submitted (Display Success Pop-Up Message, Display Success Alert Message or Redirect to Another Page).\n• Private Chat Messages (first interaction)\nThe option that decides what happens after a contact form is submitted is set per form in Toolbox > Form Manager, by clicking Edit Form Settings on the form. Contact Form submissions are counted with any of the three options in the What Happens After Form Submitted dropdown:\n## Multi-Image Post Clicks\n• Photo Albums\n• Products + External Link (Web URL tha",
+    "breadcrumb": [
+      "Solution home",
+      "Add-On Documentation",
+      "Member Profile Analytics",
+      "Member Profile Analytics"
+    ],
+    "links": [
+      "https://www.brilliantdirectories.com/vip-add-ons-club",
+      "https://www.brilliantdirectories.com/member-profile-analytics-add-on"
+    ],
+    "images": [
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186368588/original/OFRFxy9hvIIdcIBhMYvryHZBAdZkn9O7RQ.png?1791331910",
+        "alt": "Membership Plans list in the admin with Finance (1) expanded in the left menu and Membership Plans (2) highlighted.",
+        "status": "unprocessed"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186368589/original/U5BNdJoZX0gS7ICBxptBnGqbIIXhJS8HLg.png?1791331912",
+        "alt": "Membership Plans table with the Edit button (1) highlighted on the Featured plan row.",
+        "status": "unprocessed"
+      }
+    ],
+    "stamp": "2026-10-22T10:50:26-07:00",
+    "captured": "2026-12-12T14:14:13+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000657865-predictive-keyword-search",
+    "title": "Predictive Keyword Search",
+    "body": "## Predictive Keyword Search\nSearch functionality is a key element of any directory website. It is how visitors find the information they need.\nThe Predictive Keyword Search add-on helps visitors find information even faster. As a visitor types into a keyword search field, the website instantly shows suggested results: members, categories and posts that match what has been typed so far. Each search field gets its suggestions from an autosuggest rule, and the rules are managed on the Autosuggest Settings page.\n## How To Get This Add-On\n• Websites with the VIP Add-Ons Club automatically have this add-on available: Join The VIP Add-Ons Club\n• Purchase Individually: Predictive Keyword Search Add-On\n## Opening the Autosuggest Settings\n• In the admin menu, click Developer Hub.\n• On the Autosuggest Settings card, click Manage Autosuggest.\n## The Autosuggest Rules Table\nThe page lists every autosuggest rule on the website. A website starts with a default rule for each of its main search fields, such as member_search for member searches and coupons_search for coupon searches.\n• New Autosuggest Rule: Opens a panel to create a new rule.\n• Restore Default: Resets all rules to the defaults (see Restoring the Default Rules below).\n• Table columns: ID, Rule variable (hover over a rule variable to show a button that copies it), Used as (Class or ID), Post types (the post types the rule suggests) and Updated (when the rule was last saved, in the website's time zone). The Search box and the Date updated filter above the table narrow the list.\n• Actions: Each row's menu has Edit Rule and Delete Rule. Clicking a rule variable also opens the rule for editing.\nThe global_search rule only appears in the table when the Global Website Search add-on is active.\n## Creating a Rule\n• Click New Auto",
+    "breadcrumb": [
+      "Solution home",
+      "Add-On Documentation",
+      "Predictive Keyword Search",
+      "Predictive Keyword Search"
+    ],
+    "links": [
+      "https://www.brilliantdirectories.com/vip-add-ons-club",
+      "https://www.brilliantdirectories.com/predictive-keyword-search-add-on"
+    ],
+    "images": [
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186736389/original/Yq_j755kJCuLRyEu_ijV-SrTH-1TcnsVWw.png?1791934484",
+        "alt": "The Developer Hub page with the Developer Hub menu item marked 1 and the Autosuggest Settings card and its Manage Autosuggest button marked 2.",
+        "status": "unprocessed"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186736397/original/d-a4hePJR-TKD3hO9GA5D15QRVlcgfhLwg.png?1791934485",
+        "alt": "The Autosuggest Settings page listing the rules, with New Autosuggest Rule, Restore Default, the table column headings and a row's Actions button numbered 1 to 4.",
+        "status": "unprocessed"
+      }
+    ],
+    "stamp": "2026-10-20T16:47:14-07:00",
+    "captured": "2026-12-12T14:14:14+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000673365-toolbox-sidebar-manager",
+    "title": "Toolbox » Sidebar Manager",
+    "body": "## Toolbox » Sidebar Manager\n## Overview\nA sidebar is a column of widgets shown next to the page content, such as a search form, a newsletter sign-up or a banner ad. The Sidebar Manager lists every sidebar on the website, and is where sidebars are created, edited, cloned, turned on and off, and deleted.\n## Where Can I Access This Tool?\nIn the admin area, navigate to Toolbox » Sidebar Manager.\n## The Sidebar List\nThe page has two tables: Custom Sidebars (sidebars made for this website) at the top, and Default Sidebars (the sidebars that come with the website) below it. Some default sidebars belong to add-ons: Global Website Search, for example, is listed only while the Global Website Search add-on is active.\n• New Sidebar: creates an empty custom sidebar. See How to Create a Sidebar.\n• Status filter: show Any status, only Enabled or only Disabled sidebars.\n• Search: find sidebars by name, shortcode or ID. The search also filters the Default Sidebars table.\n• Date filter: choose Updated or Created, then pick a date range.\n• Edit and Actions: click Edit (or the sidebar name) to open the sidebar. The Actions menu has the other options for that sidebar (see below).\n• Status: each custom sidebar is Enabled or Disabled.\n• Customize and Actions for a default sidebar: Customize opens it to make a custom copy for this website, and Actions has Copy Shortcode.\nHover over a sidebar name and click the clipboard icon next to it to copy its shortcode.\n## Actions for Custom Sidebars\nThe Actions menu of a custom sidebar has:\n• Copy Shortcode: copies the sidebar's shortcode (EG [sidebar=Blog Sidebar]), which places the sidebar on a web page or inside a widget.\n• Clone Sidebar: makes a copy named Copy Of followed by the sidebar's name, with the same widgets, and opens it. Cloning is the qu",
+    "breadcrumb": [
+      "Solution home",
+      "Section: Toolbox",
+      "Sidebar Manager",
+      "Toolbox » Sidebar Manager"
+    ],
+    "links": [
+      "https://www.brilliantdirectories.com/global-website-search",
+      "https://support.brilliantdirectories.com/support/solutions/articles/12000047136"
+    ],
+    "images": [
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12187052048/original/xYikc-NnXOWXR4ZhMUNHu5JIx5kj1V1-vQ.png?1792461718",
+        "alt": "The Sidebar Manager list with New Sidebar (1), the status filter (2), search (3), the date filter (4), a custom sidebar's Edit and Actions buttons (5), its Disabled status (6), and a default sidebar's Customize and Actions buttons (7).",
+        "status": "unprocessed"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12187052049/original/9F8P-LjHkovHe74CW7-1glsTnzC4XqttzA.png?1792461720",
+        "alt": "The Actions menu of a custom sidebar listing Copy Shortcode, Clone Sidebar, Save History, Disable Sidebar and Delete Sidebar.",
+        "status": "unprocessed"
+      }
+    ],
+    "stamp": "2026-10-20T09:05:09-07:00",
+    "captured": "2026-12-12T14:14:15+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000673655-emails-forms-inbox",
+    "title": "Emails » Forms Inbox",
+    "body": "## Emails » Forms Inbox\n## Forms Inbox - Admin Actions\nOnce inside the message, there are 4 available actions.\n• View\n• Reply\n• Actions (Archive & Delete)\n## View Full Inquiry\nOpens a modal with the information related to the message being viewed.\n## Reply to Inquiry\nWhen clicked, it will open the Compose Email module and the system will use the \"reply-contact-us\" email template by default:\nHere is the content of the reply-contact-us email template, which can be edited under Emails >> Email Templates if needed:\n## Delete Inquiry\nRemoves the message from the website.\n## Archive\nSends the inquiry to the \"Archived\" folder.\n## Notes\nThis fields is for reminders or useful information about this inquiry.\n## Toolbar Actions\nThe forms inquiries page includes a toolbar with different filtering options.\n## Bulk Actions\nThe Bulk Actions drop-down menu is used to Mark new messages that have already been archived, or to Delete messages that are no longer needed.\n## Filter By Form\nFilter by form, allows a more organized background of the inquiries submitted. More than one form can be selected at a time, and a search can be conducted to locate specific forms by running a keyword search.\n## Display From Everyone\nFilter by Members Only or Non-Members.\n## Filter By Status\nMessages can be sorted by Any Status, New Inquiries, or Archived.\n## List Actions\nThis functionality allows for the creation of an emailing list from the search results generated on the page.\nTo learn more about how Smart Lists work, review the following article: Members » Smart Lists\nImportant Notes\n• If the website has been set to the Staging Mode, How To Activate \"Staging Mode\" / \"Coming Soon\" Splash Page As The Homepage messages submitted using this form will also show up in the Forms Inbox section of the admin.",
+    "breadcrumb": [
+      "Solution home",
+      "Section: Emails",
+      "Forms Inbox",
+      "Emails » Forms Inbox"
+    ],
+    "links": [
+      "https://support.brilliantdirectories.com/support/solutions/articles/12000003538",
+      "https://support.brilliantdirectories.com/support/solutions/articles/12000071871"
+    ],
+    "images": [
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12147620267/original/KcMCHDZ9sW7zm3O5UWZfNp5jkKGzH8qkSA.png?1723135576",
+        "alt": "",
+        "status": "unprocessed"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12092921288/original/HbLts6ewhZqCCnjGHTWy7HQKf2yZiWvWQQ.png?1621523528",
+        "alt": "",
+        "status": "unprocessed"
+      }
+    ],
+    "stamp": "2026-05-20T19:43:50-07:00",
+    "captured": "2026-12-12T14:14:16+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000673889-signing-up-as-a-member",
+    "title": "Signing Up As A Member",
+    "body": "## Signing Up As A Member\nWhen the Membership Plans have been set up, we recommend performing a few tests to make sure the payment gateway was properly set up prior to launching the website.\nThese test purchases can be refunded and they won't impact the website revenue.\nBefore starting the test, make sure the site has a payment gateway \"Active\" under Finance » Payment Settings:\nIf the site doesn't have an active payment gateway yet, select one from the Supported Payment Gateways.\nNote: For new sites launched using a directoryup.com subdomain, test mode payment credentials are already active. Paid signups can be tested without adding a separate payment gateway. Once the site is switched to a real domain, these test credentials will stop working and a live payment gateway will need to be configured.\n## Test the Billing Module\n1. Temporarily edit the Membership Plan monthly price to $1. This is not necessary; however, it is a good practice to test purchases when using real credit cards.\nTo do this, go to the admin and click on Finance » Membership Plans.\n2. Select one of the paid memberships and click Edit.\n3. Then, go to the \"Sign Ups & Upgrades\" tab and change the amount of the monthly membership to $1.\nSave changes:\nNote: Do not select the \"Admin Only\" option for this test, because we will signup as a new member, not as an admin. This option will hide the payment information in the payment form.\n4. Click the \"Sign Up Page\" button:\n5. It will redirect to the paid checkout form.\nFill out the form and make sure to select the $1 option.\n6. Add the credit card information.\n## Important Notes for This Step:\n• If the site is using Stripe, the look of the Enter Credit Information fields will vary slightly. See the image above.\n• If the site is using PayPal Standard, PayFast, 2C",
+    "breadcrumb": [
+      "Solution home",
+      "Section: Finance",
+      "General Billing",
+      "Signing Up As A Member"
+    ],
+    "links": [
+      "https://support.brilliantdirectories.com/support/solutions/articles/12000006843",
+      "https://support.brilliantdirectories.com/support/solutions/articles/5000682673"
+    ],
+    "images": [
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12140002908/original/VXrz3QjrdusaXwvrCZjmXZ_VP-l6HysVUA.png?1710177234",
+        "alt": "",
+        "status": "unprocessed"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12104120752/original/NUmF4_HQTmLpPk8PvjJHCBQ3Q2HfC1h_FQ.png?1643116633",
+        "alt": "",
+        "status": "unprocessed"
+      }
+    ],
+    "stamp": "2026-06-04T13:19:40-07:00",
+    "captured": "2026-12-12T14:14:17+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000002341-how-to-post-a-coupon",
+    "title": "How to Post a Coupon",
+    "body": "## How to Post a Coupon\nAccess the Member Dashboard, on the left sidebar find the Coupon post type, click on it to make a new post.\nIMPORTANT:\nIf the Coupons option is not included in the member dashboard, the post needs to be enabled for the membership plan in the post publishing tab: Finance » Membership Plans - Post Publishing\nAdd some content to the post, for example a title, description, image and more as explained below:\n1. Publish content on the site or save it as a draft.\n2. Add the Title of the Coupon.\n3. Add an image to the Coupon with Upload Image or Stock Photos. A photo already used on one of the member's other posts can be reused with the Choose From My Images button, which uses the same image file instead of uploading a second copy. It lists only photos from the member's own posts (the newest 60), not files in the Media Manager, and it shows only when the member has a photo on another post.\n4. Select the type of offer for the Coupon.\n5. Select the category for the Coupon.\n6. Select the end date of the Coupon.\n7. Enter the Promo Code.\n8. Add an External Link if necessary.\n9. Add the Company Name\n10. Add the address of the Company or where the Coupon can be used\n11. The Complete address will be auto-populated by typing it in point #10.\n12. Enter the keywords that are related to the Coupon.\n13. Enter the Description of the Coupon.\nOnce the Coupon has been created, it will display the current Status (Published, Draft, Expired). The number of views and Bookmarks will only show if the correspondent add ons are active on the site. Click Here to learn more.\nClick on the Actions Button to View, Edit, Clone or Delete the post:\nMember Dashboard Options\nDifferent options are available on this section. For more information, please refer to the image and points shown b",
+    "breadcrumb": [
+      "Solution home",
+      "Section: My Content",
+      "Manage Posts",
+      "How to Post a Coupon"
+    ],
+    "links": [
+      "https://bootstrap.brilliantdirectories.com/en/support/solutions/articles/12000048893",
+      "https://www.brilliantdirectories.com/directory-software-plugins-add-ons"
+    ],
+    "images": [
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12188963807/original/vs96dp72Xqgewg-e009vFyyf2DdUDo7Pig.png?1795630286",
+        "alt": "A member's Coupons page with Coupons in the dashboard sidebar numbered 1 and the New Coupon button numbered 2.",
+        "status": "unprocessed"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12188963808/original/PO990S4U9EoAQUe4ptKbK1YM9PYI6IrOFQ.png?1795630288",
+        "alt": "The coupon form's photo box with the Choose From My Images button outlined below Upload Image and Stock Photos.",
+        "status": "unprocessed"
+      }
+    ],
+    "stamp": "2026-11-25T11:15:30-07:00",
+    "captured": "2026-12-12T14:14:18+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000021796-how-to-edit-member-dashboard-forms-add-custom-fields",
+    "title": "How To Edit Member Dashboard Forms & Add Custom Fields",
+    "body": "## How To Edit Member Dashboard Forms & Add Custom Fields\nThis article explains how to identify and edit the forms members fill out inside their member dashboard.\nThese forms can be customized by editing existing fields, deleting fields, or adding new custom fields where supported.\n## Identify the Form Being Used\nBefore editing a form, first confirm which form is assigned to the membership plan.\nGo to:\n• Finance\n• Membership Plans\n• Select the membership plan to edit\nOpen the Member Dashboard tab.\nThis section shows the member dashboard forms enabled for that membership plan.\nClick Edit Form for the form that needs to be updated. From there, form fields can be added, removed, or edited.\n## Important Notes\n• New custom fields can be added to the Contact Details and Listing Details forms.\n• Existing form fields can be edited or deleted.\n• New fields can technically be added to the About form, but saved information from those fields will not display on the member profile.\n• It is best to finalize form fields before launching the website and before members begin saving profile information.\n## Edit an Existing Form Field\nIn this example, an existing field is edited in the Listing - Contact Details - Member Form.\nGo to:\n• Toolbox\n• Form Manager\n• Click Customize for the form, or Edit if the form has already been customized\nFind the field that needs to be updated, make the changes, and click Save Changes.\nIn this example, the Company Name field was changed to Business Name.\nAfter the member saves the updated field in the dashboard, the updated label will display on the member profile.\n## Delete an Existing Form Field\nTo delete a field, open the form in the Form Manager and find the field that needs to be removed.\nClick Delete Field from the Actions dropdown.\nImportant: If a me",
+    "breadcrumb": [
+      "Solution home",
+      "Section: Toolbox",
+      "Form Manager",
+      "How To Edit Member Dashboard Forms & Add Custom Fields"
+    ],
+    "links": [],
+    "images": [
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12091285359/original/pGw8IMBNpwDdx9vmYGj1ZEB_W_BHa3zvBA.png?1618331242",
+        "alt": "",
+        "status": "unprocessed"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12127606905/original/jMQbVt3j9IOZ7OkuS3PEiIv8KbBBkvPegg.png?1687981563",
+        "alt": "",
+        "status": "unprocessed"
+      }
+    ],
+    "stamp": "2026-05-25T19:50:05-07:00",
+    "captured": "2026-12-12T14:14:19+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000033058-how-to-edit-the-footer",
+    "title": "How to Edit the Footer",
+    "body": "## How to Edit the Footer\nThe footer of every Brilliant Directories website is controlled through the Menu Manager. This article covers editing the footer content, links, and column layout.\nTo edit the content in the footer or add additional links, follow the steps below.\n1. Go to Toolbox >> Menu Manager and click Customize on the Footer Menu:\n2. Click the green button to collapse the menu items:\n3. Click, hold, and drag the bottom corner of the text box to make it larger, allowing the text to be edited more easily:\n4. The links can be edited in the highlighted text area:\n5. The order and position of the columns can be adjusted in the Outer <li> CSS Class field:\nAdditional information: How to Edit the Options for Menu Links\n6. Inside the Actions drop-down, menu items can be added, cloned, or deleted:\n7. Hide Item, this will hide the option from showing in the frontend, allowing to still keep the content in the menu.",
+    "breadcrumb": [
+      "Solution home",
+      "Section: Toolbox",
+      "Menu Manager",
+      "How to Edit the Footer"
+    ],
+    "links": [
+      "https://bootstrap.brilliantdirectories.com/support/solutions/articles/12000052181"
+    ],
+    "images": [
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12180301735/original/S_GNVFIfYxXmvV3yoJNLZe_tuewu8Vgyyw.png?1781232660",
+        "alt": "",
+        "status": "unprocessed"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12180301805/original/8jW58kYh2dK8XEUFOT7-hPYt4iR36CYAlg.png?1781232915",
+        "alt": "",
+        "status": "unprocessed"
+      }
+    ],
+    "stamp": "2026-06-11T20:02:24-07:00",
+    "captured": "2026-12-12T14:14:20+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000039479-export-member-data",
+    "title": "Export Member Data",
+    "body": "## Export Member Data\n##\n## Overview\nThe data for the website’s members is conveniently stored and accessible within the website admin panel. Sometimes it’s necessary to export this data to be used for other purposes.\nThe Export Member Data add-on can quickly export specific member data (email addresses, phone numbers and more) into a .csv file that can downloaded and used with other applications.\nHow To Get This Add-On\n• Websites with the VIP Add-Ons Club automatically have this add-on available:\nJoin The VIP Add-Ons Club\n• Purchase Individually: Export Member Data Add-On\n## Using the Add-On\nThis tool helps export members with ease. With this tool, one will be able to filter certain members and export the member's information. To use this simply follow these steps:\nIn the admin dashboard go to My Members » Search Members. Filter the members if needed, hover over List Actions and click Export List of Current Member Results to export the search results:\nSelect the fields to export or simply tick Select All Fields, then click Continue with Export:\nThe whole flow, from List Actions to Continue with Export:\nOn the next export, the previously selected fields will be remembered for future exports. These fields will be displayed in Selected Fields, with the number of selected fields beside the heading:\nImportant Note: If the Multi-Location Listing Add-On is active on the site, a field will become available for the admin to select and include them in the export file:\nAll service areas will be included in parenthesis and will be comma separated:\nImportant Note: If the Member Credits System Add-On is active and the enable_credit_system setting is on, a member_credit_balance field becomes available. It exports each member's current credit balance, and members without a billing rec",
+    "breadcrumb": [
+      "Solution home",
+      "Add-On Documentation",
+      "Export Member Data",
+      "Export Member Data"
+    ],
+    "links": [
+      "https://www.brilliantdirectories.com/vip-add-ons-club",
+      "https://www.brilliantdirectories.com/export-member-data-add-on"
+    ],
+    "images": [
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12187555628/original/oU-NSUv3PjfV5NmIDD8kWkTHQjRNx3WemA.png?1793214044",
+        "alt": "The Search Members page with Search Members marked in the sidebar, List Actions opened and Export List of Current Member Results marked.",
+        "status": "unprocessed"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12187555629/original/QqE_QjODMjEbzgwUteotRaLI9LRKP7TsgA.png?1793214045",
+        "alt": "The Export Members window with the Select All Fields checkbox and the Continue with Export button marked.",
+        "status": "unprocessed"
+      }
+    ],
+    "stamp": "2026-10-29T09:57:28-07:00",
+    "captured": "2026-12-12T14:14:21+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000044726-settings-design-settings-color-sets",
+    "title": "Settings » Design Settings » Color Sets",
+    "body": "## Settings » Design Settings » Color Sets\n## Understanding Color Sets\nBrilliant Directories recognizes that not every website owner has a background in graphic design. While some users excel at sales, business development, and operations, others may prefer a simpler approach to website design customization. To help streamline the design process, Brilliant Directories, in collaboration with its user community, has created a collection of ready-made color templates.\nMore than 300 professionally designed Color Sets are available, providing a wide range of style options for different industries, branding preferences, and website aesthetics. To streamline the selection process, Color Sets are organized by color tags, allowing administrators to browse templates by preferred color scheme quickly.\nThis categorization helps reduce the time required to find a suitable design and makes it easier to identify Color Sets that align with an organization's branding requirements.\n## What Are Color Sets?\nThe software includes a wide range of design settings that allow for fully customized color schemes and branding.\nColor Sets provide a simplified alternative by combining multiple design settings into predefined templates that can be applied with a single selection.\n## Accessing Color Sets\nColor Set options can be found in the Admin Panel under: Settings → Design Settings → Color Sets\n## Applying a Color Set\nTo apply a Color Set to the website:\n• Select the desired Color Set template.\n• Click the Save Changes button in the upper-right corner of the Admin Panel.\n• Refresh the website cache. For additional information, refer to Refreshing the Cache of the Website.\n• Refresh the Admin Panel page by pressing Ctrl + Shift + R on the keyboard.\n• Visit the website by clicking the website previ",
+    "breadcrumb": [
+      "Solution home",
+      "Section: Settings",
+      "Design Settings",
+      "Settings » Design Settings » Color Sets"
+    ],
+    "links": [],
+    "images": [
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12180139603/original/LQHhWQ2naspKPV5sw5-prDDw_KxLFQUyjg.png?1781024214",
+        "alt": "",
+        "status": "unprocessed"
+      }
+    ],
+    "stamp": "2026-06-09T09:59:56-07:00",
+    "captured": "2026-12-12T14:14:22+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000046630-design-settings-button-colors",
+    "title": "Design Settings » Button Colors",
+    "body": "## Design Settings » Button Colors\n## Button Colors\nThis article reviews the available button colors for the website, the colors set here will affect all the buttons with that specific CSS class, across the entire website. The available CSS classes are: Primary, Success, Info, Warning, Danger, Default\nTo edit these colors navigate to\n• Settings\n• Design Settings\n• General\n• Button Colors\n## Visual Guide of the Button Colors\n## Button Corner Style\nThe available options are Rounded, Square, or Circle corners:\n## Rounded Corners\n|\n## Square Corners\n|\n## Circle Corners\n|\n## Primary Button Background & Primary Button Text\n##\n##\n## Success Button Background & Success Button Text\n##\n## Info Button Background & Info Button Text\n##\n## Warning Button Background & Warning Button Text\n## Danger Button Background & Danger Button Text\n##\n## Default Button Background & Default Button Text\n##\n## Bookmark Favorites Button Settings\nThese settings are part of the Bookmark My Favorites Add-On.\nEnable Bookmark Counter\n##\nFavorite Icon\nFavorite Icon Active Color\n##\n## Favorite Icon Disabled Color\n## How To Identify What Button is Used in the Front-End\nButtons are used throughout your site for a wide variety of functions, making it difficult to document every instance where a specific button appears. Instead of attempting to list every location, this guide focuses on helping users identify which button is being used by examining its class in the front end. By inspecting a button's class, it can be determined which color scheme or design settings apply to it.\nFor those unfamiliar with the inspect tool, this resource provides a quick overview:\nHow to Use Inspect Tool in Any Browser\n## Primary Button\nThe class btn-primary is applied to this button. Below is an example from the front end:\n## Succ",
+    "breadcrumb": [
+      "Solution home",
+      "Section: Settings",
+      "Design Settings",
+      "Design Settings » Button Colors"
+    ],
+    "links": [
+      "https://bootstrap.brilliantdirectories.com/support/solutions/articles/12000049688",
+      "https://zapier.com/blog/inspect-element-tutorial/"
+    ],
+    "images": [
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12134516961/original/iS6QaqDqkkqMdnGth-EJlEYncdCDvtWB-A.png?1700102885",
+        "alt": "",
+        "status": "unprocessed"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12134517130/original/iT1YWH2zGYbubhqZ_C6Kvv4YPccZ2QDmWA.png?1700103612",
+        "alt": "",
+        "status": "unprocessed"
+      }
+    ],
+    "stamp": "2025-01-27T09:05:38-07:00",
+    "captured": "2026-12-12T14:14:23+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000046487-how-to-create-new-membership-plans-add-free-or-paid-membership-plans",
+    "title": "How to Create New Membership Plans - Add Free or Paid Membership Plans",
+    "body": "## How to Create New Membership Plans - Add Free or Paid Membership Plans\nThis article explains how to set up free membership plans. With a free membership plan, members do not need to pay to join the website.The same process applies to paid membership plans by configuring a sign-up price.\nTo set this up, follow the steps below:\n1. Navigate to the admin and click Finance » Membership Plans. Find the membership plan that needs to be set as \"Free\" and click Edit:\n2. Then go to the \"Sign Ups & Upgrades\" tab and make sure that the \"Account Type\" is Free.\nWhen 'Free' is selected, the pricing options will be hidden.\nThe only pricing option that remains visible is Price to Purchase Leads\nUsually, free members need to pay for leads and any other paid posts or services offered by the admin.\n3. Also in the Sign Ups & Upgrades tab, make sure to select \"Sign Up Email Sent\" --> \"Welcome-basic\" and also make sure the \"After Sign Up, Set Account Status As:\" is set to \"Inactive Account, Requires Email Verification\".\nThis way, members must verify their email addresses before their accounts become active\n4. When everything has been set up, create a test member.\nTo do this, scroll up and click the \"Sign Up Page\" button:\nThe 'Select a Payment Option' section will no longer appear and the system will display this form where members can add their email and password.\nAdditional documentation for setting up recurring payments is available here: Setting up Recurring Payments\nTo create one-time subscriptions, read this article: Setting up One Time Payments\nTo edit the amounts displayed on the /join page, read these articles:\n• Side-By-Side Pricing Plans: How To Link Membership Plans To The Price Matrix\n• Guide 5. How to Edit Public Pricing Page (the /join page)",
+    "breadcrumb": [
+      "Solution home",
+      "Section: Finance",
+      "Membership Plans",
+      "How to Create New Membership Plans - Add Free or Paid Membership Plans"
+    ],
+    "links": [
+      "https://support.brilliantdirectories.com/solution/articles/12000046485",
+      "https://support.brilliantdirectories.com/solution/articles/12000043478"
+    ],
+    "images": [
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12172838095/original/gQRE0wEGETA0Rlz2zSp2bDxvIlYt2zhPYQ.png?1767713201",
+        "alt": "",
+        "status": "unprocessed"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12092391323/original/5xY-K1N11RfAopiIg5emDAhkQHTGR4XKsw.png?1620600539",
+        "alt": "",
+        "status": "unprocessed"
+      }
+    ],
+    "stamp": "2026-07-02T09:12:27-07:00",
+    "captured": "2026-12-12T14:14:24+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000019747-guide-3-how-to-customize-colors-fonts-and-more",
+    "title": "Guide 3. How to Customize Colors, Fonts and More",
+    "body": "## Guide 3. How to Customize Colors, Fonts and More\nWelcome to the Design Settings video for Brilliant Directories' Quick Start Setup Guide.\nThis video will guide you through all of the major features and customizable design options within the Design Settings of the Brilliant Directories platform.\n## Design Settings\n» Design Settings Index\nFirst, navigate to Settings >> Design Settings on the back-end and this section is organized under 5 tabs:\n## Color Sets\nThe easiest way to start designing the website would be via the Color Sets tab where the Pre-Made Color Sets can be found:\nSimply select the preferred Color Set and click Save Changes.\n## General tab\nTo customize this even further, navigate to the General tab where we have a lot of additional options:\nFont settings can be changed under the Main Website Design dropdown:\n## Themes\nThere is also the option to start with a brand new pre-made theme. More information regarding how to choose a theme for the site can be found in the article down below:\n» How To Preview & Activate A Theme",
+    "breadcrumb": [
+      "Solution home",
+      "Get Started Here",
+      "Quick Setup Guides",
+      "Guide 3. How to Customize Colors, Fonts and More"
+    ],
+    "links": [
+      "https://support.brilliantdirectories.com/support/solutions/articles/12000043606",
+      "https://support.brilliantdirectories.com/support/solutions/articles/12000009871"
+    ],
+    "images": [
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12183122691/original/uKISvC9j-rKOv4Wkhf0DGB-pYcMyzQaDVQ.png?1785869506",
+        "alt": "",
+        "status": "unprocessed"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12183122793/original/VhgHKpO1eeZ_XDcss11j3LFbggjy6El9QQ.png?1785869585",
+        "alt": "",
+        "status": "unprocessed"
+      }
+    ],
+    "stamp": "2026-08-04T11:54:34-07:00",
+    "captured": "2026-12-12T14:14:25+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000000238-recommended-image-sizes-homepage-background-image-profile-image-logo-image-",
+    "title": "Recommended Image Sizes (Homepage Background Image, Profile Image, Logo Image)",
+    "body": "## Recommended Image Sizes (Homepage Background Image, Profile Image, Logo Image)\nWhen adding an image to a site for styling factors or updating a profile image we many times ponder what the recommended image size should be. This mostly depends on several factors. At Brilliant Directories, depending on the place where the image will be used, shown, and scrolled on, the image can change its recommended size.\n## Homepage Background Images\nWe recommend sizes between 700px X 250px to sizes like 1400px X 400px. The reason for this is that most partners have either, mobile members, desktop members, or both. If the website happens to focus on selling through a mobile environment only, then images would simply need to be smaller to accommodate for the smartphone size (and speed of loading). If however, the members are mostly Desktop users, then the sizes mentioned above would be ideal. Lastly, if dealing with a mix of both, the smaller sizes recommended above are better.\nAnother point to mention is the resolutions the members will have. If they typically use a 1366x768 resolution (Typically found in 720p screens), then an image of around 700+ in width should be enough. But the same image on a 1920x1080 resolution (A 1080p screen) will simply look horrible since it will not take the full width of the site (And will look cut from the member's perspective). So it is more important to make sure that the width of an image is long enough than the actual height of it. This is not taking into account the 2K, 4K, and Retina Scan technologies than expand upon this.\nLastly, there is the size and format of images. We recommend image formats to be JPG and PNG. JPG will offer in many cases smaller size, but will not offer transparency. PNG will offer an almost similar size (if optimized corr",
+    "breadcrumb": [
+      "Solution home",
+      "Section: Developer Hub",
+      "Image Settings",
+      "Recommended Image Sizes (Homepage Background Image, Profile Image, Logo Image)"
+    ],
+    "links": [],
+    "images": [
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12000129166/original/xbrilliant-directories.png.pagespeed.ic.cnSJySi_rP.png?1451505840",
+        "alt": "",
+        "status": "unprocessed"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12053448237/original/Yrw0SWxoOdzL4UJdb_dzMIUw5NtecEHadg.png?1562953100",
+        "alt": "",
+        "status": "unprocessed"
+      }
+    ],
+    "stamp": "2026-06-09T14:39:24-07:00",
+    "captured": "2026-12-12T14:14:26+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000045051-design-settings-logo-designer",
+    "title": "Design Settings » Logo Designer",
+    "body": "## Design Settings » Logo Designer\n## Logo Designer\nThis article explains how to use the Logo Designer tool, which will be used on the front end until the website owner uploads a logo image to the website.\n## Visual Guide of the Logo Designer tool\nTo edit this section, navigate to:\n• Settings\n• Design Settings\n• Logo Designer\nImportant: The logo added via Settings >> General Settings >> Brand Images >> Website Logo will replace this designed logo. This new logo is also going to remove the Logo Slogan, if a slogan is needed we recommend adding the slogan to the Logo Image.\n## 1. Logo Designer\nThis section will edit the Main Title of the website, this will only show up if the image does not have a logo image.\n|\n##\n## 2. Logo Slogan\nThis section will edit the Logo Slogan of the website, this will only show up if the image does not have a logo image.\n|\n## 3. Logo Title Color\nThis section will edit the Logo Title Color of the website, this will only show up if the image does not have a logo image.\n|\n##\n## 4. Logo Slogan Color\nThis section will edit the Logo Slogan Color of the website, this will only show up if the image does not have a logo image.\n|\n## 5. Logo Font Family\nThis section will edit the Logo Font Family of the website, this will only show up if the image does not have a logo image.\n|\n## 6. Logo Font Size\nThis section will edit the Logo Font Size of the website, this will only show up if the image does not have a logo image.\n|\n## 7. Display Logo Icon\nThis section will display the Logo Icon for the logo of the website, this will only show up if the image does not have a logo image.\n|\n## 8. Select Logo Icon\nThis section will set the icon used for the logo of the website, this will only show up if the image does not have a logo image.\nSelect a logo that matches the ",
+    "breadcrumb": [
+      "Solution home",
+      "Section: Settings",
+      "Design Settings",
+      "Design Settings » Logo Designer"
+    ],
+    "links": [],
+    "images": [
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12134097390/original/HSeZrrDkhgbySqq3_age46POCCwNybpKCA.png?1699391345",
+        "alt": "",
+        "status": "unprocessed"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12134097597/original/l1xsQqkugURLkqLhMz8tEHkDmBJQ6fh3hA.png?1699391534",
+        "alt": "",
+        "status": "unprocessed"
+      }
+    ],
+    "stamp": "2023-11-07T14:33:02-07:00",
+    "captured": "2026-12-12T14:14:27+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000001016-how-to-set-a-default-social-media-image",
+    "title": "How to Set a Default Social Media Image",
+    "body": "## How to Set a Default Social Media Image\nWhen a page of the website is shared on social media such as Facebook, LinkedIn or X, an image appears with the shared link. General Settings has an option to choose the image that is shared by default when a page has no more specific image of its own.\nThese are the images the website looks for, in order of precedence:\n• Specific image for a static page\n• For member profile pages: the member's own Listing Social Meta Image, then the member's cover photo, logo or profile photo\n• Post image or album photo (for posts like events, articles and coupons, the post's image or a video's thumbnail; for albums like photo albums, properties and classifieds, the album's first photo)\n• The Social Media Shared Image of the page's SEO template\n• Default Social Media Image\n• Image from the Default Homepage Slideshow\n• The homepage Hero Background Image (Settings > Design Settings > Homepage tab)\n• Website Logo\nThe system searches down the list to see if each of those items exists. If #1 exists, it is used; if not, the system checks #2, and so on. Items #6 to #8 are used only when no Default Social Media Image has been set.\nSo the default social media image is used only when nothing more specific is available for that page. An SEO template's Social Media Shared Image is also a fallback: it never replaces a post's own image, a member's photo or logo, or an album photo. Setting it up is covered in \"How To Edit The SEO For Social Media Sharing for SEO Templates\".\nSome example scenarios:\n• Sharing a profile page uses the member's own Listing Social Meta Image when one is set; otherwise it uses the member's profile photo or logo, depending on whether the listing is for an individual or a company\n• Sharing a coupon uses the image the member uploaded f",
+    "breadcrumb": [
+      "Solution home",
+      "Section: Settings",
+      "General Settings",
+      "How to Set a Default Social Media Image"
+    ],
+    "links": [
+      "https://support.brilliantdirectories.com/support/solutions/articles/5000682655",
+      "https://developers.facebook.com/tools/debug/"
+    ],
+    "images": [
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186739992/original/hhAWkUmiFrng0ucH9AB6Sqi0pyD1mNgTmA.png?1791943286",
+        "alt": "General Settings in the admin with Settings > General Settings, the Brand Images tab and the Default Social Media Image card highlighted.",
+        "status": "unprocessed"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186739993/original/8tP_9IEmDEAo1fulAE-sPunPx6UVjWa9XA.png?1791943287",
+        "alt": "A front-end article page titled Planning a Community Cleanup Day that has no post image, highlighted.",
+        "status": "unprocessed"
+      }
+    ],
+    "stamp": "2026-10-20T16:57:46-07:00",
+    "captured": "2026-12-12T14:14:28+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000662041-how-search-result-ordering-and-distance-sorting-work",
+    "title": "How Search Result Ordering and Distance Sorting Work",
+    "body": "## How Search Result Ordering and Distance Sorting Work\n## Overview\nThe following explains three search result behaviors that are commonly misunderstood. Each section describes how the system is designed to work and why.\n## 1 — Searching by State, Country, or Region Does Not Produce Distance-Sorted Results\nWhen a visitor searches using a state, country, province, or county name, for example, \"Texas,\" \"California,\" or \"United Kingdom\", the system does not sort results by distance. This is by design.\nDistance sorting only activates when the searched location resolves to a specific point on a map, such as a city name, zip code, postal code, or street address. These location types have a precise latitude and longitude coordinate, which the system uses as the reference point for calculating member distances.\n⚠ NOTE — If Distance Sorting Is Not Appearing for City or Zip Code Searches: If distance is not calculating correctly even when a specific city or zip code is searched, verify that the members in the results have been geocoded. Members without geocoded coordinates will not have distance values and will not sort correctly by distance, regardless of the location searched. Reference: How To Geocode Members\n## 2 — Results Are Sorted by Distance from the Searched Location, Not the Visitor's Physical Location\nWhen a visitor searches for a location, the system returns members sorted by their proximity to the searched location, not by their proximity to the visitor's current physical position.\nFor example, a visitor located in Chicago who searches for \"90210\" will see members sorted by their distance from the Beverly Hills area, not from Chicago. This is the intended behavior.\nThis design allows a visitor to search for businesses or listings near a hotel, a client's office, or a",
+    "breadcrumb": [
+      "Solution home",
+      "Section: My Members",
+      "Search Members",
+      "How Search Result Ordering and Distance Sorting Work"
+    ],
+    "links": [
+      "https://support.brilliantdirectories.com/support/solutions/articles/12000044148",
+      "https://bootstrap.brilliantdirectories.com/support/solutions/articles/12000000821"
+    ],
+    "images": [],
+    "stamp": "2026-06-23T06:52:51-07:00",
+    "captured": "2026-12-12T14:14:29+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000032881-easy-coupon-codes",
+    "title": "Easy Coupon Codes",
+    "body": "## Easy Coupon Codes\n##\n## Overview\nWant to generate more revenue and grow the website community? The Easy Coupon Codes add-on is an incredibly simple way to give members additional discounts when signing up to the website.\nProvide the members with percentage-based and dollar-value discount codes and track the usage of all of the active coupon codes. Coupons can even be created with set start and expiration dates!\nHow To Get This Add-On\n• Websites with the VIP Add-Ons Club automatically have this add-on available:\nJoin The VIP Add-Ons Club\n• Purchase Individually: Easy Coupon Codes\nWhat can be done with this add-on?\n• Track usage to see which codes are converting best.\n• Create marketing campaigns with coupon code discounts.\n• Increase the reach by distributing coupon codes to affiliate marketers.\n• Increase member signups by motivating them to save money using coupon codes.\n• Promote the discount codes on coupon sharing websites to increase online visibility.\n• Use coupon codes for member upgrades. Free to Paid or Paid --> Paid Memberships.\n• Use coupons for one-time purchase as well such as: leads, pay per post, and digital products.\n• Membership plans, choose if it will only work with certain billing cycles: monthly, yearly, semi-annually etc.\n## Enabling the Add-On\nThe coupon codes add-on is found in the admin, under Finance » Coupon Codes:\nNOTE: This tab will appear only if the Coupon codes add-on is active or if the VIP Add-Ons are enabled on the website.\nThe status menu (Show All by default) filters the list to Active or Expired coupons, or back to Show All:\nTo create a coupon, click on the \"New Coupon Code\" button at the top right:\nIt will open the \"Add Coupon Code\" form:\n## Enter Coupon Code\nAdd the name of the coupon:\nFor example: If it is a Facebook promo cod",
+    "breadcrumb": [
+      "Solution home",
+      "Add-On Documentation",
+      "Easy Coupon Codes",
+      "Easy Coupon Codes"
+    ],
+    "links": [
+      "https://www.brilliantdirectories.com/vip-add-ons-club",
+      "https://www.brilliantdirectories.com/easy-coupon-codes-add-on"
+    ],
+    "images": [
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186737946/original/WaOLCane6OPX393YFZrzJtC3NCXa5gsQTA.png?1791937686",
+        "alt": "Finance » Coupon Codes highlighted in the admin menu, with the Coupon Codes list open beside it.",
+        "status": "unprocessed"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186737951/original/7e12uNzgra54HTGo0shwjFnWQML4mJS8fw.png?1791937688",
+        "alt": "The status filter above the Coupon Codes list, set to Show All.",
+        "status": "unprocessed"
+      }
+    ],
+    "stamp": "2026-11-21T15:26:49-07:00",
+    "captured": "2026-12-12T14:14:30+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000673830-finance-payment-settings-setting-up-a-payment-gateway",
+    "title": "Finance » Payment Settings - Setting Up A Payment Gateway",
+    "body": "## Finance » Payment Settings - Setting Up A Payment Gateway\nSee the steps below for connecting a payment gateway (Stripe, PayPal Standard, 2Checkout, PayPal Payments Pro, Authorize.net...).\n## 1. Set Up An Account\nIf the website does not already have an account with a supported payment gateway, set one up.\nTo see a list of all supported payment gateways, refer to this documentation.: Supported Payment Gateways\n## 2. Add New Payment Gateway\nAfter selecting a payment gateway, create an account with the chosen payment gateway if one does not already exist. Navigate to Finance » Payment Settings, where a list of available gateways is displayed. Click the \"Add New Payment Gateway\" drop-down and select the desired gateway.\nNOTE: Stripe and PayPal are the most commonly used payment gateways. However, before selecting either option, review this article \"Stripe or PayPal Standard?\"\n## 3. Account Credentials\nEach gateway requires different credentials to connect it to Brilliant Directories.\nKeep in mind that the payment gateway will use the Website Currency selected under Settings » General Settings » Localization.\nImportant Note: When adding credentials for the Stripe gateway, there will be additional validation on each key field as the valid credentials should be between 25 and 255 characters, and the key cannot include dots (ex: ....).\nIn the \"Secret or Restricted Key\" field, it is possible to enter either a standard Secret Key (beginning with sk_) or a Restricted Key (beginning with rk_).\nStripe Credentials - How To Roll Key\n## 4. Verify \" Active \" Status\nComplete a test transaction by signing up as a new member on the front-end of the website.\n## Updating a Payment Gateway\nWhen adding an additional payment gateway, a notification will show indicating that making the new gat",
+    "breadcrumb": [
+      "Solution home",
+      "Section: Finance",
+      "Payment Settings",
+      "Finance » Payment Settings - Setting Up A Payment Gateway"
+    ],
+    "links": [
+      "https://support.brilliantdirectories.com/support/solutions/articles/12000006843",
+      "https://support.brilliantdirectories.com/solution/articles/12000043160"
+    ],
+    "images": [
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12159945105/original/bFrhPSZcRKGsJXG8FDL-Y4No-Zk7myrhLg.png?1744725847",
+        "alt": "",
+        "status": "unprocessed"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12160605908/original/p9GdBmMEh-cb6ZoAKpZAlKu1bL9TmeZ91A.png?1745948869",
+        "alt": "",
+        "status": "unprocessed"
+      }
+    ],
+    "stamp": "2026-07-15T09:16:59-07:00",
+    "captured": "2026-12-12T14:14:31+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000649894-what-does-each-ticket-status-mean",
+    "title": "What Does Each Ticket Status Mean",
+    "body": "## What Does Each Ticket Status Mean\nIn the My Support Tickets module, each ticket includes a Status label so it’s easy to see where the request stands at a glance.\nUse the All Statuses dropdown above the ticket list to filter by status and quickly focus on the tickets that matter right now.\n• Open\n• In Progress\n• Responded\n• Resolved\n• Closed\n## Open\nYour ticket has been sent, and is currently being worked on.\n## In Progress\nThis status is placed on a ticket when the development team is working on the resolution to what was reported in the ticket.\n## Responded\nOur support team has replied with a resolution or follow up questions.\n## Resolved\nOnce a ticket is marked Resolved, the issue is considered ready to close out. If anything is still pending, reply to the ticket and it will automatically reopen; after 48 hours in Resolved, the ticket will move to Closed.\n## Closed\nThe original issues that was submitted has been resolved and the ticket closed.\n## Pending\nPending means the ticket is currently on hold while additional information or next steps are needed before it can move forward.",
+    "breadcrumb": [
+      "Solution home",
+      "Get Started Here",
+      "Using The Support Center",
+      "What Does Each Ticket Status Mean"
+    ],
+    "links": [],
+    "images": [
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12174887591/original/g-D4OjOqfUM6-Pl7JhZ9Cahy_XCQvrvD1g.png?1771466322",
+        "alt": "",
+        "status": "unprocessed"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12174888087/original/ZJK74-rq-cZ0dU9-AHrveKQaQxTEAO3RDQ.png?1771467551",
+        "alt": "",
+        "status": "unprocessed"
+      }
+    ],
+    "stamp": "2026-02-18T19:27:18-07:00",
+    "captured": "2026-12-12T14:14:32+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000558363-emails-email-accounts",
+    "title": "Emails » Email Accounts",
+    "body": "## Emails » Email Accounts\nEmail accounts (mailboxes) at the website's own domain, such as support@example.com, are created and managed in Settings > Domain Manager > Mailboxes. The Emails > Email Accounts menu item opens that tab directly.\n## Before starting\n• Connect a custom domain to the website. A free directoryup.com address has no mailboxes of its own.\n• Confirm which provider receives the domain's email. Mailboxes on the website's hosting receive new mail only when the domain's MX records point to them.\n## Open the email accounts\n• In the admin, open Emails.\n• Click Email Accounts.\n• Domain Manager opens on the Mailboxes tab, which lists the mailboxes, their storage use, and where the domain's email is delivered.\nEmail Accounts in the Emails menu (1) opens Domain Manager on the Mailboxes tab (2).\n## Create and manage mailboxes\nOn the Mailboxes tab, Add a mailbox creates a new mailbox with its password and storage limit. Each mailbox in the list offers Open webmail, Set up for the settings to enter in Outlook, Apple Mail, or a phone, and More for changing the password or storage limit or deleting the mailbox. The full steps are in Settings » Domain Manager » Mailboxes and Email Routing.\nGeneric addresses such as info@ are more often treated as spam by receiving mail systems. Addresses such as support@, admin@, or contact@ are usually a better choice.\n## When the previous Email Accounts page appears\nThe previous Manage Email Accounts page still opens in two cases:\n• The website uses a free directoryup.com address. The page explains that a live domain name must be connected before email accounts can be set up, and offers Connect Live Domain. See How to Connect a Domain to a Brilliant Directories Website.\n• The administrator's role does not include access to the Dom",
+    "breadcrumb": [
+      "Solution home",
+      "Section: Emails",
+      "Email Accounts",
+      "Emails » Email Accounts"
+    ],
+    "links": [
+      "https://support.brilliantdirectories.com/support/solutions/articles/12000109760",
+      "https://support.brilliantdirectories.com/support/solutions/articles/12000019271"
+    ],
+    "images": [
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186415572/original/0_RFHNGWzxRNTrt3i385M8zCmScYPSCYpg.png?1791392588",
+        "alt": "Admin Emails menu with Email Accounts highlighted (1) and Domain Manager opening on its Mailboxes tab (2).",
+        "status": "unprocessed"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186358595/original/8ZBIk7xdczVdG2JjzsZeChbSSdKHPbks4Q.png?1791318600",
+        "alt": "Manage Email Accounts message saying a live domain must be connected first, with the Connect Live Domain button highlighted.",
+        "status": "unprocessed"
+      }
+    ],
+    "stamp": "2026-10-13T14:46:38-07:00",
+    "captured": "2026-12-12T14:14:33+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000614045-can-i-host-a-wordpress-site-on-brilliant-directories-",
+    "title": "Can I host a Wordpress site on Brilliant Directories?",
+    "body": "## Can I host a Wordpress site on Brilliant Directories?\nNo. WordPress cannot be hosted on a Brilliant Directories account.\nThe hosting account that runs the directory is meant for the directory alone, and no third-party software, including WordPress, can be installed there. Brilliant Directories cannot guarantee the security of third-party platforms such as WordPress, so hosting them would put the website, and the other websites on the same server, at risk.\n## Show the directory inside an existing WordPress website\nA directory can be shown inside a WordPress website that is hosted elsewhere, in a folder of that site such as www.mybusiness.com/directory. In Settings > Domain Manager, choose My WordPress website to get a license key, then enter it in the Brilliant Directories plugin for WordPress. The WordPress website stays with its own host, and the directory keeps running on Brilliant Directories. See Settings » Domain Manager » Connect a WordPress Website.\n## Run WordPress on a subdomain\nWordPress can also run as a separate website on a subdomain of the same domain, such as blog.yourdomain.com. Host it either with an upgraded plan from WordPress.com, or with a separate web hosting account that runs the free self-hosted version of WordPress.\nSome popular web hosts include:\n• Bluehost.com\n• Arvixe.com\n• 1and1.com\n• GoDaddy.com",
+    "breadcrumb": [
+      "Solution home",
+      "Get Started Here",
+      "Common Questions & Troubleshooting",
+      "Can I host a Wordpress site on Brilliant Directories?"
+    ],
+    "links": [
+      "https://support.brilliantdirectories.com/support/solutions/articles/12000110288",
+      "https://store.wordpress.com/plans/"
+    ],
+    "images": [],
+    "stamp": "2026-10-26T11:46:11-07:00",
+    "captured": "2026-12-12T14:14:34+00:00"
+  },
+  {
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000665570-ssl-https-faq",
+    "title": "SSL / HTTPS FAQ",
+    "body": "## SSL / HTTPS FAQ\n## Why would I want to secure my site with SSL / HTTPS?\nThere are many benefits to securing the website with an SSL Certificate / HTTPS:\n• All payment pages can use their own domain name, rather than the default secured \"securemypayment.com\" domain name that processes payments by default\n• Increased confidence from the site's member's and visitors\n• Potentially higher rankings from Google and other search engines (more information about Google's use of HTTPS as a ranking signal here)\n• Overall increased security for all non-billing information submitted on the site (all billing information is already secured by SSL / HTTPS by default for all sites)\n• The Admin area of the site is automatically secured with HTTPS\nIf the admin would like the site to receive all of the benefits above, we offer an SSL Security Add-On.\n## What do I get when I order the SSL / HTTPS Add-On?\nWhen purchasing this service, the admin will receive the following:\n• One-click configuration and Installation of the SSL certificate on the website\n• An update to the entire website to enable the use HTTPS for all pages, including the Member Dashboard and Admin area\n• If the site has the SSL add-on enabled, the system will automatically proceed with SSL installation after a domain name change without prompting the user, ensuring the website has a secure connection\n• Setup of the billing pages of the site to use their own domain instead of SecureMyPayment.com\n• An update to the server files to redirect all old HTTP pages to the new HTTPS pages\nCurrent pricing is on the SSL Security Add-On page, and the add-on keeps the certificate renewed automatically for as long as it is active. If the admin installs their own 3rd party SSL Certificate instead, there is no charge from us (see the FAQ be",
+    "breadcrumb": [
+      "Solution home",
+      "Add-On Documentation",
+      "Managed SSL Security",
+      "SSL / HTTPS FAQ"
+    ],
+    "links": [
+      "https://www.brilliantdirectories.com/ssl-secure-website",
+      "https://support.brilliantdirectories.com/support/solutions/articles/12000069456"
+    ],
+    "images": [],
+    "stamp": "2026-10-22T10:18:55-07:00",
+    "captured": "2026-12-12T14:14:35+00:00"
+  }
+]

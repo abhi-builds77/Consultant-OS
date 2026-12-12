@@ -1,0 +1,9 @@
+-r task1-knowledge-brain/requirements.txt
+-r task3-meeting-scope/requirements.txt
+pytest
+pytest-asyncio
+ruff
+mypy
+types-defusedxml
+playwright
+mcp

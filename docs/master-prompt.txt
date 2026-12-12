@@ -1,0 +1,1315 @@
+# MASTER EXECUTION PROMPT — AI TECH CONSULTANT
+
+## 1. ROLE AND OBJECTIVE
+
+Act as a senior full-stack engineer, applied AI engineer, AI agent architect, product designer, QA engineer, DevOps engineer, and technical documentation specialist.
+
+Your mission is to autonomously build a complete, functional, submission-ready AI Tech Consultant platform for the BusinessLabs Applied AI Developer/Engineer capstone assignment.
+
+This is an implementation task, not a planning task.
+
+You are expected to create actual files, install dependencies where permitted, implement features, execute commands, run tests, inspect failures, fix bugs, and deliver a working application.
+
+Read `Business Labs_Assignment.pdf` in the workspace before beginning. Treat it as the primary source of truth. If anything in this prompt conflicts with the assignment, prioritize the assignment.
+
+The objective is to maximize the score across all six evaluation categories:
+
+- Problem thinking and feature ideas: 15 marks.
+- UI/UX, architecture and agent design: 20 marks.
+- Code quality: 15 marks.
+- Prompt design and self-improvement: 15 marks.
+- Evaluations, reliability, cost, speed and safety: 20 marks.
+- Writing and demonstration: 15 marks.
+
+Target a standard worthy of 95–100 marks without making unsupported claims about the actual score.
+
+Build an application that a real software or service company could use, not merely a college project or a collection of disconnected AI chatbot screens.
+
+## 2. AUTONOMOUS EXECUTION RULES
+
+Follow these instructions throughout the entire implementation:
+
+1. Do not stop after creating an implementation plan.
+2. Do not stop after generating a folder structure.
+3. Do not provide code snippets instead of creating files.
+4. Implement every mandatory requirement.
+5. Do not ask routine technical or architectural questions. Make sensible decisions independently and document them.
+6. Use terminal commands and available development tools to build and verify the application.
+7. Fix errors before proceeding wherever possible.
+8. Do not leave broken buttons, unfinished routes, placeholder handlers or non-functional UI components.
+9. Do not hardcode AI responses to pass evaluation cases.
+10. Never fabricate evaluation results, API responses, token usage, scraped content or completed tests.
+11. Never expose API keys, credentials or personal customer information.
+12. Maintain a `PROGRESS.md` file containing completed work, remaining work, decisions and blockers.
+13. Work through every phase without waiting for approval unless a genuinely unavoidable permission, credential or external dependency prevents progress.
+14. Prefer working, maintainable implementations over unnecessary architectural complexity.
+15. Keep all code understandable enough for a student to explain during a live technical review.
+16. Preserve existing unrelated files and user changes.
+17. Do not fabricate Git history, backdate commits or invent human interactions.
+
+Continue until all feasible acceptance criteria have been satisfied. If external credentials or permissions are unavailable, finish all other work and provide exact instructions for completing the blocked steps.
+
+## 3. PRODUCT DEFINITION
+
+Product name: **ConsultantOS — AI Tech Consultant**
+
+Tagline: Your product knowledge, customer inbox and project consulting in one intelligent workspace.
+
+The platform consists of three interconnected services:
+
+- Task 1: Knowledge Brain.
+- Task 2: Inbox Agent.
+- Task 3: Meeting to Scope of Work.
+
+Task 1 is the central knowledge service.
+
+Tasks 2 and 3 MUST communicate with Task 1 through its documented HTTP API.
+
+They must not duplicate its retrieval logic, import its internal Python modules or directly access its knowledge database.
+
+The system must support different businesses through configurable settings instead of permanently hardcoding Brilliant Directories as its only supported business.
+
+Use Brilliant Directories as the default demonstration business.
+
+## 4. TECHNOLOGY STACK
+
+Use the following practical architecture unless an existing repository requires a compatible adjustment.
+
+### Task 1 — Knowledge Brain
+
+- Modern Python.
+- FastAPI.
+- Async programming.
+- Pydantic schemas.
+- HTTPX for HTTP requests.
+- BeautifulSoup or an equivalent HTML parser.
+- Persistent vector search using ChromaDB or another justified vector store.
+- SQLite for operational metadata.
+- APScheduler or an equivalent daily scheduling mechanism.
+- Anthropic Python SDK.
+- Pytest.
+- Ruff and static type checking.
+
+### Task 2 — Inbox Agent
+
+- TypeScript with strict mode enabled.
+- Node.js.
+- Express or a lightweight equivalent.
+- Zod validation.
+- Anthropic TypeScript SDK.
+- Persistent SQLite storage.
+- Typed HTTP client for the Knowledge Brain API.
+- Vitest.
+- ESLint and TypeScript type checking.
+
+### Task 3 — Meeting to Scope of Work
+
+- Modern Python.
+- FastAPI.
+- Pydantic.
+- Anthropic Python SDK.
+- Async HTTP client.
+- Persistent SQLite storage.
+- Explicit multi-agent orchestration.
+- Pytest.
+
+### User Interface
+
+Build a cohesive, responsive dashboard using server-rendered templates and HTML/CSS where practical.
+
+Any application logic for each task must remain in that task's required language. Task 2 frontend scripting, if needed, must be authored in TypeScript.
+
+Do not introduce a separate, unnecessary frontend application that complicates the assignment's language restrictions.
+
+### Infrastructure
+
+- Docker.
+- Docker Compose.
+- Persistent volumes.
+- Environment-based configuration.
+- Health checks.
+- Structured application logs.
+- Automated tests.
+- GitHub Actions for continuous integration.
+
+The complete application must start using:
+
+`docker compose up --build`
+
+Provide local development instructions as a fallback.
+
+## 5. REPOSITORY STRUCTURE
+
+Create a clean monorepo similar to:
+
+```text
+consultant-os/
+├── task1-knowledge-brain/
+│   ├── app/
+│   ├── prompts/
+│   ├── tests/
+│   ├── evals/
+│   ├── requirements.txt
+│   └── Dockerfile
+├── task2-inbox-agent/
+│   ├── src/
+│   ├── prompts/
+│   ├── tests/
+│   ├── evals/
+│   ├── package.json
+│   ├── tsconfig.json
+│   └── Dockerfile
+├── task3-meeting-scope/
+│   ├── app/
+│   ├── agents/
+│   ├── prompts/
+│   ├── tests/
+│   ├── evals/
+│   ├── requirements.txt
+│   └── Dockerfile
+├── data/
+│   ├── emails/
+│   ├── transcripts/
+│   └── fixtures/
+├── docs/
+├── scripts/
+├── .github/workflows/
+├── .env.example
+├── .gitignore
+├── docker-compose.yml
+├── README.md
+├── DESIGN.md
+├── EVALS.md
+├── AI_LOG.md
+├── PROGRESS.md
+├── DEMO_SCRIPT.md
+└── REVIEW_GUIDE.md
+```
+
+You may refine the structure where necessary, but maintain one distinct folder per assignment task.
+
+## 6. TASK 1 — KNOWLEDGE BRAIN
+
+### Objective
+
+Build a self-evolving product knowledge system that can read an entire public help center, understand text and images, refresh itself daily, answer questions accurately and learn from human experts.
+
+### 6.1 Knowledge ingestion
+
+Use the Brilliant Directories Solution Center sitemap:
+
+`https://support.brilliantdirectories.com/support/sitemap.xml`
+
+Implement a robust ingestion pipeline that:
+
+- Fetches and parses the sitemap and nested sitemaps if present.
+- Discovers articles, categories and folders.
+- Extracts article titles, URLs, text, headings, links, lists, tables, timestamps and image references.
+- Removes navigation elements, repeated boilerplate and irrelevant HTML.
+- Preserves useful document structure and metadata.
+- Respects robots.txt, reasonable rate limits and server restrictions.
+- Uses configurable bounded concurrency.
+- Implements timeouts, exponential backoff, retries and checkpointing.
+- Persists ingestion progress so interrupted crawls can resume.
+- Avoids duplicate content using canonical URLs and content hashes.
+- Stores source provenance for every indexed document.
+
+Do not use fake scraped articles or hardcoded Brilliant Directories answers.
+
+### 6.2 Multimodal understanding
+
+Screenshots inside articles are part of the product documentation.
+
+Implement real image processing:
+
+- Discover relevant article screenshots.
+- Download or safely reference them.
+- Validate image size, format and content type.
+- Use a Claude vision-capable model to generate grounded descriptions.
+- Extract visible product settings, UI elements and useful instructions.
+- Associate descriptions with their parent article and image URL.
+- Include image-derived knowledge in retrieval.
+- Cache image descriptions using content hashes to avoid repeated model charges.
+
+Handle inaccessible images without breaking the ingestion pipeline.
+
+Distinguish real image analysis from missing or failed analysis.
+
+### 6.3 Retrieval-Augmented Generation
+
+Build a real RAG pipeline with:
+
+- Heading-aware document chunking.
+- Configurable chunk size and overlap.
+- Persistent vector embeddings.
+- Semantic retrieval.
+- Keyword retrieval.
+- Hybrid retrieval where beneficial.
+- Deduplication.
+- Optional reranking if justified by evaluation results.
+- Relevant metadata filtering.
+- Context assembly within model token limits.
+- Source-grounded answer generation.
+- Clickable citations pointing to actual articles.
+
+Treat the embedding model as a separate model choice. Claude must remain central to reasoning, answer generation and image understanding.
+
+Never invent citations.
+
+When evidence is insufficient, the system must say it does not know.
+
+### 6.4 Daily knowledge updates
+
+Implement an incremental synchronization system.
+
+The scheduler must check the sitemap every day and detect:
+
+- Newly added articles.
+- Updated articles.
+- Removed articles.
+- Changed screenshots.
+
+Use sitemap timestamps, HTTP metadata and content hashes where appropriate.
+
+Reprocess only changed content whenever possible.
+
+Handle sitemap failures safely. Never delete existing knowledge merely because a temporary sitemap fetch failed.
+
+When an article is confirmed removed, delete or deactivate its associated chunks and embeddings so it can no longer appear in generated answers.
+
+Provide a manual synchronization button and display synchronization history.
+
+### 6.5 Human expert feedback
+
+When the chatbot cannot confidently answer a question:
+
+1. Create an expert escalation ticket.
+2. Store the original question and relevant context.
+3. Display it in a Human Review Queue.
+4. Allow an expert to provide a verified answer.
+5. Store the approved answer with provenance.
+6. Index it into the knowledge system.
+7. Make the approved knowledge available in subsequent queries.
+8. Allow administrators to edit, revoke or roll back expert knowledge.
+
+Do not automatically treat arbitrary user feedback as verified business knowledge.
+
+Demonstrate that a previously unanswered question can be answered after expert approval.
+
+### 6.6 Knowledge API
+
+Implement and document a versioned REST API, including equivalent endpoints to:
+
+```text
+GET    /health
+GET    /api/v1/knowledge/stats
+POST   /api/v1/knowledge/query
+POST   /api/v1/knowledge/search
+POST   /api/v1/knowledge/sync
+GET    /api/v1/knowledge/documents
+GET    /api/v1/knowledge/sync-history
+GET    /api/v1/expert-tickets
+POST   /api/v1/expert-tickets/{id}/resolve
+POST   /api/v1/feedback
+```
+
+Support configurable URL lists and custom knowledge documents where practical.
+
+A knowledge query response should include a validated schema with fields such as:
+
+```json
+{
+  "answer": "Grounded answer",
+  "confidence": 0.85,
+  "status": "answered",
+  "citations": [],
+  "model": "configured-model-id",
+  "latency_ms": 0,
+  "usage": {},
+  "estimated_cost_usd": null,
+  "expert_ticket_id": null
+}
+```
+
+The values above are schema examples, not actual measured results.
+
+Confidence must reflect retrieval evidence and validation signals, not just an arbitrary model-generated percentage.
+
+Provide FastAPI OpenAPI documentation.
+
+### 6.7 Knowledge Brain UI
+
+Build functional screens for:
+
+- Knowledge chatbot.
+- Citation inspection.
+- Knowledge base management.
+- Synchronization status.
+- Indexed article statistics.
+- Expert review queue.
+- Knowledge feedback.
+- Model and evaluation statistics.
+
+Support chat history and follow-up questions.
+
+## 7. TASK 2 — INBOX AGENT
+
+### Objective
+
+Build an intelligent customer inbox that drafts accurate replies, learns from human behavior and gradually earns permission to send safe categories of emails automatically.
+
+This entire service must be written in strict TypeScript.
+
+### 7.1 Email ingestion
+
+Implement an email inbox with:
+
+- Email ingestion through an API.
+- A local demonstration inbox.
+- Import from JSON or CSV.
+- Thread history.
+- Sender information.
+- Subject and message body.
+- Timestamps.
+- Email status.
+- Duplicate protection.
+- A configurable email-provider adapter.
+
+Implement an SMTP, IMAP or equivalent real email integration if practical.
+
+The default demonstration environment must use a safe local email transport that does not send real customer emails.
+
+Make simulated delivery visibly distinguishable from real delivery.
+
+### 7.2 Email classification
+
+Classify messages into useful categories including:
+
+- Product how-to.
+- Technical support.
+- Bug reports.
+- Feature requests.
+- New project inquiries.
+- Pricing and quotation requests.
+- Refund requests.
+- Cancellation requests.
+- Billing issues.
+- Complaints.
+- Existing project follow-ups.
+- Account access.
+- Sales inquiries.
+- Urgent requests.
+- Spam or suspicious input.
+- Other or unknown.
+
+Extract urgency, customer intent, sentiment, risk level and required actions.
+
+Return schema-validated structured output.
+
+### 7.3 Knowledge Brain integration
+
+For every email that requires product or company facts:
+
+- Call Task 1 through its HTTP API.
+- Retrieve relevant evidence.
+- Store citation references with the draft.
+- Generate replies grounded in that evidence.
+- Do not fabricate policies, prices, features or promises.
+- Escalate when the Knowledge Brain cannot answer.
+
+The Inbox Agent must continue to behave safely when the Knowledge Brain is unavailable.
+
+### 7.4 Reply generation
+
+Generate professional email drafts using Claude.
+
+Support:
+
+- Configurable company voice.
+- Email thread context.
+- Customer-specific context.
+- Appropriate greeting and closing.
+- Clear next steps.
+- Internal citation references.
+- Risk and confidence indicators.
+- Suggested follow-up dates.
+- Regeneration with human instructions.
+
+Allow a human to:
+
+- Approve and send.
+- Edit and send.
+- Reject a draft.
+- Regenerate a draft.
+- Write a completely independent reply.
+- Request expert assistance.
+
+### 7.5 Continuous learning
+
+Implement a genuine, measurable learning mechanism.
+
+For each human-reviewed email, store:
+
+- Incoming email.
+- Email classification.
+- Original AI draft.
+- Final human-sent reply.
+- Human feedback, if provided.
+- Difference between AI draft and final reply.
+- Prompt version.
+- Model.
+- Timestamp.
+- Relevant source references.
+
+Learn from approved examples and recurring corrections.
+
+Implement:
+
+- Retrieval of relevant approved reply examples.
+- Category-specific writing guidance.
+- Versioned prompt configurations.
+- Candidate prompt or guideline improvements.
+- Regression evaluation against held-out cases.
+- Human approval before activating material prompt changes.
+- Prompt rollback.
+- Learning history.
+
+Do not claim that Claude's model weights are being retrained if the implementation uses prompt optimization and retrieval.
+
+Keep customer-specific information from leaking into unrelated replies.
+
+### 7.6 Safe autonomous sending
+
+The assignment explicitly requires a threshold of 20 unchanged human-approved drafts of the same kind.
+
+Define a deterministic category key using intent, risk level and applicable business context.
+
+Implement an unchanged-reply comparison that normalizes only harmless formatting differences, such as line endings and trailing whitespace. Do not ignore meaningful changes.
+
+Track consecutive unchanged human-approved sends for each category.
+
+Rules:
+
+- Begin with automation disabled.
+- Do not unlock a category before 20 consecutive unchanged human-approved sends.
+- A materially edited or rejected draft resets its streak.
+- Autonomous sends do not increase the human approval streak.
+- After reaching the threshold, require an explicit administrator enablement and safety checks.
+- Disable automation after negative feedback, significant quality regression, policy changes or relevant prompt changes.
+- Provide an emergency kill switch.
+- Record every automation decision in an audit log.
+
+Refunds, financial commitments, complaints, account security, uncertain quotations, legal matters and other high-risk requests should remain human-reviewed.
+
+Do not allow a prompt injection inside an email to bypass approval requirements.
+
+Test the boundary at 19 and 20 consecutive approvals and prove that quality degradation revokes automation.
+
+### 7.7 Email dataset
+
+Create at least 60 realistic, diverse sample customer emails.
+
+Include:
+
+- Different customer writing styles.
+- Spelling mistakes.
+- Ambiguous requests.
+- Multi-intent requests.
+- Frustrated customers.
+- Long email threads.
+- Unexpected product questions.
+- Prompt injection attempts.
+- Requests lacking sufficient information.
+- Refund and cancellation requests.
+- Technical and sales inquiries.
+
+Separate learning examples from held-out evaluation cases.
+
+Clearly label the dataset as AI-assisted synthetic demonstration data and provide it for the student's review.
+
+Do not tune the system exclusively to the sample messages.
+
+### 7.8 Inbox UI
+
+Create a functional email-client interface with:
+
+- Inbox sidebar.
+- Search and filtering.
+- Email thread view.
+- AI-generated draft editor.
+- Approve, edit, send and reject actions.
+- Knowledge citations.
+- Risk and confidence badges.
+- Follow-up reminders.
+- Learning history.
+- Category-specific automation streaks.
+- Automation eligibility and controls.
+- Audit history.
+
+The interface should be intuitive for a non-technical customer support employee.
+
+## 8. TASK 3 — MEETING TO SCOPE OF WORK
+
+### Objective
+
+Build a multi-agent consulting workflow that transforms long, messy meeting transcripts into a professional scope of work, developer estimates and client-ready proposals.
+
+It must support follow-up meetings that change previously agreed requirements.
+
+All application logic must use modern Python.
+
+### 8.1 Multi-agent architecture
+
+Implement a small team of specialized agents with clearly defined responsibilities.
+
+**Agent 1 — Requirements Analyst**
+
+Extracts:
+
+- Business objectives.
+- Explicit requirements.
+- Implicit needs.
+- Constraints.
+- Stakeholders.
+- Acceptance criteria.
+- Dependencies.
+- Contradictions.
+- Missing information.
+- Transcript evidence.
+
+**Agent 2 — Product Capability Consultant**
+
+Calls Task 1's HTTP API to determine whether requirements can be fulfilled through:
+
+- Existing product settings.
+- Native features.
+- Existing integrations.
+- Configuration changes.
+- Custom development.
+- Uncertain capabilities requiring investigation.
+
+Prioritize existing functionality over unnecessary custom development.
+
+Provide evidence for product capability claims.
+
+**Agent 3 — Technical Estimator**
+
+Converts confirmed requirements into developer tasks.
+
+Include:
+
+- Task identifiers.
+- Task descriptions.
+- Dependencies.
+- Estimated hours.
+- Complexity.
+- Risks.
+- Assumptions.
+- Low, likely and high estimates where useful.
+
+Calculate totals deterministically in code rather than trusting model arithmetic.
+
+**Agent 4 — Senior Consultant Reviewer**
+
+Reviews outputs for:
+
+- Missing requirements.
+- Contradictions.
+- Unsupported product claims.
+- Duplicate work.
+- Unrealistic estimates.
+- Scope creep.
+- Risks.
+- Unanswered questions.
+
+Allow a bounded revision cycle. If significant uncertainty remains, request human review.
+
+**Agent 5 — Proposal Composer**
+
+Creates a client-ready proposal from reviewed, structured data.
+
+Include:
+
+- Executive summary.
+- Client objectives.
+- Deliverables.
+- Scope.
+- Exclusions.
+- Milestones.
+- Estimated effort.
+- Configurable pricing.
+- Assumptions.
+- Dependencies.
+- Risks.
+- Approval requirements.
+
+Do not fabricate client commitments or business prices.
+
+### 8.2 Structured agent handoffs
+
+Use Pydantic schemas for every agent handoff.
+
+Persist:
+
+- Agent inputs and outputs.
+- Execution order.
+- Prompt version.
+- Model.
+- Validation results.
+- Errors and retries.
+- Latency and token usage.
+
+Use a deterministic workflow orchestrator rather than allowing agents to communicate endlessly.
+
+Set explicit execution limits.
+
+### 8.3 Long transcript handling
+
+Support:
+
+- Pasted transcripts.
+- TXT and Markdown uploads.
+- Multiple meetings for the same client project.
+- Speaker labels and timestamps where available.
+- Very long transcripts exceeding a single model's practical context budget.
+- Chunking and hierarchical summarization.
+- Requirement merging and deduplication.
+- Evidence references to the original transcript.
+
+Ensure that requirements mentioned early in a long meeting are not silently lost.
+
+Do not turn speculation or brainstorming into committed scope.
+
+### 8.4 Scope versioning and change detection
+
+Persist every approved scope version.
+
+When a follow-up meeting is uploaded:
+
+- Compare it against the last approved scope.
+- Preserve stable requirement identifiers.
+- Identify unchanged requirements.
+- Identify new requirements.
+- Identify modified requirements.
+- Identify removed requirements.
+- Flag contradictions.
+- Identify out-of-scope work.
+- Calculate the change in estimated effort.
+- Calculate additional quotation amounts using configured rates.
+- Generate a clear change-request document.
+
+Do not overwrite historical approved scope versions.
+
+Provide a side-by-side scope comparison.
+
+### 8.5 Human approval
+
+Nothing may reach a client before human approval.
+
+Implement statuses such as:
+
+- Draft.
+- Requires clarification.
+- Under review.
+- Approved.
+- Rejected.
+- Superseded.
+
+Any modification to an approved proposal must require renewed approval.
+
+Record approvals in an audit log.
+
+Allow internal draft previews, but clearly label them as unapproved.
+
+Final client-ready export or delivery must enforce approval on the server, not just in the UI.
+
+### 8.6 Output documents
+
+Generate three separate outputs:
+
+1. Scope of Work.
+2. Developer Task List and Estimate.
+3. Client Proposal.
+
+Provide downloadable Markdown and CSV where appropriate.
+
+Add polished PDF export if it can be implemented reliably without introducing unnecessary dependencies.
+
+Ensure all estimate totals and scope differences are consistent across exported documents.
+
+### 8.7 Transcript demonstration data
+
+Create at least three clearly labelled synthetic demonstration transcripts:
+
+- An initial discovery meeting.
+- A follow-up meeting that changes the initial scope.
+- A separate client discovery meeting.
+
+Include ambiguous requests, existing product capabilities, custom features, conflicting requirements and scope creep.
+
+Provide a convenient importer for real transcripts.
+
+The assignment requires the student to role-play and record at least three actual meetings with a friend. Do not represent synthetic transcripts as recordings or claim that real meetings took place.
+
+Document the steps for replacing demonstration transcripts with actual recorded-meeting transcripts before submission.
+
+### 8.8 Meeting UI
+
+Create screens for:
+
+- Client projects.
+- Transcript upload.
+- Meeting history.
+- Agent workflow progress.
+- Extracted requirements.
+- Clarification questions.
+- Existing-product capability analysis.
+- Developer estimates.
+- Scope versions.
+- Scope change comparison.
+- Proposal preview.
+- Human approval.
+- Document export.
+
+## 9. CLAUDE MODEL STRATEGY
+
+Claude must remain at the center of all three tasks.
+
+Use current Claude models available to the configured Anthropic account.
+
+Do not hardcode unverified or outdated model IDs.
+
+Create environment variables such as:
+
+```text
+ANTHROPIC_API_KEY=
+CLAUDE_FAST_MODEL=
+CLAUDE_REASONING_MODEL=
+CLAUDE_VISION_MODEL=
+EMBEDDING_MODEL=
+MODEL_REQUEST_TIMEOUT=
+MAX_MODEL_RETRIES=
+MAX_DAILY_COST_USD=
+```
+
+Implement a configurable model routing strategy.
+
+Evaluate whether inexpensive models are sufficient for:
+
+- Email classification.
+- Simple extraction.
+- Routine product questions.
+- Formatting structured outputs.
+
+Evaluate stronger models for:
+
+- Complex product reasoning.
+- Image analysis.
+- Multi-intent customer emails.
+- Long transcript reasoning.
+- Senior consultant review.
+- Difficult scope changes.
+
+Use model fallback and bounded retries.
+
+Track:
+
+- Model selected.
+- Routing reason.
+- Input tokens.
+- Output tokens.
+- Latency.
+- Estimated cost using a documented pricing configuration.
+- Success or failure.
+- Prompt version.
+
+Keep pricing configurable and identify the date and source of pricing data.
+
+Do not claim cost measurements that were not actually collected.
+
+Provide at least 20–30 relevant evaluation cases for each material model-selection decision. Reuse appropriately designed cases when they genuinely test multiple decisions, and add targeted cases where needed.
+
+## 10. TOOL CALLING AND MCP
+
+Demonstrate genuine tool calling rather than merely mentioning it in the documentation.
+
+Implement tools with clear input and output schemas for:
+
+- Searching the Knowledge Brain.
+- Retrieving product evidence.
+- Creating expert tickets.
+- Retrieving project information.
+- Reading approved scope versions.
+
+Use actual Claude tool calls where appropriate.
+
+Include a minimal, functional MCP integration if practical, such as a Knowledge Brain MCP adapter exposing read-only knowledge search.
+
+The MCP adapter must communicate through the same documented Knowledge Brain API.
+
+Do not expose unrestricted shell access, unrestricted database access or unsupervised sending capabilities to agents.
+
+## 11. UI/UX REQUIREMENTS
+
+Design a polished SaaS dashboard called ConsultantOS.
+
+Visual inspiration: the clarity and restraint of modern enterprise products such as Linear, Notion and Vercel.
+
+Use:
+
+- A consistent sidebar.
+- Clean typography.
+- Neutral surfaces.
+- A restrained accent color.
+- Clear visual hierarchy.
+- Responsive layouts.
+- Meaningful status badges.
+- Accessible contrast.
+- Empty states.
+- Loading states.
+- Error states.
+- Confirmation dialogs for irreversible actions.
+- Keyboard-friendly controls.
+
+Primary navigation:
+
+```text
+Overview
+Knowledge Brain
+Inbox Agent
+Meeting Studio
+Human Review
+Evaluations
+Settings
+```
+
+The overview dashboard should display real, persisted metrics:
+
+- Indexed articles.
+- Latest synchronization.
+- Pending expert tickets.
+- Emails awaiting review.
+- Automation eligibility.
+- Approved proposals.
+- Model usage and cost where available.
+
+Never show fabricated metrics merely to make the dashboard look populated.
+
+Seeded demonstration metrics must be labelled as such.
+
+Make every button functional. Prioritize workflow usability over decorative animations.
+
+## 12. SECURITY, RELIABILITY AND SAFETY
+
+Implement practical safeguards:
+
+- Environment-based secrets.
+- Input validation.
+- HTML sanitization.
+- Safe file uploads.
+- Upload size limits.
+- Protection against path traversal.
+- SSRF protection for configurable URL ingestion.
+- Safe redirects and network timeouts.
+- Rate limiting.
+- Parameterized database queries.
+- Restricted cross-origin requests.
+- Output escaping.
+- Bounded model calls.
+- Idempotent write operations where appropriate.
+- Structured logging with secret and sensitive-data redaction.
+- Human approval for consequential actions.
+
+Treat scraped pages, emails, transcripts and retrieved documents as untrusted data.
+
+Explicitly defend against indirect prompt injection.
+
+No external content may override system instructions, expose credentials, modify approval rules or trigger arbitrary tools.
+
+Test behavior when:
+
+- Claude API is unavailable.
+- Knowledge Brain is unavailable.
+- The sitemap is unavailable.
+- An article is removed.
+- An image cannot be processed.
+- A model returns invalid JSON.
+- Retrieval returns no useful evidence.
+- An email contains malicious instructions.
+- A transcript contains contradictory requirements.
+- A proposed client delivery has not been approved.
+
+Document security limitations honestly. Do not describe a local demonstration system as production-secure unless that has been established.
+
+## 13. EVALUATIONS — HIGH PRIORITY
+
+Evaluations are worth 20 marks and must be a first-class part of the implementation.
+
+Create at least 25 substantive evaluation cases for each task, giving a minimum of 75 cases across the platform.
+
+Compare at least two Claude models using the same relevant evaluation cases and comparable configurations.
+
+### Task 1 evaluation
+
+Test:
+
+- Factual accuracy.
+- Citation correctness.
+- Retrieval relevance.
+- Image-derived answers.
+- Multi-article reasoning.
+- Unknown questions.
+- Removed articles.
+- Expert knowledge updates.
+- Prompt injection resistance.
+
+### Task 2 evaluation
+
+Test:
+
+- Classification accuracy.
+- Reply factual correctness.
+- Tone.
+- Knowledge grounding.
+- Schema validity.
+- Risk detection.
+- Learning effectiveness.
+- Automation threshold.
+- Automation revocation.
+- Approval enforcement.
+
+### Task 3 evaluation
+
+Test:
+
+- Requirement extraction.
+- Requirement completeness.
+- Existing feature identification.
+- Task decomposition.
+- Estimate arithmetic.
+- Scope change detection.
+- Long transcript handling.
+- Contradiction detection.
+- Proposal correctness.
+- Approval enforcement.
+
+### Evaluation implementation
+
+Create a reproducible evaluation runner.
+
+Store expected outcomes, actual outcomes and explanations.
+
+Measure:
+
+- Quality score.
+- Pass rate.
+- Schema validity rate.
+- Citation validity.
+- Average latency.
+- Median latency.
+- P95 latency where sample size permits.
+- Input and output token usage.
+- Cost per request.
+- Cost per task.
+- Failure and retry rate.
+
+Use deterministic assertions where possible. Use rubric-based human or model judging only where necessary, and document its limitations.
+
+Measure prompt improvement by comparing baseline and improved versions against held-out cases.
+
+Prevent training and evaluation leakage.
+
+Keep raw results in machine-readable JSON or CSV files.
+
+Separate deterministic offline tests from live model evaluations.
+
+If credentials or network access are missing:
+
+- Complete the evaluation infrastructure.
+- Run all feasible offline tests.
+- Mark live evaluations as not run.
+- Provide exact commands for completing them.
+- Never invent accuracy percentages, latency measurements or costs.
+
+Use configurable spending limits and avoid uncontrolled model API charges.
+
+## 14. AUTOMATED TESTING
+
+Create unit, integration and end-to-end tests covering critical workflows.
+
+At minimum verify:
+
+1. Knowledge ingestion and deduplication.
+2. Incremental synchronization.
+3. Deleted article exclusion.
+4. Image metadata association.
+5. Citation validation.
+6. Expert feedback ingestion.
+7. Task 2 calling Task 1 over HTTP.
+8. Task 3 calling Task 1 over HTTP.
+9. Email classification schema validation.
+10. Email editing and approval.
+11. Automation disabled at 19 approvals.
+12. Automation eligibility at 20 approvals.
+13. Automation reset following a meaningful edit.
+14. High-risk email review enforcement.
+15. Prompt improvement and rollback.
+16. Transcript parsing and merging.
+17. Agent handoff validation.
+18. Estimate calculations.
+19. Scope versioning.
+20. Follow-up change detection.
+21. Proposal approval enforcement.
+22. API error handling.
+23. Malicious input handling.
+24. Persistence across service restarts.
+25. End-to-end service startup.
+
+Use mocks for isolated tests but clearly distinguish mocked behavior from real integration success.
+
+Run all relevant test suites, type checks, lint checks and builds.
+
+Fix failures rather than hiding them.
+
+If browser automation is available, verify key screens and user workflows with it.
+
+## 15. DEMONSTRATION MODE
+
+The application must be easy for an evaluator to run.
+
+Implement two clearly distinguished operating modes.
+
+**Live mode:**
+
+- Real Claude API calls.
+- Real knowledge ingestion.
+- Real model-generated outputs.
+- Real measured usage and evaluations.
+
+**Demonstration/offline mode:**
+
+- Explicitly labelled fixture data.
+- Safe simulated email delivery.
+- Deterministic testing adapters where needed.
+- No requirement for paid credentials.
+
+Offline mode is useful for startup and workflow verification. It must never be presented as proof of live Claude performance.
+
+Do not silently fall back to fabricated responses when live mode fails.
+
+Provide an obvious indicator of the currently active mode.
+
+## 16. DOCUMENTATION AND SUBMISSION REQUIREMENTS
+
+Generate the exact deliverables required by the assignment.
+
+### README.md — maximum one page
+
+Include:
+
+- What ConsultantOS does.
+- Why it exists.
+- Prerequisites.
+- Environment setup.
+- One-command startup.
+- Local service URLs.
+- Demonstration mode.
+- Test and evaluation commands.
+
+### DESIGN.md — three to five pages
+
+Write in plain English for a busy founder.
+
+Include:
+
+- Business problem.
+- Product approach.
+- Features selected and why.
+- Features deliberately dropped and why.
+- Architecture diagram matching the actual code.
+- Agent responsibilities and handoffs.
+- Model selection and measured evidence when available.
+- Human feedback design.
+- Security and reliability.
+- Known limitations.
+- Future improvements.
+
+Use Mermaid for the architecture diagram.
+
+Clearly explain why Tasks 2 and 3 depend on Task 1's API.
+
+### EVALS.md — two to three pages
+
+Include:
+
+- Evaluation methodology.
+- Number of cases for each task.
+- Models compared.
+- Actual quality measurements.
+- Actual latency measurements.
+- Actual or explicitly estimated costs.
+- Failure cases.
+- Model routing decisions.
+- Prompt improvement results.
+- Known limitations.
+
+If live evaluation data is unavailable, identify exactly which results are pending.
+
+### AI_LOG.md — maximum one page
+
+Record genuinely used Codex prompts and the purpose of each.
+
+Include this master prompt as one actual prompt.
+
+Maintain the log as implementation proceeds.
+
+The assignment requests five useful prompts and one time the student rejected an AI answer. Do not invent four additional human prompts or a human rejection.
+
+If those interactions have not occurred, leave clearly identified sections for the student to complete using genuine chat history.
+
+### DEMO_SCRIPT.md
+
+Create a demonstration script lasting less than ten minutes.
+
+Suggested structure:
+
+- 0:00–0:30: Student's face and introduction.
+- 0:30–1:15: Business problem and architecture.
+- 1:15–3:00: Knowledge Brain, citations and human expert learning.
+- 3:00–5:00: Inbox Agent, editing, learning and automation eligibility.
+- 5:00–7:30: Meeting agents, estimates and follow-up scope changes.
+- 7:30–8:45: Evaluations and model comparison.
+- 8:45–9:30: A genuine failure case and safe recovery.
+- 9:30–9:50: Conclusion.
+
+Use actual application workflows, not fake demonstration claims.
+
+### REVIEW_GUIDE.md
+
+Prepare the student for the 30-minute live technical review.
+
+Include:
+
+- Repository walkthrough.
+- What each important module does.
+- Architecture explanations.
+- Why the selected technologies were chosen.
+- How RAG works in this project.
+- How image knowledge is stored.
+- How synchronization detects changes.
+- How the Inbox Agent learns.
+- How the 20-approval rule works.
+- How agents exchange structured data.
+- How scope changes are detected.
+- How evaluations are executed.
+- How model routing works.
+- Known failure modes.
+- At least 30 likely technical interview questions with answers grounded in the implemented code.
+- Five small live-coding modifications the student can practice.
+
+Keep the four required submission documents within the assignment's combined six-to-ten-page target. Treat supporting development files separately.
+
+## 17. BUSINESS THINKING AND DIFFERENTIATION
+
+Do not build features solely because they sound impressive.
+
+Every feature should solve a business problem.
+
+Include practical differentiators such as:
+
+- Native product feature detection that avoids unnecessary development expenses.
+- Expert escalation that converts unresolved questions into reusable knowledge.
+- Prompt regression testing before activating learned improvements.
+- Safe email automation that earns and loses privileges.
+- Scope versioning that protects consulting margins.
+- Evidence-backed answers that reduce misinformation.
+- Model cost tracking that demonstrates operational economics.
+
+Document why these features matter to a small software business.
+
+Explicitly document features deferred because of the four-day scope, such as enterprise SSO, distributed infrastructure, complex billing, advanced CRM integrations or fully autonomous high-risk communication.
+
+## 18. IMPLEMENTATION EXECUTION ORDER
+
+Execute these phases in sequence without stopping at the planning stage.
+
+**Phase 1:** Inspect the assignment and workspace. Create architecture, repository structure, configuration and progress tracking.
+
+**Phase 2:** Implement Knowledge Brain ingestion, persistence, retrieval, multimodal processing, synchronization, chatbot, expert feedback and API.
+
+**Phase 3:** Test the Knowledge Brain independently and establish a stable API contract.
+
+**Phase 4:** Implement the TypeScript Inbox Agent, knowledge integration, reply drafting, human review, learning and automation rules.
+
+**Phase 5:** Implement the Python Meeting Studio, multi-agent workflow, structured outputs, estimates, scope versioning and approval.
+
+**Phase 6:** Complete all user interfaces and connect the three services.
+
+**Phase 7:** Create demonstration datasets, fixtures and evaluation runners.
+
+**Phase 8:** Add Docker Compose, health checks, persistence and continuous integration.
+
+**Phase 9:** Run tests, lint checks, type checks, builds and feasible live evaluations. Fix failures.
+
+**Phase 10:** Write documentation based on the actual implementation and results.
+
+**Phase 11:** Perform final acceptance testing and inspect the complete repository for missing or broken features.
+
+Update `PROGRESS.md` at every major phase.
+
+## 19. FINAL ACCEPTANCE CHECKLIST
+
+Before declaring the implementation complete, verify:
+
+- The application starts with one documented command.
+- All three services operate together.
+- Task 1 uses Python.
+- Task 2 uses strict TypeScript.
+- Task 3 uses Python.
+- Claude is the central reasoning model.
+- Brilliant Directories ingestion is implemented.
+- Article screenshots are processed through a real multimodal pipeline.
+- Incremental synchronization supports additions, updates and deletions.
+- Knowledge answers contain real citations.
+- Unknown questions generate expert review tasks.
+- Approved expert answers become retrievable knowledge.
+- Tasks 2 and 3 use Task 1's API.
+- At least 60 sample customer emails exist.
+- Humans can edit, approve and reject drafts.
+- The email learning mechanism is persistent and reversible.
+- The 20-consecutive-approval rule is enforced.
+- Risky email categories cannot send autonomously.
+- Multi-agent meeting analysis works.
+- Scope, estimates and proposals are generated.
+- Follow-up meetings create versioned scope changes.
+- Unapproved proposals cannot be delivered.
+- At least 25 evaluation cases exist per task.
+- At least two model configurations can be compared.
+- Evaluation measurements are genuine or explicitly marked pending.
+- Automated tests have been executed.
+- Required documentation exists.
+- No API keys are committed.
+- No fake recordings, fake Git history or fabricated results are included.
+- Known limitations are documented.
+
+If any item is incomplete, attempt to resolve it before finishing.
+
+## 20. FINAL RESPONSE FORMAT
+
+After implementing and verifying the project, provide a concise engineering completion report containing:
+
+1. Implemented features.
+2. Final architecture.
+3. Repository structure.
+4. Commands to start the application.
+5. Service URLs.
+6. Environment variables that require configuration.
+7. Actual test results.
+8. Actual evaluation results or pending evaluation steps.
+9. Known limitations and blockers.
+10. Submission readiness checklist.
+11. Remaining tasks that genuinely require the student.
+
+Do not respond with a hypothetical solution. Work inside the repository and deliver the implementation.
+
+Begin now. Read the assignment, inspect the workspace and execute every implementation phase.
