@@ -54,3 +54,14 @@ A failed workflow can be retried with the same transcript. Rejected versions sta
 ## Actual meeting evidence
 
 Arrange three recorded role-play calls with a friend who consents. Record discovery and a follow-up that changes the first scope, then a second client's discovery. Preserve originals privately. Transcribe speaker names and timestamps, redact private details, and inspect the text against the recording. Create a new project and import each file from Meeting Studio. Approve the first version only after reviewing it. Use its IDs when clarifying the follow-up. Create a separate project for the third call. Keep synthetic examples labelled. Follow the evaluator’s approved private sharing method for recordings, transcripts and complete Codex conversations.
+
+## Reproducing this cloud build
+
+This workspace tested Compose with temporary port overrides to leave the native preview running. On a cloud machine that intercepts TLS, the included optional overlay mounts the machine's combined CA bundle during package installation. It does not embed that file in the image.
+
+```sh
+UI_PORT=19300 BRAIN_PORT=19101 STUDIO_PORT=19103 \
+  docker compose -f docker-compose.yml -f compose.cloud.yml up --build -d --wait
+```
+
+Use ordinary Compose on a machine with direct package registry access. Regenerate the seven-page review copy after editing the required Markdown files with `.venv/bin/python scripts/packet.py`. The renderer expects the shipped section breaks and checks for overflow.

@@ -1,0 +1,13 @@
+secrets:
+  proxy_ca:
+    file: /etc/ssl/certs/ca-certificates.crt
+services:
+  brain:
+    build:
+      secrets: [proxy_ca]
+  studio:
+    build:
+      secrets: [proxy_ca]
+  inbox:
+    build:
+      secrets: [proxy_ca]

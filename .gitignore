@@ -3,7 +3,7 @@
 runtime/
 node_modules/
 dist/
-public/build/
+**/public/build/
 __pycache__/
 *.pyc
 *.sqlite*
