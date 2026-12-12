@@ -1,0 +1,7 @@
+SYNTHETIC DEMO • Harbor Guild • follow-up after approval
+[00:08] Priya: The CSV import stays the same.
+[01:02] Eli: Change R002 to include multilingual footer links instead.
+[01:18] Noor: Remove R003, the profile analytics.
+[01:38] Priya: We need a custom connector to our proprietary badge printer.
+[01:59] Eli: Could we also sync offline attendance or is that another project?
+[02:49] Priya: The deadline is still before the fair.

@@ -107,7 +107,7 @@ async def start(bg:BackgroundTasks,urls:list[str]|None=None)->dict[str,str]:
 @app.post(K+'/documents')
 async def add(note:Note)->dict[str,bool]:
     if suspicious(note.body+note.title):raise HTTPException(422,"Instruction-like content")
-    return {"changed":index("/knowledge#"+digest(note.title)[:12],note.title,note.body,"custom",author="operator")}
+    return {"changed":index("/knowledge/library#"+digest(note.title)[:12],note.title,note.body,"custom",author="operator")}
 @app.post(K+'/search')
 async def search(q:Search)->list[Source]:return [Source(**r) for r in engine.search(q.question,q.limit,q.kind)]
 

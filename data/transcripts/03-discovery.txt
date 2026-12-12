@@ -1,0 +1,7 @@
+SYNTHETIC DEMO • Field Notes Cooperative • discovery
+[00:07] Chen: Our objective is to help multilingual gardeners find local workshops.
+[02:13] Ravi: We need predictive keyword search.
+[02:44] Chen: We need a custom integration with our proprietary event feed.
+[03:22] Sara: The directory must be private.
+[03:35] Ravi: I disagree, every listing must be public.
+[04:01] Chen: Maybe a seasonal seed exchange, but let's check costs.

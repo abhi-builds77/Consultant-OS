@@ -1,0 +1,8 @@
+SYNTHETIC DEMO • Harbor Guild • discovery
+[00:02] Priya: Our goal is to launch a regional directory before the autumn fair.
+[00:45] Eli: We need to import members via CSV.
+[01:02] Priya: We need to edit the footer.
+[02:10] Noor: We want member profile analytics.
+[02:23] Eli: Maybe we could add a live map next year?
+[03:10] Priya: Our budget is still awaiting board approval.
+[04:25] Noor: I disagree about making visitor identities public.
