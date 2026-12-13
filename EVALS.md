@@ -1,24 +1,22 @@
 # Evaluation | What the offline run established
 
-On 12 December 2026 the offline stack passed 99 of 100 cases. The runner used real HTTP between local services, empty temporary databases, 30 captured excerpts and deterministic adapters. The numbers below measure those adapters. No Anthropic key was available.
+On 13 December 2026 the offline stack passed the existing 100 regression cases. The runner used HTTP between three local services, temporary storage, 30 public excerpts and deterministic adapters. No Anthropic key was available.
 
 | Workflow | Passed | Mean | Median | P95 |
 | --- | --- | --- | --- | --- |
-| Knowledge | 32 / 33 | 17.2 ms | 11.6 ms | 24.09 ms |
-| Inbox | 32 / 32 | 20.3 ms | 19.8 ms | 33.95 ms |
-| Meetings | 35 / 35 | 330.7 ms | 328.4 ms | 622.8 ms |
+| Knowledge | 33 / 33 | 10.0 ms | 6.8 ms | 54.04 ms |
+| Inbox | 32 / 32 | 15.6 ms | 15.8 ms | 22.39 ms |
+| Meetings | 35 / 35 | 314.0 ms | 304.6 ms | 603.04 ms |
 
-Timing covers the local case, including polling and any baseline creation. A cold knowledge case includes index work. Every assertion must pass. Mean assertion scores were 98.99%, 100% and 100%. The runner's schema checks passed on all cases. Exact source sets matched 32 of 33 knowledge cases. The other services check presence of required evidence, a weaker standard.
+Timing includes polling and any baseline creation. Every assertion must pass. The knowledge tests compare exact source sets. The other workflows check the presence of required evidence, a weaker standard.
 
 ## What changed after the first run
 
-The baseline passed 24 knowledge cases. A title match could return an isolated fragment or a short sentence about the wrong control. The revised retriever weights body overlap, retains nearby sections on short pages and can look up two parts separately. It passed 32 cases on the same inputs. The other two workflows stayed at 32 and 35 passes. The original files are in `results/baseline`. The rerun measures regression on seen cases. It cannot estimate accuracy on fresh customer questions.
-
-One comparison of CSV imports cited the mandatory-fields guide alongside the categories article. The expected source was the members import guide. A reviewer should inspect both links before replying. Future work should evaluate a reranker on unseen multi-article questions.
+The first baseline passed 24 knowledge checks and the first revision passed 32. The comparison of member and category imports had selected a mandatory-fields guide. Normalizing action words, searching separate requests, weighting headings and retaining the introduction alongside the best section recovered both import guides. Earlier results are in `results/baseline` and Git history.
 
 ## What changed on the full help center
 
-With 1,559 articles, the same 33 knowledge questions passed 27 times. Median latency was 319.4 ms and p95 was 858.23 ms. Four source sets differed and two excerpts missed a target term. The combined footer and sidebar query picked a software update. This larger test better reflects the ambiguity an operator will see.
+On 1,559 articles the earlier run passed 27 of 33. Four source sets differed and two excerpts lacked the requested term. A footer and sidebar question surfaced release notes. The new ranker gives setup pages priority and selects evidence for each part. The same 33 cases now pass. The full-index replay had a median of 26.9 ms and a p95 of 84.46 ms. This is regression evidence on seen cases. Performance on new questions remains unknown.
 
 ## What the checks miss
 
@@ -30,9 +28,9 @@ A keyword and URL match cannot establish factual completeness. The inbox checks 
 
 ## Independent checks
 
-The public crawl checked 1,560 article URLs over 26 minutes 13 seconds. It indexed 1,559 articles and found 6,236 image references. The remaining URL returned HTTP 404. The full retrieval index held 11,053 passage vectors. All 23 sampled images downloaded and decoded. No screenshot interpretation has been scored.
+The public crawl checked 1,560 article URLs over 26 minutes 13 seconds. It indexed 1,559 articles and found 6,236 image references. The remaining URL returned HTTP 404. The full retrieval index held 11,053 passage vectors. Local OCR extracted text from 22 of 23 sampled screens. One failed. Claude vision remains untested.
 
-Eight Brain tests, three inbox tests and five Studio tests passed. Browser automation verified an expert correction, an edited message, a follow-up, export controls, desktop and phone widths, and state after restart. A separate HTTP run denied automation through 19 sends, permitted enablement at 20 and verified the stop switch, negative feedback and rollback.
+Ten Brain tests, six Inbox tests and six Studio tests passed. Browser automation verified an expert correction, an edited message, a follow-up, export controls, project links, PDF import, revised pricing, phone widths and state after restart. A separate HTTP run denied automation through 19 sends, permitted enablement at 20 and verified the stop switch, negative feedback and rollback.
 
 Two simulated corrections from “Hello” to “Hi” generated a candidate. Across 25 separate style fixtures, target greetings increased from 0 to 25 with the body preserved. Rollback restored the earlier greeting. The fixtures test a deterministic transformation. Claude prompt quality, customer satisfaction and long-term acceptance remain unknown.
 

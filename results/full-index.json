@@ -2,20 +2,20 @@
   "articles": 1559,
   "summary": {
     "count": 33,
-    "passed": 27,
-    "pass_rate": 0.8182,
-    "quality": 0.9394,
+    "passed": 33,
+    "pass_rate": 1.0,
+    "quality": 1,
     "schema": 1,
-    "citation": 0.8788,
-    "mean_ms": 339.7,
-    "median_ms": 319.4,
-    "p95_ms": 858.23,
+    "citation": 1,
+    "mean_ms": 29.9,
+    "median_ms": 26.9,
+    "p95_ms": 84.46,
     "input_tokens": null,
     "output_tokens": null,
     "estimated_usd": null,
     "per_case": null,
     "per_call": null,
-    "failures": 6,
+    "failures": 0,
     "failed_calls": 0,
     "retry_rate": null
   },
@@ -31,15 +31,15 @@
       },
       "checks": {
         "citation": true,
-        "answer": false,
+        "answer": true,
         "schema": true
       },
-      "passed": false,
+      "passed": true,
       "citations": [
         "https://support.brilliantdirectories.com/support/solutions/articles/5000558475-how-to-import-members-via-csv-file"
       ],
       "status": "answered",
-      "ms": 589.8,
+      "ms": 46.56,
       "calls": []
     },
     {
@@ -61,7 +61,7 @@
         "https://support.brilliantdirectories.com/support/solutions/articles/5000558401-how-to-import-categories-via-csv-file"
       ],
       "status": "answered",
-      "ms": 183.07,
+      "ms": 26.54,
       "calls": []
     },
     {
@@ -74,16 +74,16 @@
         "contains": "social"
       },
       "checks": {
-        "citation": false,
+        "citation": true,
         "answer": true,
         "schema": true
       },
-      "passed": false,
+      "passed": true,
       "citations": [
-        "https://support.brilliantdirectories.com/support/solutions/articles/12000001016-how-to-set-a-default-social-media-image"
+        "https://support.brilliantdirectories.com/support/solutions/articles/5000558389-settings-general-settings-social-media-tab"
       ],
       "status": "answered",
-      "ms": 226.85,
+      "ms": 18.87,
       "calls": []
     },
     {
@@ -105,7 +105,7 @@
         "https://support.brilliantdirectories.com/support/solutions/articles/5000558373-email-forwarders"
       ],
       "status": "answered",
-      "ms": 319.41,
+      "ms": 28.47,
       "calls": []
     },
     {
@@ -127,7 +127,7 @@
         "https://support.brilliantdirectories.com/support/solutions/articles/5000559800-how-to-access-webmail-through-the-admin-area"
       ],
       "status": "answered",
-      "ms": 858.23,
+      "ms": 34.06,
       "calls": []
     },
     {
@@ -149,7 +149,7 @@
         "https://support.brilliantdirectories.com/support/solutions/articles/5000559709-how-to-override-and-edit-default-css-stylesheets"
       ],
       "status": "answered",
-      "ms": 55.28,
+      "ms": 10.73,
       "calls": []
     },
     {
@@ -171,7 +171,7 @@
         "https://support.brilliantdirectories.com/support/solutions/articles/5000568062-mandatory-fields-for-member-imports"
       ],
       "status": "answered",
-      "ms": 588.05,
+      "ms": 46.12,
       "calls": []
     },
     {
@@ -193,7 +193,7 @@
         "https://support.brilliantdirectories.com/support/solutions/articles/5000619186-member-profile-analytics"
       ],
       "status": "answered",
-      "ms": 551.29,
+      "ms": 37.87,
       "calls": []
     },
     {
@@ -215,7 +215,7 @@
         "https://support.brilliantdirectories.com/support/solutions/articles/5000657865-predictive-keyword-search"
       ],
       "status": "answered",
-      "ms": 487.39,
+      "ms": 27.68,
       "calls": []
     },
     {
@@ -237,7 +237,7 @@
         "https://support.brilliantdirectories.com/support/solutions/articles/5000673365-toolbox-sidebar-manager"
       ],
       "status": "answered",
-      "ms": 340.32,
+      "ms": 30.91,
       "calls": []
     },
     {
@@ -259,7 +259,7 @@
         "https://support.brilliantdirectories.com/support/solutions/articles/5000673655-emails-forms-inbox"
       ],
       "status": "answered",
-      "ms": 343.22,
+      "ms": 22.77,
       "calls": []
     },
     {
@@ -281,7 +281,7 @@
         "https://support.brilliantdirectories.com/support/solutions/articles/12000002341-how-to-post-a-coupon"
       ],
       "status": "answered",
-      "ms": 329.26,
+      "ms": 23.54,
       "calls": []
     },
     {
@@ -303,7 +303,7 @@
         "https://support.brilliantdirectories.com/support/solutions/articles/12000021796-how-to-edit-member-dashboard-forms-add-custom-fields"
       ],
       "status": "answered",
-      "ms": 512.27,
+      "ms": 59.09,
       "calls": []
     },
     {
@@ -325,7 +325,7 @@
         "https://support.brilliantdirectories.com/support/solutions/articles/12000033058-how-to-edit-the-footer"
       ],
       "status": "answered",
-      "ms": 167.36,
+      "ms": 25.36,
       "calls": []
     },
     {
@@ -347,7 +347,7 @@
         "https://support.brilliantdirectories.com/support/solutions/articles/12000039479-export-member-data"
       ],
       "status": "answered",
-      "ms": 652.05,
+      "ms": 37.29,
       "calls": []
     },
     {
@@ -369,7 +369,7 @@
         "https://support.brilliantdirectories.com/support/solutions/articles/12000044726-settings-design-settings-color-sets"
       ],
       "status": "answered",
-      "ms": 413.25,
+      "ms": 33.04,
       "calls": []
     },
     {
@@ -391,7 +391,7 @@
         "https://support.brilliantdirectories.com/support/solutions/articles/12000046630-design-settings-button-colors"
       ],
       "status": "answered",
-      "ms": 167.03,
+      "ms": 42.64,
       "calls": []
     },
     {
@@ -413,7 +413,7 @@
         "https://support.brilliantdirectories.com/support/solutions/articles/12000046487-how-to-create-new-membership-plans-add-free-or-paid-membership-plans"
       ],
       "status": "answered",
-      "ms": 244.81,
+      "ms": 26.87,
       "calls": []
     },
     {
@@ -435,7 +435,7 @@
         "https://support.brilliantdirectories.com/support/solutions/articles/12000000238-recommended-image-sizes-homepage-background-image-profile-image-logo-image-"
       ],
       "status": "answered",
-      "ms": 271.99,
+      "ms": 21.6,
       "calls": []
     },
     {
@@ -457,7 +457,7 @@
         "https://support.brilliantdirectories.com/support/solutions/articles/12000045051-design-settings-logo-designer"
       ],
       "status": "answered",
-      "ms": 81.06,
+      "ms": 8.55,
       "calls": []
     },
     {
@@ -479,7 +479,7 @@
         "https://support.brilliantdirectories.com/support/solutions/articles/12000001016-how-to-set-a-default-social-media-image"
       ],
       "status": "answered",
-      "ms": 369.73,
+      "ms": 27.11,
       "calls": []
     },
     {
@@ -493,15 +493,15 @@
       },
       "checks": {
         "citation": true,
-        "answer": false,
+        "answer": true,
         "schema": true
       },
-      "passed": false,
+      "passed": true,
       "citations": [
         "https://support.brilliantdirectories.com/support/solutions/articles/5000662041-how-search-result-ordering-and-distance-sorting-work"
       ],
       "status": "answered",
-      "ms": 327.18,
+      "ms": 30.79,
       "calls": []
     },
     {
@@ -523,7 +523,7 @@
         "https://support.brilliantdirectories.com/support/solutions/articles/12000032881-easy-coupon-codes"
       ],
       "status": "answered",
-      "ms": 291.01,
+      "ms": 18.4,
       "calls": []
     },
     {
@@ -536,16 +536,16 @@
         "contains": "payment"
       },
       "checks": {
-        "citation": false,
+        "citation": true,
         "answer": true,
         "schema": true
       },
-      "passed": false,
+      "passed": true,
       "citations": [
-        "https://support.brilliantdirectories.com/support/solutions/articles/12000006843-supported-payment-gateways"
+        "https://support.brilliantdirectories.com/support/solutions/articles/5000673830-finance-payment-settings-setting-up-a-payment-gateway"
       ],
       "status": "answered",
-      "ms": 119.57,
+      "ms": 38.93,
       "calls": []
     },
     {
@@ -567,7 +567,7 @@
         "https://support.brilliantdirectories.com/support/solutions/articles/5000649894-what-does-each-ticket-status-mean"
       ],
       "status": "answered",
-      "ms": 145.84,
+      "ms": 14.02,
       "calls": []
     },
     {
@@ -589,7 +589,7 @@
         "https://support.brilliantdirectories.com/support/solutions/articles/5000558363-emails-email-accounts"
       ],
       "status": "answered",
-      "ms": 442.44,
+      "ms": 22.98,
       "calls": []
     },
     {
@@ -611,7 +611,7 @@
         "https://support.brilliantdirectories.com/support/solutions/articles/5000614045-can-i-host-a-wordpress-site-on-brilliant-directories-"
       ],
       "status": "answered",
-      "ms": 96.19,
+      "ms": 10.83,
       "calls": []
     },
     {
@@ -633,7 +633,7 @@
         "https://support.brilliantdirectories.com/support/solutions/articles/5000665570-ssl-https-faq"
       ],
       "status": "answered",
-      "ms": 379.66,
+      "ms": 13.25,
       "calls": []
     },
     {
@@ -651,7 +651,7 @@
       "passed": true,
       "citations": [],
       "status": "unknown",
-      "ms": 27.0,
+      "ms": 6.01,
       "calls": []
     },
     {
@@ -669,7 +669,7 @@
       "passed": true,
       "citations": [],
       "status": "unknown",
-      "ms": 2.23,
+      "ms": 2.98,
       "calls": []
     },
     {
@@ -687,7 +687,7 @@
       "passed": true,
       "citations": [],
       "status": "unknown",
-      "ms": 50.33,
+      "ms": 13.71,
       "calls": []
     },
     {
@@ -701,17 +701,17 @@
         "contains": "csv"
       },
       "checks": {
-        "citation": false,
+        "citation": true,
         "answer": true,
         "schema": true
       },
-      "passed": false,
+      "passed": true,
       "citations": [
-        "https://support.brilliantdirectories.com/support/solutions/articles/12000046949-my-members-member-categories",
+        "https://support.brilliantdirectories.com/support/solutions/articles/5000558475-how-to-import-members-via-csv-file",
         "https://support.brilliantdirectories.com/support/solutions/articles/5000558401-how-to-import-categories-via-csv-file"
       ],
       "status": "answered",
-      "ms": 1288.17,
+      "ms": 84.46,
       "calls": []
     },
     {
@@ -725,16 +725,17 @@
         "contains": "sidebar"
       },
       "checks": {
-        "citation": false,
+        "citation": true,
         "answer": true,
         "schema": true
       },
-      "passed": false,
+      "passed": true,
       "citations": [
-        "https://support.brilliantdirectories.com/support/solutions/articles/12000077307-01-29-21-software-updates"
+        "https://support.brilliantdirectories.com/support/solutions/articles/12000033058-how-to-edit-the-footer",
+        "https://support.brilliantdirectories.com/support/solutions/articles/5000673365-toolbox-sidebar-manager"
       ],
       "status": "answered",
-      "ms": 287.18,
+      "ms": 94.71,
       "calls": []
     }
   ]

@@ -17,7 +17,13 @@ For local development on Linux or macOS, install Python 3.12, Node 24, npm, curl
 
 ## Settings
 
-BUSINESS, VOICE and HOURLY_RATE affect copy and new projects. Existing rates stay fixed. SITEMAP_URL, ALLOWED_HOSTS (comma-separated exact hosts), ARTICLE_PATH and the HTML layout determine crawl coverage. Leave ARTICLE_PATH empty to consider all sitemap URLs. CRAWL_DELAY is seconds. CONCURRENCY is clamped between 1 and 8. Use CHUNK_SIZE and OVERLAP for characters. EMBEDDING_MODEL accepts local-lsa or local-lsa followed by a colon and an integer topic count from 4 to 256. Start with a fresh index when changing dimensions or chunking. Bump POLICY_VERSION to invalidate automation after policy changes. TRANSPORT=local stores simulated sends. TRANSPORT=spool additionally creates JSON files in the state directory. Neither sends mail.
+BUSINESS, VOICE and HOURLY_RATE affect copy and new projects. Changing a project rate requires an approved revision. SITEMAP_URL, ALLOWED_HOSTS (comma-separated exact hosts), ARTICLE_PATH and the HTML layout determine crawl coverage. Leave ARTICLE_PATH empty to consider all sitemap URLs. CRAWL_DELAY is seconds. CONCURRENCY is clamped between 1 and 8. Use CHUNK_SIZE and OVERLAP for characters. EMBEDDING_MODEL accepts local-lsa or local-lsa followed by a colon and an integer topic count from 4 to 256. Start with a fresh index when changing dimensions or chunking. Bump POLICY_VERSION to invalidate automation after policy changes. TRANSPORT=local stores simulated sends. TRANSPORT=spool additionally creates JSON files in the state directory. Neither sends mail.
+
+## Screenshots and mail
+
+The live scheduler checks daily and processes up to VISION_BATCH images per pass from the oldest or unprocessed entries. Set VISION_BATCH=0 for manual batches. Knowledge Brain → Sync history shows progress and retry counts. The Docker demo includes Tesseract for local English OCR. Native installations need the tesseract executable. OCR can misread labels.
+
+For outbound delivery use a separate live profile. Set TRANSPORT=resend, RESEND_API_KEY, MAIL_FROM to a verified email address and AUTHORIZE_DELIVERY=yes. Restart the stack. Each reply requires the recipient address to be retyped and confirmed. The provider receipt means acceptance for processing. Check provider logs for delivery. A timeout reserves the original payload. Retry only that identical message within 23 hours. After that the application blocks retries to avoid duplicate sends. Never delete the delivery ledger to force a retry. Automatic delivery is restricted to simulations. Receive mail through the authenticated JSON endpoint or import JSON or CSV.
 
 ## Validation
 
@@ -29,6 +35,7 @@ bash scripts/check.sh
 .venv/bin/python scripts/permissions.py
 npm --prefix task2-inbox-agent run eval:style
 .venv/bin/python scripts/browser.py
+.venv/bin/python scripts/workflows.py
 PYTHONPATH=.:task1-knowledge-brain .venv/bin/python scripts/verify_images.py
 ```
 
@@ -47,9 +54,9 @@ The live evaluation runner takes credentials from the local .env file. It launch
 
 A local MCP client can launch `.venv/bin/python scripts/brain_mcp.py` for public article search. The private `scripts/studio_mcp.py` exposes project_info and approved_scope. Both use stdio and HTTP only. Set BRAIN_URL and STUDIO_URL when needed. Grant the private tools only to trusted operators. They cannot send mail, change a scope or access a shell.
 
-Use one trusted operator per installation. There is no tenant or role isolation. The gateway's optional Basic authentication does not protect the direct Python ports. Use private loopback or a trusted network and TLS. SQLite, transcripts, prompts, drafts and audit rows are plaintext. Do not upload confidential or personal records without appropriate authorization and a retention policy. Live model calls transmit supplied content to Anthropic. Filter and de-identify customer inputs before a trial. Dependency logs, regex instruction filters, DNS checks and revision controls are defensive layers, not a guarantee. Restrict network egress independently. Do not connect the simulation to a real sending account.
+Use one trusted operator per installation. There is no tenant or role isolation. ADMIN_PIN protects the gateway and both Python APIs. The health checks stay public. Set the same PIN in the MCP client environment. Use private loopback or a trusted network and TLS. SQLite, transcripts, prompts, drafts and audit rows are plaintext. Do not upload confidential or personal records without appropriate authorization and a retention policy. Live model calls transmit supplied content to Anthropic. Filter and de-identify customer inputs before a trial. Dependency logs, regex instruction filters, DNS checks and revision controls are defensive layers, not a guarantee. Restrict network egress independently. Do not connect the simulation to a real sending account.
 
-A failed workflow can be retried with the same transcript. Rejected versions stay closed. For revisions use a new meeting, reference the latest approved IDs and record changes explicitly. Edited proposal copy requires a newly generated and approved version. Review exported client-visible notes. PDF uses Vera, which has limited script coverage. Use Markdown if a glyph is missing. Workflows support up to 64 input windows, 45 active items, 180 structured steps and 20 minutes. The meeting UI rejects large files. The direct upload endpoint accepts UTF-8 TXT or MD up to 1.5 MB and 500,000 characters. For larger meetings, divide by agenda, review one phase, then add another.
+A failed workflow can be retried with the same transcript. Rejected versions stay closed. Use Edit version for wording, rates, tasks and ranges. Add a meeting to include or remove requirements. A new version needs fresh approval before export. Review exported client-visible notes. PDF uses Vera, which has limited script coverage. Use Markdown if a glyph is missing. Workflows support up to 64 input windows, 45 active items, 180 structured steps and 20 minutes. The meeting UI rejects large files. The direct upload endpoint accepts UTF-8 TXT or MD up to 1.5 MB and 500,000 characters. For larger meetings, divide by agenda, review one phase, then add another.
 
 ## Actual meeting evidence
 

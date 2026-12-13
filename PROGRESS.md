@@ -20,9 +20,16 @@ Pending at setup — implement, test, evaluate and document all three workflows.
 
 11. Final local deployment serves all 1,559 indexed public articles on port 3000. Docker on temporary host ports passed all three health checks with eight demo emails and 30 excerpts. The full SQLite state and generated dependency folders are excluded from distribution.
 
+## Product upgrade · 12–13 December 2026
+
+- Backed up both profiles and verified the restored full index. Added term postings, targeted setup ranking, multi-source answers, chat history, isolated PDF parsing and a separate screenshot queue. Local OCR extracted text from 22 of 23 sampled images. One sample needs retry.
+- Added intent and risk checks, correction suggestions, expert verification, conversation links and opt-in Resend delivery. Mocked transport tests covered recipient checks, timeouts, matching retries, changed payloads and duplicate prevention.
+- Added quarter-hour estimates, clearer scope decisions, an editor and approval-gated revisions. Browser tests verified imports, revised costs, delta, access to the prior approved export and eventual replacement.
+- Replayed the full 33-question set after restart. All expected source sets and keyword checks passed. Checked API authentication, absence of live credentials, three-service health and standalone MCP connections.
+
 ## Outstanding evidence and limits
 
 - No Anthropic API key or account-specific rates were supplied. Live text, vision, speed, cost, token usage and model comparisons remain unverified. Commands are in docs/OPERATIONS.md.
 - The one missing article returned 404. The separate image test verified decoding, not visual reasoning.
-- No external mail delivery, public repository publication or student submission was performed. The workspace is a trusted local prototype with one admin and simulated transport.
-- The student still needs genuine recorded meetings, complete Codex conversations, four additional real prompts, a human rejection, a face-led video and a live review. Actual commits were made during this session. No backdating.
+- No external mail delivery, public repository publication or student submission was performed. This installation uses one admin and simulated transport.
+- The student still needs genuine recorded meetings, complete Codex conversations, two further substantive prompts, a human rejection, a face-led video and a live review. Actual commits were made during this session. No backdating.

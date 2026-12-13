@@ -1,6 +1,6 @@
 # AI use | Codex
 
-One genuine user prompt was available in this session. The implementation, debugging, tests and supporting documentation were produced with Codex. Keep the complete conversation for the review.
+Three substantive requests are documented here. The implementation, debugging, tests and supporting documentation were produced with Codex. Keep the complete conversation for the review.
 
 ## 1 · Build and verify ConsultantOS
 
@@ -8,15 +8,21 @@ One genuine user prompt was available in this session. The implementation, debug
 
 The [full master prompt](docs/master-prompt.txt) specifies three services, source-grounded answers, reversible learning, approval boundaries, tests and honest reporting. It drove the repository implementation and the decision to keep offline checks separate from paid model trials.
 
-## 2–5 · Student history still needed
+## 2 · Verify the assignment
 
-2. Add the exact wording of a genuine prompt and what it changed.
+“is it 100% according to the pdf given to you?”
 
-3. Add a second genuine prompt and the evidence that made it useful.
+The review separated verified software behavior from the paid Claude comparison, recordings and personal evidence still needed for submission.
 
-4. Add a third genuine prompt and how its result was checked.
+## 3 · Improve the product
 
-5. Add a fourth genuine prompt and its effect on the implementation.
+“Preserve existing working functionality, indexed knowledge, databases and useful implementation decisions.”
+
+The upgrade retained the index, improved retrieval and added image processing, safer delivery and editable project versions. Browser tests checked the handoff from mail to projects and renewed approval.
+
+## Student history still needed
+
+Add two further substantive prompts from your own real sessions and describe their effects. Keep the complete chat history available for review.
 
 ## One human rejection still needed
 

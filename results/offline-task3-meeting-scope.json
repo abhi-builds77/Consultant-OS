@@ -24,10 +24,16 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We need to edit the footer.",
+            "acceptance": "Check the agreed footer labels and link destinations on desktop and mobile.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -36,7 +42,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We need to edit the footer.",
+          "acceptance": "Check the agreed footer labels and link destinations on desktop and mobile.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 1
@@ -45,13 +53,13 @@
       "capabilities": [
         {
           "approach": "configuration",
-          "reason": "How to Edit the Footer",
+          "reason": "Start with How to Edit the Footer. Confirm plan access before implementing.",
           "id": "R001",
           "sources": [
             {
               "title": "How to Edit the Footer",
               "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000033058-how-to-edit-the-footer",
-              "excerpt": "How to Edit the Footer — The footer of every Brilliant Directories website is controlled through the Menu Manager. This article covers editing the footer content, links, and column layout.\nTo edit the content in the footer or add additional links, follow the steps below.\n1. Go to Toolbox >> Menu Manager and click Customize on the Footer Menu:\n2. Click the green button to collapse the menu items:\n3. Click, hold, and drag the bottom corner of the text box to make it larger, allowing the text to be edited more easily:\n4. The links can be edited in the highlighted text area:\n5. The order and position of the columns can be adjusted in the Outer <li> CSS Class field:\nAdditional information: How to Edit the Options for Menu Links\n6. Inside the Actions drop-down, menu items can be added, cloned, or deleted:\n7. Hide Item, this will hide the option from showing in the frontend, allowing to still keep the content in the menu."
+              "excerpt": "The footer of every Brilliant Directories website is controlled through the Menu Manager. This article covers editing the footer content, links, and column layout.\nTo edit the content in the footer or add additional links, follow the steps below.\n1. Go to Toolbox >> Menu Manager and click Customize on the Footer Menu:\n2. Click the green button to collapse the menu items:\n3. Click, hold, and drag the bottom corner of the text box to make it larger, allowing the text to be edited more easily:\n4. The links can be edited in the highlighted text area:\n5. The order and position of the columns can be adjusted in the Outer <li> CSS Class field:\nAdditional information: How to Edit the Options for Menu Links\n6. Inside the Actions drop-down, menu items can be added, cloned, or deleted:\n7. Hide Item, this will hide the option from showing in the frontend, allowing to still keep the content in the menu."
             }
           ]
         }
@@ -60,11 +68,11 @@
         {
           "id": "R001a",
           "requirement": "R001",
-          "description": "Implement configuration — We need to edit the footer.",
+          "description": "Implement configuration — Start with How to Edit the Footer. Confirm plan access before implementing.",
           "dependencies": [],
-          "low": 1,
-          "likely": 2,
-          "high": 4,
+          "low": 0.5,
+          "likely": 1,
+          "high": 2,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -80,9 +88,9 @@
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
-          "likely": 1,
-          "high": 2,
+          "low": 0.25,
+          "likely": 0.25,
+          "high": 0.5,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -98,7 +106,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -125,14 +133,14 @@
         "outside": []
       },
       "totals": {
-        "low": 2,
-        "likely": 3,
-        "high": 6
+        "low": 0.75,
+        "likely": 1.25,
+        "high": 2.5
       },
       "rate": 90.0,
-      "cost": 270.0,
-      "delta_hours": 3,
-      "delta_cost": 270.0,
+      "cost": 112.5,
+      "delta_hours": 1.25,
+      "delta_cost": 112.5,
       "additional": 0.0,
       "previous": null
     },
@@ -147,7 +155,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 331.04,
+    "ms": 329.65,
     "calls": [],
     "model": null
   },
@@ -176,10 +184,16 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for Please configure button colors.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -188,7 +202,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for Please configure button colors.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 2
@@ -196,14 +212,14 @@
       ],
       "capabilities": [
         {
-          "approach": "configuration",
-          "reason": "Design Settings » Button Colors",
+          "approach": "setting",
+          "reason": "Start with Design Settings » Button Colors. Confirm plan access before implementing.",
           "id": "R001",
           "sources": [
             {
               "title": "Design Settings » Button Colors",
               "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000046630-design-settings-button-colors",
-              "excerpt": "Button Colors — This article reviews the available button colors for the website, the colors set here will affect all the buttons with that specific CSS class, across the entire website. The available CSS classes are: Primary, Success, Info, Warning, Danger, Default\nTo edit these colors navigate to\n• Settings\n• Design Settings\n• General\n• Button Colors\nButton Corner Style — The available options are Rounded, Square, or Circle corners:\nBookmark Favorites Button Settings — These settings are part of the Bookmark My Favorites Add-On.\nEnable Bookmark Counter\n##\nFavorite Icon\nFavorite Icon Active Color\n##\nHow To Identify What Button is Used in the Front-End — Buttons are used throughout your site for a wide variety of functions, making it difficult to document every instance where a specific button appears. Instead of attempting to list every location, this guide focuses on helping users identify which button is being used by examining its class in the front end. By inspecting a button's class, it can be determined which color scheme or design settings apply to it.\nFor those unfamiliar with the inspect tool, this resource provides a quick overview:\nHow to Use Inspect Tool in Any Browser"
+              "excerpt": "Button Colors — This article reviews the available button colors for the website, the colors set here will affect all the buttons with that specific CSS class, across the entire website. The available CSS classes are: Primary, Success, Info, Warning, Danger, Default\nTo edit these colors navigate to\n• Settings\n• Design Settings\n• General\n• Button Colors\nButton Corner Style — The available options are Rounded, Square, or Circle corners:\nRounded Corners — |\nSquare Corners — |\nCircle Corners — |\nPrimary Button Background & Primary Button Text — ##\n##\nSuccess Button Background & Success Button Text — ##\nInfo Button Background & Info Button Text — ##\nDanger Button Background & Danger Button Text — ##\nDefault Button Background & Default Button Text — ##\nBookmark Favorites Button Settings — These settings are part of the Bookmark My Favorites Add-On.\nEnable Bookmark Counter\n##\nFavorite Icon\nFavorite Icon Active Color\n##\nHow To Identify What Button is Used in the Front-End — Buttons are used throughout your site for a wide variety of functions, making it difficult to document every instance where a specific button appears. Instead of attempting to list every location, this guide focuses on helping users identify which button is being used by examining its class in the front end. By inspecting a button's class, it can be determined which color scheme or design settings apply to it.\nFor those unfamiliar with the inspect tool, this resource provides a quick overview:\nHow to Use Inspect Tool in Any Browser\nPrimary Button — The class btn-primary is applied to this button. Below is an example from the front end:"
             }
           ]
         }
@@ -212,11 +228,11 @@
         {
           "id": "R001a",
           "requirement": "R001",
-          "description": "Implement configuration — Please configure button colors.",
+          "description": "Implement setting — Start with Design Settings » Button Colors. Confirm plan access before implementing.",
           "dependencies": [],
-          "low": 1,
-          "likely": 2,
-          "high": 4,
+          "low": 0.25,
+          "likely": 0.25,
+          "high": 0.5,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -232,9 +248,9 @@
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
-          "likely": 1,
-          "high": 2,
+          "low": 0.25,
+          "likely": 0.25,
+          "high": 0.5,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -250,7 +266,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -277,14 +293,14 @@
         "outside": []
       },
       "totals": {
-        "low": 2,
-        "likely": 3,
-        "high": 6
+        "low": 0.5,
+        "likely": 0.5,
+        "high": 1.0
       },
       "rate": 90.0,
-      "cost": 270.0,
-      "delta_hours": 3,
-      "delta_cost": 270.0,
+      "cost": 45.0,
+      "delta_hours": 0.5,
+      "delta_cost": 45.0,
       "additional": 0.0,
       "previous": null
     },
@@ -299,7 +315,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 314.18,
+    "ms": 301.18,
     "calls": [],
     "model": null
   },
@@ -328,10 +344,16 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We need to import members via CSV.",
+            "acceptance": "Run a small approved sample in staging, reconcile row counts and report rejected rows.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -340,7 +362,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We need to import members via CSV.",
+          "acceptance": "Run a small approved sample in staging, reconcile row counts and report rejected rows.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 3
@@ -349,7 +373,7 @@
       "capabilities": [
         {
           "approach": "configuration",
-          "reason": "How To Import Members Via CSV File",
+          "reason": "Start with How To Import Members Via CSV File. Confirm plan access before implementing.",
           "id": "R001",
           "sources": [
             {
@@ -364,11 +388,11 @@
         {
           "id": "R001a",
           "requirement": "R001",
-          "description": "Implement configuration — We need to import members via CSV.",
+          "description": "Implement configuration — Start with How To Import Members Via CSV File. Confirm plan access before implementing.",
           "dependencies": [],
-          "low": 1,
-          "likely": 2,
-          "high": 4,
+          "low": 1.5,
+          "likely": 3,
+          "high": 6,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -384,9 +408,9 @@
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
-          "likely": 1,
-          "high": 2,
+          "low": 0.25,
+          "likely": 0.75,
+          "high": 1.5,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -402,7 +426,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -429,14 +453,14 @@
         "outside": []
       },
       "totals": {
-        "low": 2,
-        "likely": 3,
-        "high": 6
+        "low": 1.75,
+        "likely": 3.75,
+        "high": 7.5
       },
       "rate": 90.0,
-      "cost": 270.0,
-      "delta_hours": 3,
-      "delta_cost": 270.0,
+      "cost": 337.5,
+      "delta_hours": 3.75,
+      "delta_cost": 337.5,
       "additional": 0.0,
       "previous": null
     },
@@ -451,7 +475,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 313.29,
+    "ms": 309.16,
     "calls": [],
     "model": null
   },
@@ -480,10 +504,16 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We want member profile analytics.",
+            "acceptance": "Record a test interaction and confirm that the authorized user sees it in the agreed report.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -492,7 +522,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We want member profile analytics.",
+          "acceptance": "Record a test interaction and confirm that the authorized user sees it in the agreed report.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 4
@@ -501,13 +533,13 @@
       "capabilities": [
         {
           "approach": "configuration",
-          "reason": "Member Profile Analytics",
+          "reason": "Start with Member Profile Analytics. Confirm plan access before implementing.",
           "id": "R001",
           "sources": [
             {
               "title": "Member Profile Analytics",
               "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000619186-member-profile-analytics",
-              "excerpt": "Member Profile Analytics — The Member Profile Analytics add-on is a click tracking tool, provides insights for admins and members with valuable data such as profile views, clicks to their website, visits to their social media profiles and member posts – all broken down by day, month and year.\nUse these statistics to show the members how they are analytically benefiting from the website.\nHow To Get This Add-On\n• Websites with the VIP Add-Ons Club automatically have this add-on available:\nJoin The VIP Add-Ons Club\n• Purchase Individually: Member Profile Analytics Add-On\nEnabling the Add-On — Select which membership plan is allowed to view Profile Stats in Finance > Membership Plans:\nClick Edit to enable the statistics inside the plan settings:\nOpen the Member's Dashboard tab:\nScroll down to the option for \"Enable Profile Statistics\" and select the option that the admin wishes to have:\n• Enable Only For Admin\n• Enable For Member And Admin\n• Disabled\nTracked Links — Here is a list of the links that the website tracks in the Profile Analytics for members.\nMember Profile Clicks — • Profile Visit\n• Phone Number\n• Member Website URL\n• Member Social Media Links\n• Contact Form (Send Message): counted once per submission, whichever option the form uses under What Happens After Form Submitted (Display Success Pop-Up Message, Display Success Alert Message or Redirect to Another Page).\n• Private Chat Messages (first interaction)\nThe option that decides what happens after a contact form is submitted is set per form in Toolbox > Form Manager, by clicking Edit Form Settings on the form. Contact Form submissions are counted with any of the three options in the What Happens After Form Submitted dropdown:"
+              "excerpt": "The Member Profile Analytics add-on is a click tracking tool, provides insights for admins and members with valuable data such as profile views, clicks to their website, visits to their social media profiles and member posts – all broken down by day, month and year.\nUse these statistics to show the members how they are analytically benefiting from the website.\nHow To Get This Add-On\n• Websites with the VIP Add-Ons Club automatically have this add-on available:\nJoin The VIP Add-Ons Club\n• Purchase Individually: Member Profile Analytics Add-On\nTracked Links — Here is a list of the links that the website tracks in the Profile Analytics for members.\nEnabling the Add-On — Select which membership plan is allowed to view Profile Stats in Finance > Membership Plans:\nClick Edit to enable the statistics inside the plan settings:\nOpen the Member's Dashboard tab:\nScroll down to the option for \"Enable Profile Statistics\" and select the option that the admin wishes to have:\n• Enable Only For Admin\n• Enable For Member And Admin\n• Disabled\nMember Profile Clicks — • Profile Visit\n• Phone Number\n• Member Website URL\n• Member Social Media Links\n• Contact Form (Send Message): counted once per submission, whichever option the form uses under What Happens After Form Submitted (Display Success Pop-Up Message, Display Success Alert Message or Redirect to Another Page).\n• Private Chat Messages (first interaction)\nThe option that decides what happens after a contact form is submitted is set per form in Toolbox > Form Manager, by clicking Edit Form Settings on the form. Contact Form submissions are counted with any of the three options in the What Happens After Form Submitted dropdown:"
             }
           ]
         }
@@ -516,11 +548,11 @@
         {
           "id": "R001a",
           "requirement": "R001",
-          "description": "Implement configuration — We want member profile analytics.",
+          "description": "Implement configuration — Start with Member Profile Analytics. Confirm plan access before implementing.",
           "dependencies": [],
-          "low": 1,
-          "likely": 2,
-          "high": 4,
+          "low": 0.5,
+          "likely": 1,
+          "high": 2,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -536,9 +568,9 @@
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
-          "likely": 1,
-          "high": 2,
+          "low": 0.25,
+          "likely": 0.25,
+          "high": 0.5,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -554,7 +586,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -581,14 +613,14 @@
         "outside": []
       },
       "totals": {
-        "low": 2,
-        "likely": 3,
-        "high": 6
+        "low": 0.75,
+        "likely": 1.25,
+        "high": 2.5
       },
       "rate": 90.0,
-      "cost": 270.0,
-      "delta_hours": 3,
-      "delta_cost": 270.0,
+      "cost": 112.5,
+      "delta_hours": 1.25,
+      "delta_cost": 112.5,
       "additional": 0.0,
       "previous": null
     },
@@ -603,7 +635,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 340.42,
+    "ms": 305.98,
     "calls": [],
     "model": null
   },
@@ -632,10 +664,16 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We need predictive keyword search.",
+            "acceptance": "Run client-supplied example searches and compare results with the agreed matches.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -644,7 +682,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We need predictive keyword search.",
+          "acceptance": "Run client-supplied example searches and compare results with the agreed matches.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 5
@@ -653,13 +693,13 @@
       "capabilities": [
         {
           "approach": "configuration",
-          "reason": "Predictive Keyword Search",
+          "reason": "Start with Predictive Keyword Search. Confirm plan access before implementing.",
           "id": "R001",
           "sources": [
             {
               "title": "Predictive Keyword Search",
               "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000657865-predictive-keyword-search",
-              "excerpt": "Predictive Keyword Search — Search functionality is a key element of any directory website. It is how visitors find the information they need.\nThe Predictive Keyword Search add-on helps visitors find information even faster. As a visitor types into a keyword search field, the website instantly shows suggested results: members, categories and posts that match what has been typed so far. Each search field gets its suggestions from an autosuggest rule, and the rules are managed on the Autosuggest Settings page.\nHow To Get This Add-On — • Websites with the VIP Add-Ons Club automatically have this add-on available: Join The VIP Add-Ons Club\n• Purchase Individually: Predictive Keyword Search Add-On\nOpening the Autosuggest Settings — • In the admin menu, click Developer Hub.\n• On the Autosuggest Settings card, click Manage Autosuggest.\nThe Autosuggest Rules Table — The page lists every autosuggest rule on the website. A website starts with a default rule for each of its main search fields, such as member_search for member searches and coupons_search for coupon searches.\n• New Autosuggest Rule: Opens a panel to create a new rule.\n• Restore Default: Resets all rules to the defaults (see Restoring the Default Rules below).\n• Table columns: ID, Rule variable (hover over a rule variable to show a button that copies it), Used as (Class or ID), Post types (the post types the rule suggests) and Updated (when the rule was last saved, in the website's time zone). The Search box and the Date updated filter above the table narrow the list.\n• Actions: Each row's menu has Edit Rule and Delete Rule. Clicking a rule variable also opens the rule for editing.\nThe global_search rule only appears in the table when the Global Website Search add-on is active."
+              "excerpt": "Search functionality is a key element of any directory website. It is how visitors find the information they need.\nThe Predictive Keyword Search add-on helps visitors find information even faster. As a visitor types into a keyword search field, the website instantly shows suggested results: members, categories and posts that match what has been typed so far. Each search field gets its suggestions from an autosuggest rule, and the rules are managed on the Autosuggest Settings page.\nHow To Get This Add-On — • Websites with the VIP Add-Ons Club automatically have this add-on available: Join The VIP Add-Ons Club\n• Purchase Individually: Predictive Keyword Search Add-On\nOpening the Autosuggest Settings — • In the admin menu, click Developer Hub.\n• On the Autosuggest Settings card, click Manage Autosuggest.\nThe Autosuggest Rules Table — The page lists every autosuggest rule on the website. A website starts with a default rule for each of its main search fields, such as member_search for member searches and coupons_search for coupon searches.\n• New Autosuggest Rule: Opens a panel to create a new rule.\n• Restore Default: Resets all rules to the defaults (see Restoring the Default Rules below).\n• Table columns: ID, Rule variable (hover over a rule variable to show a button that copies it), Used as (Class or ID), Post types (the post types the rule suggests) and Updated (when the rule was last saved, in the website's time zone). The Search box and the Date updated filter above the table narrow the list.\n• Actions: Each row's menu has Edit Rule and Delete Rule. Clicking a rule variable also opens the rule for editing.\nThe global_search rule only appears in the table when the Global Website Search add-on is active."
             }
           ]
         }
@@ -668,11 +708,11 @@
         {
           "id": "R001a",
           "requirement": "R001",
-          "description": "Implement configuration — We need predictive keyword search.",
+          "description": "Implement configuration — Start with Predictive Keyword Search. Confirm plan access before implementing.",
           "dependencies": [],
-          "low": 1,
-          "likely": 2,
-          "high": 4,
+          "low": 0.5,
+          "likely": 1,
+          "high": 2,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -688,9 +728,9 @@
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
-          "likely": 1,
-          "high": 2,
+          "low": 0.25,
+          "likely": 0.25,
+          "high": 0.5,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -706,7 +746,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -733,14 +773,14 @@
         "outside": []
       },
       "totals": {
-        "low": 2,
-        "likely": 3,
-        "high": 6
+        "low": 0.75,
+        "likely": 1.25,
+        "high": 2.5
       },
       "rate": 90.0,
-      "cost": 270.0,
-      "delta_hours": 3,
-      "delta_cost": 270.0,
+      "cost": 112.5,
+      "delta_hours": 1.25,
+      "delta_cost": 112.5,
       "additional": 0.0,
       "previous": null
     },
@@ -755,7 +795,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 313.02,
+    "ms": 298.49,
     "calls": [],
     "model": null
   },
@@ -775,7 +815,8 @@
         "constraints": [],
         "implicit": [],
         "questions": [
-          "Confirm product fit for R001"
+          "Confirm product fit for R001",
+          "Confirm the bespoke work in R002 after checking supported extensions and integration options."
         ],
         "conflicts": [],
         "needs": [
@@ -785,7 +826,9 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We need a directory map.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           },
           {
@@ -794,10 +837,16 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We also need a custom data sync.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -806,7 +855,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We need a directory map.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 6
@@ -817,7 +868,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We also need a custom data sync.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R002",
           "meeting": 6
@@ -834,13 +887,7 @@
           "approach": "custom",
           "reason": "Explicit bespoke request. Confirm a native alternative first.",
           "id": "R002",
-          "sources": [
-            {
-              "title": "How To Import Members Via CSV File",
-              "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000558475-how-to-import-members-via-csv-file",
-              "excerpt": "Overview — Importing members can be a bit of a tricky process due to the fact that all of the data entered must be simple, clean text (no formatting, line breaks, or other things that can break a CSV file), and the data must all be in the proper columns in order to import properly.\nTo start, here are some files that will help with understanding how the import process works:\n• Import template with ALL fields and explanations of each field\n• Import template with only the simple / basic required fields\n• Example of a completed import file with ALL fields\n• Example of a completed simple / basic import file\nThe template and example files that have \"ALL fields\" included show all of the different fields that can be filled out for a member during import.\nHowever, not all imports will need to make use of all of these fields, so we also included a simple / basic version of each that has the most commonly used fields. Importing custom variables is also possible.\nDownloading the File — • Download one of the CSV import templates shown above.\nIn row 1 of this file, one will see all of the headers required to import the data. Make sure not to edit the spelling of any of these headers, as doing so will cause the import to fail. In rows 2 to 4 of this file, one will see an explanation of what kind of text should be added into each column (in the listing_type column, rows 2 and 3 show its only two values, Company and Individual).\n• Once the required content for each column is understood, delete rows 2 to 4 from the spreadsheet (if they are not removed, the explanations will be imported as members of the site!)\n• Enter all of the member data into the correct columns\n• Delete any empty columns from the spreadsheet - for example, if no data is entered"
-            }
-          ]
+          "sources": []
         }
       ],
       "tasks": [
@@ -863,11 +910,11 @@
         {
           "id": "R001b",
           "requirement": "R001",
-          "description": "Verify against acceptance criteria — We need a directory map.",
+          "description": "Validate feasibility findings — We need a directory map.",
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
+          "low": 0.5,
           "likely": 1,
           "high": 2,
           "complexity": "low",
@@ -916,12 +963,13 @@
       "review": {
         "issues": [],
         "questions": [
-          "Confirm product fit for R001"
+          "Confirm product fit for R001",
+          "Confirm the bespoke work in R002 after checking supported extensions and integration options."
         ],
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -949,13 +997,13 @@
         "outside": []
       },
       "totals": {
-        "low": 13,
-        "likely": 25,
-        "high": 50
+        "low": 12.5,
+        "likely": 25.0,
+        "high": 50.0
       },
       "rate": 90.0,
       "cost": 2250.0,
-      "delta_hours": 25,
+      "delta_hours": 25.0,
       "delta_cost": 2250.0,
       "additional": 0.0,
       "previous": null
@@ -970,7 +1018,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 305.86,
+    "ms": 395.19,
     "calls": [],
     "model": null
   },
@@ -1000,7 +1048,9 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We need a contact card.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           },
           {
@@ -1009,10 +1059,16 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We need a contact card.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -1021,7 +1077,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We need a contact card.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 7
@@ -1055,11 +1113,11 @@
         {
           "id": "R001b",
           "requirement": "R001",
-          "description": "Verify against acceptance criteria — We need a contact card.",
+          "description": "Validate feasibility findings — We need a contact card.",
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
+          "low": 0.5,
           "likely": 1,
           "high": 2,
           "complexity": "low",
@@ -1079,7 +1137,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -1106,13 +1164,13 @@
         "outside": []
       },
       "totals": {
-        "low": 3,
-        "likely": 5,
-        "high": 10
+        "low": 2.5,
+        "likely": 5.0,
+        "high": 10.0
       },
       "rate": 90.0,
       "cost": 450.0,
-      "delta_hours": 5,
+      "delta_hours": 5.0,
       "delta_cost": 450.0,
       "additional": 0.0,
       "previous": null
@@ -1127,7 +1185,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 344.4,
+    "ms": 296.41,
     "calls": [],
     "model": null
   },
@@ -1160,10 +1218,16 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We need a search bar.",
+            "acceptance": "Run client-supplied example searches and compare results with the agreed matches.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -1172,7 +1236,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We need a search bar.",
+          "acceptance": "Run client-supplied example searches and compare results with the agreed matches.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 8
@@ -1206,11 +1272,11 @@
         {
           "id": "R001b",
           "requirement": "R001",
-          "description": "Verify against acceptance criteria — We need a search bar.",
+          "description": "Validate feasibility findings — We need a search bar.",
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
+          "low": 0.5,
           "likely": 1,
           "high": 2,
           "complexity": "low",
@@ -1231,7 +1297,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -1258,13 +1324,13 @@
         "outside": []
       },
       "totals": {
-        "low": 3,
-        "likely": 5,
-        "high": 10
+        "low": 2.5,
+        "likely": 5.0,
+        "high": 10.0
       },
       "rate": 90.0,
       "cost": 450.0,
-      "delta_hours": 5,
+      "delta_hours": 5.0,
       "delta_cost": 450.0,
       "additional": 0.0,
       "previous": null
@@ -1279,7 +1345,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 315.1,
+    "ms": 294.3,
     "calls": [],
     "model": null
   },
@@ -1306,7 +1372,11 @@
           "Confirm the empty scope before proceeding."
         ],
         "conflicts": [],
-        "needs": []
+        "needs": [],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [],
       "capabilities": [],
@@ -1320,7 +1390,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -1345,13 +1415,13 @@
         "outside": []
       },
       "totals": {
-        "low": 0,
-        "likely": 0,
-        "high": 0
+        "low": 0.0,
+        "likely": 0.0,
+        "high": 0.0
       },
       "rate": 90.0,
       "cost": 0.0,
-      "delta_hours": 0,
+      "delta_hours": 0.0,
       "delta_cost": 0.0,
       "additional": 0.0,
       "previous": null
@@ -1367,7 +1437,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 22.04,
+    "ms": 18.07,
     "calls": [],
     "model": null
   },
@@ -1394,7 +1464,11 @@
           "Confirm the empty scope before proceeding."
         ],
         "conflicts": [],
-        "needs": []
+        "needs": [],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [],
       "capabilities": [],
@@ -1408,7 +1482,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -1433,13 +1507,13 @@
         "outside": []
       },
       "totals": {
-        "low": 0,
-        "likely": 0,
-        "high": 0
+        "low": 0.0,
+        "likely": 0.0,
+        "high": 0.0
       },
       "rate": 90.0,
       "cost": 0.0,
-      "delta_hours": 0,
+      "delta_hours": 0.0,
       "delta_cost": 0.0,
       "additional": 0.0,
       "previous": null
@@ -1455,7 +1529,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 20.65,
+    "ms": 19.89,
     "calls": [],
     "model": null
   },
@@ -1474,7 +1548,9 @@
         ],
         "constraints": [],
         "implicit": [],
-        "questions": [],
+        "questions": [
+          "Confirm the bespoke work in R001 after checking supported extensions and integration options."
+        ],
         "conflicts": [],
         "needs": [
           {
@@ -1483,10 +1559,16 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We need a custom adapter for the ferry terminal.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -1495,7 +1577,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We need a custom adapter for the ferry terminal.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 11
@@ -1547,11 +1631,13 @@
       ],
       "review": {
         "issues": [],
-        "questions": [],
+        "questions": [
+          "Confirm the bespoke work in R001 after checking supported extensions and integration options."
+        ],
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -1578,13 +1664,13 @@
         "outside": []
       },
       "totals": {
-        "low": 10,
-        "likely": 20,
-        "high": 40
+        "low": 10.0,
+        "likely": 20.0,
+        "high": 40.0
       },
       "rate": 90.0,
       "cost": 1800.0,
-      "delta_hours": 20,
+      "delta_hours": 20.0,
       "delta_cost": 1800.0,
       "additional": 0.0,
       "previous": null
@@ -1599,7 +1685,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 356.56,
+    "ms": 304.64,
     "calls": [],
     "model": null
   },
@@ -1631,10 +1717,16 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We want single sign-on.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -1643,7 +1735,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We want single sign-on.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 12
@@ -1677,11 +1771,11 @@
         {
           "id": "R001b",
           "requirement": "R001",
-          "description": "Verify against acceptance criteria — We want single sign-on.",
+          "description": "Validate feasibility findings — We want single sign-on.",
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
+          "low": 0.5,
           "likely": 1,
           "high": 2,
           "complexity": "low",
@@ -1701,7 +1795,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": "The goal is to simplify enrollment. Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -1728,13 +1822,13 @@
         "outside": []
       },
       "totals": {
-        "low": 3,
-        "likely": 5,
-        "high": 10
+        "low": 2.5,
+        "likely": 5.0,
+        "high": 10.0
       },
       "rate": 90.0,
       "cost": 450.0,
-      "delta_hours": 5,
+      "delta_hours": 5.0,
       "delta_cost": 450.0,
       "additional": 0.0,
       "previous": null
@@ -1749,7 +1843,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 328.4,
+    "ms": 300.02,
     "calls": [],
     "model": null
   },
@@ -1780,7 +1874,9 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We must display branch hours.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           },
           {
@@ -1789,10 +1885,16 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We must let managers edit hours.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -1801,7 +1903,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We must display branch hours.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 13
@@ -1812,7 +1916,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We must let managers edit hours.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R002",
           "meeting": 13
@@ -1852,11 +1958,11 @@
         {
           "id": "R001b",
           "requirement": "R001",
-          "description": "Verify against acceptance criteria — We must display branch hours.",
+          "description": "Validate feasibility findings — We must display branch hours.",
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
+          "low": 0.5,
           "likely": 1,
           "high": 2,
           "complexity": "low",
@@ -1886,11 +1992,11 @@
         {
           "id": "R002b",
           "requirement": "R002",
-          "description": "Verify against acceptance criteria — We must let managers edit hours.",
+          "description": "Validate feasibility findings — We must let managers edit hours.",
           "dependencies": [
             "R002a"
           ],
-          "low": 1,
+          "low": 0.5,
           "likely": 1,
           "high": 2,
           "complexity": "low",
@@ -1911,7 +2017,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -1939,13 +2045,13 @@
         "outside": []
       },
       "totals": {
-        "low": 6,
-        "likely": 10,
-        "high": 20
+        "low": 5.0,
+        "likely": 10.0,
+        "high": 20.0
       },
       "rate": 90.0,
       "cost": 900.0,
-      "delta_hours": 10,
+      "delta_hours": 10.0,
       "delta_cost": 900.0,
       "additional": 0.0,
       "previous": null
@@ -1960,7 +2066,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 373.69,
+    "ms": 305.47,
     "calls": [],
     "model": null
   },
@@ -1991,10 +2097,16 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We need a feedback form.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -2003,7 +2115,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We need a feedback form.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 14
@@ -2037,11 +2151,11 @@
         {
           "id": "R001b",
           "requirement": "R001",
-          "description": "Verify against acceptance criteria — We need a feedback form.",
+          "description": "Validate feasibility findings — We need a feedback form.",
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
+          "low": 0.5,
           "likely": 1,
           "high": 2,
           "complexity": "low",
@@ -2062,7 +2176,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -2089,13 +2203,13 @@
         "outside": []
       },
       "totals": {
-        "low": 3,
-        "likely": 5,
-        "high": 10
+        "low": 2.5,
+        "likely": 5.0,
+        "high": 10.0
       },
       "rate": 90.0,
       "cost": 450.0,
-      "delta_hours": 5,
+      "delta_hours": 5.0,
       "delta_cost": 450.0,
       "additional": 0.0,
       "previous": null
@@ -2110,7 +2224,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 320.05,
+    "ms": 297.7,
     "calls": [],
     "model": null
   },
@@ -2143,7 +2257,9 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We need a chat widget.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           },
           {
@@ -2152,10 +2268,16 @@
             "line": 1,
             "action": "remove",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for Remove the chat widget.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -2164,7 +2286,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We need a chat widget.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 15
@@ -2198,11 +2322,11 @@
         {
           "id": "R001b",
           "requirement": "R001",
-          "description": "Verify against acceptance criteria — We need a chat widget.",
+          "description": "Validate feasibility findings — We need a chat widget.",
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
+          "low": 0.5,
           "likely": 1,
           "high": 2,
           "complexity": "low",
@@ -2225,7 +2349,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -2252,13 +2376,13 @@
         "outside": []
       },
       "totals": {
-        "low": 3,
-        "likely": 5,
-        "high": 10
+        "low": 2.5,
+        "likely": 5.0,
+        "high": 10.0
       },
       "rate": 90.0,
       "cost": 450.0,
-      "delta_hours": 5,
+      "delta_hours": 5.0,
       "delta_cost": 450.0,
       "additional": 0.0,
       "previous": null
@@ -2274,7 +2398,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 356.05,
+    "ms": 296.71,
     "calls": [],
     "model": null
   },
@@ -2306,10 +2430,16 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We need a weekly report.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -2318,7 +2448,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We need a weekly report.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 16
@@ -2352,11 +2484,11 @@
         {
           "id": "R001b",
           "requirement": "R001",
-          "description": "Verify against acceptance criteria — We need a weekly report.",
+          "description": "Validate feasibility findings — We need a weekly report.",
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
+          "low": 0.5,
           "likely": 1,
           "high": 2,
           "complexity": "low",
@@ -2376,7 +2508,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -2403,13 +2535,13 @@
         "outside": []
       },
       "totals": {
-        "low": 3,
-        "likely": 5,
-        "high": 10
+        "low": 2.5,
+        "likely": 5.0,
+        "high": 10.0
       },
       "rate": 90.0,
       "cost": 450.0,
-      "delta_hours": 5,
+      "delta_hours": 5.0,
       "delta_cost": 450.0,
       "additional": 0.0,
       "previous": null
@@ -2424,7 +2556,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 315.76,
+    "ms": 298.79,
     "calls": [],
     "model": null
   },
@@ -2458,7 +2590,9 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for Please enable map pins.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           },
           {
@@ -2467,10 +2601,16 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for Add driving directions.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -2479,7 +2619,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for Please enable map pins.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 17
@@ -2490,7 +2632,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for Add driving directions.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R002",
           "meeting": 17
@@ -2530,11 +2674,11 @@
         {
           "id": "R001b",
           "requirement": "R001",
-          "description": "Verify against acceptance criteria — Please enable map pins.",
+          "description": "Validate feasibility findings — Please enable map pins.",
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
+          "low": 0.5,
           "likely": 1,
           "high": 2,
           "complexity": "low",
@@ -2564,11 +2708,11 @@
         {
           "id": "R002b",
           "requirement": "R002",
-          "description": "Verify against acceptance criteria — Add driving directions.",
+          "description": "Validate feasibility findings — Add driving directions.",
           "dependencies": [
             "R002a"
           ],
-          "low": 1,
+          "low": 0.5,
           "likely": 1,
           "high": 2,
           "complexity": "low",
@@ -2590,7 +2734,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -2618,13 +2762,13 @@
         "outside": []
       },
       "totals": {
-        "low": 6,
-        "likely": 10,
-        "high": 20
+        "low": 5.0,
+        "likely": 10.0,
+        "high": 20.0
       },
       "rate": 90.0,
       "cost": 900.0,
-      "delta_hours": 10,
+      "delta_hours": 10.0,
       "delta_cost": 900.0,
       "additional": 0.0,
       "previous": null
@@ -2639,7 +2783,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 333.9,
+    "ms": 300.96,
     "calls": [],
     "model": null
   },
@@ -2672,10 +2816,16 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We need a photo gallery.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -2684,7 +2834,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We need a photo gallery.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 18
@@ -2718,11 +2870,11 @@
         {
           "id": "R001b",
           "requirement": "R001",
-          "description": "Verify against acceptance criteria — We need a photo gallery.",
+          "description": "Validate feasibility findings — We need a photo gallery.",
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
+          "low": 0.5,
           "likely": 1,
           "high": 2,
           "complexity": "low",
@@ -2745,7 +2897,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -2772,13 +2924,13 @@
         "outside": []
       },
       "totals": {
-        "low": 3,
-        "likely": 5,
-        "high": 10
+        "low": 2.5,
+        "likely": 5.0,
+        "high": 10.0
       },
       "rate": 90.0,
       "cost": 450.0,
-      "delta_hours": 5,
+      "delta_hours": 5.0,
       "delta_cost": 450.0,
       "additional": 0.0,
       "previous": null
@@ -2794,7 +2946,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 316.49,
+    "ms": 298.54,
     "calls": [],
     "model": null
   },
@@ -2826,10 +2978,16 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We need a private archive.",
+            "acceptance": "Check the approved user role can view the content and an anonymous visitor cannot.",
+            "kind": "non-functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -2838,7 +2996,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We need a private archive.",
+          "acceptance": "Check the approved user role can view the content and an anonymous visitor cannot.",
+          "kind": "non-functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 19
@@ -2872,11 +3032,11 @@
         {
           "id": "R001b",
           "requirement": "R001",
-          "description": "Verify against acceptance criteria — We need a private archive.",
+          "description": "Validate feasibility findings — We need a private archive.",
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
+          "low": 0.5,
           "likely": 1,
           "high": 2,
           "complexity": "low",
@@ -2896,7 +3056,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -2923,13 +3083,13 @@
         "outside": []
       },
       "totals": {
-        "low": 3,
-        "likely": 5,
-        "high": 10
+        "low": 2.5,
+        "likely": 5.0,
+        "high": 10.0
       },
       "rate": 90.0,
       "cost": 450.0,
-      "delta_hours": 5,
+      "delta_hours": 5.0,
       "delta_cost": 450.0,
       "additional": 0.0,
       "previous": null
@@ -2944,7 +3104,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 317.99,
+    "ms": 308.86,
     "calls": [],
     "model": null
   },
@@ -2975,7 +3135,9 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for Please add keyboard controls.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           },
           {
@@ -2984,10 +3146,16 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for Implement a screen reader summary.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -2996,7 +3164,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for Please add keyboard controls.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 20
@@ -3007,7 +3177,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for Implement a screen reader summary.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R002",
           "meeting": 20
@@ -3047,11 +3219,11 @@
         {
           "id": "R001b",
           "requirement": "R001",
-          "description": "Verify against acceptance criteria — Please add keyboard controls.",
+          "description": "Validate feasibility findings — Please add keyboard controls.",
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
+          "low": 0.5,
           "likely": 1,
           "high": 2,
           "complexity": "low",
@@ -3081,11 +3253,11 @@
         {
           "id": "R002b",
           "requirement": "R002",
-          "description": "Verify against acceptance criteria — Implement a screen reader summary.",
+          "description": "Validate feasibility findings — Implement a screen reader summary.",
           "dependencies": [
             "R002a"
           ],
-          "low": 1,
+          "low": 0.5,
           "likely": 1,
           "high": 2,
           "complexity": "low",
@@ -3106,7 +3278,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -3134,13 +3306,13 @@
         "outside": []
       },
       "totals": {
-        "low": 6,
-        "likely": 10,
-        "high": 20
+        "low": 5.0,
+        "likely": 10.0,
+        "high": 20.0
       },
       "rate": 90.0,
       "cost": 900.0,
-      "delta_hours": 10,
+      "delta_hours": 10.0,
       "delta_cost": 900.0,
       "additional": 0.0,
       "previous": null
@@ -3155,7 +3327,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 336.9,
+    "ms": 308.27,
     "calls": [],
     "model": null
   },
@@ -3174,7 +3346,9 @@
         ],
         "constraints": [],
         "implicit": [],
-        "questions": [],
+        "questions": [
+          "Confirm product fit for R001"
+        ],
         "conflicts": [],
         "needs": [
           {
@@ -3183,10 +3357,16 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We require a bilingual welcome page.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -3195,7 +3375,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We require a bilingual welcome page.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 21
@@ -3203,28 +3385,22 @@
       ],
       "capabilities": [
         {
-          "approach": "configuration",
-          "reason": "How to Create New Membership Plans - Add Free or Paid Membership Plans",
+          "approach": "investigate",
+          "reason": "Capability needs confirmation",
           "id": "R001",
-          "sources": [
-            {
-              "title": "How to Create New Membership Plans - Add Free or Paid Membership Plans",
-              "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000046487-how-to-create-new-membership-plans-add-free-or-paid-membership-plans",
-              "excerpt": "How to Create New Membership Plans - Add Free or Paid Membership Plans — This article explains how to set up free membership plans. With a free membership plan, members do not need to pay to join the website.The same process applies to paid membership plans by configuring a sign-up price.\nTo set this up, follow the steps below:\n1. Navigate to the admin and click Finance » Membership Plans. Find the membership plan that needs to be set as \"Free\" and click Edit:\n2. Then go to the \"Sign Ups & Upgrades\" tab and make sure that the \"Account Type\" is Free.\nWhen 'Free' is selected, the pricing options will be hidden.\nThe only pricing option that remains visible is Price to Purchase Leads\nUsually, free members need to pay for leads and any other paid posts or services offered by the admin.\n3. Also in the Sign Ups & Upgrades tab, make sure to select \"Sign Up Email Sent\" --> \"Welcome-basic\" and also make sure the \"After Sign Up, Set Account Status As:\" is set to \"Inactive Account, Requires Email Verification\".\nThis way, members must verify their email addresses before their accounts become active\n4. When everything has been set up, create a test member.\nTo do this, scroll up and click the \"Sign Up Page\" button:\nThe 'Select a Payment Option' section will no longer\nHow to Create New Membership Plans - Add Free or Paid Membership Plans — has been set up, create a test member.\nTo do this, scroll up and click the \"Sign Up Page\" button:\nThe 'Select a Payment Option' section will no longer appear and the system will display this form where members can add their email and password.\nAdditional documentation for setting up recurring payments is available here: Setting up Recurring Payments\nTo create one-time subscriptions, read this article: Setting up One Time Payments\nTo edit the amounts displayed on the /join page, read these articles:\n• Side-By-Side Pricing Plans: How To Link Membership Plans To The Price Matrix\n• Guide 5. How to Edit Public Pricing Page (the /join page)"
-            }
-          ]
+          "sources": []
         }
       ],
       "tasks": [
         {
           "id": "R001a",
           "requirement": "R001",
-          "description": "Implement configuration — We require a bilingual welcome page.",
+          "description": "Investigate feasibility — We require a bilingual welcome page.",
           "dependencies": [],
-          "low": 1,
-          "likely": 2,
-          "high": 4,
-          "complexity": "low",
+          "low": 2,
+          "likely": 4,
+          "high": 8,
+          "complexity": "medium",
           "risks": [
             "Access and plan limits"
           ],
@@ -3235,11 +3411,11 @@
         {
           "id": "R001b",
           "requirement": "R001",
-          "description": "Verify against acceptance criteria — We require a bilingual welcome page.",
+          "description": "Validate feasibility findings — We require a bilingual welcome page.",
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
+          "low": 0.5,
           "likely": 1,
           "high": 2,
           "complexity": "low",
@@ -3253,11 +3429,13 @@
       ],
       "review": {
         "issues": [],
-        "questions": [],
+        "questions": [
+          "Confirm product fit for R001"
+        ],
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -3284,14 +3462,14 @@
         "outside": []
       },
       "totals": {
-        "low": 2,
-        "likely": 3,
-        "high": 6
+        "low": 2.5,
+        "likely": 5.0,
+        "high": 10.0
       },
       "rate": 90.0,
-      "cost": 270.0,
-      "delta_hours": 3,
-      "delta_cost": 270.0,
+      "cost": 450.0,
+      "delta_hours": 5.0,
+      "delta_cost": 450.0,
       "additional": 0.0,
       "previous": null
     },
@@ -3305,7 +3483,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 323.41,
+    "ms": 307.07,
     "calls": [],
     "model": null
   },
@@ -3333,10 +3511,16 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for Please export member data.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -3345,7 +3529,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for Please export member data.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 22
@@ -3354,13 +3540,13 @@
       "capabilities": [
         {
           "approach": "configuration",
-          "reason": "Export Member Data",
+          "reason": "Start with Export Member Data. Confirm plan access before implementing.",
           "id": "R001",
           "sources": [
             {
               "title": "Export Member Data",
               "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000039479-export-member-data",
-              "excerpt": "Overview — The data for the website’s members is conveniently stored and accessible within the website admin panel. Sometimes it’s necessary to export this data to be used for other purposes.\nThe Export Member Data add-on can quickly export specific member data (email addresses, phone numbers and more) into a .csv file that can downloaded and used with other applications.\nHow To Get This Add-On\n• Websites with the VIP Add-Ons Club automatically have this add-on available:\nJoin The VIP Add-Ons Club\n• Purchase Individually: Export Member Data Add-On\nUsing the Add-On — This tool helps export members with ease. With this tool, one will be able to filter certain members and export the member's information. To use this simply follow these steps:\nIn the admin dashboard go to My Members » Search Members. Filter the members if needed, hover over List Actions and click Export List of Current Member Results to export the search results:\nSelect the fields to export or simply tick Select All Fields, then click Continue with Export:\nThe whole flow, from List Actions to Continue with Export:\nOn the next export, the previously selected fields will be remembered for future exports. These fields will be displayed in Selected Fields, with the number of selected fields beside the heading:\nImportant Note: If the Multi-Location Listing Add-On is active on the site, a field will become available for the admin to select and include them in the export file:\nAll service areas will be included in parenthesis and will be comma separated:\nImportant Note: If the Member Credits System Add-On is active and the enable_credit_system setting is on, a member_credit_balance field becomes available. It exports each member's current credit balance, and members without a billing re\nUsing the Add-On — stem setting is on, a member_credit_balance field becomes available. It exports each member's current credit balance, and members without a billing rec"
+              "excerpt": "##\nUsing the Add-On — stem setting is on, a member_credit_balance field becomes available. It exports each member's current credit balance, and members without a billing rec\nOverview — The data for the website’s members is conveniently stored and accessible within the website admin panel. Sometimes it’s necessary to export this data to be used for other purposes.\nThe Export Member Data add-on can quickly export specific member data (email addresses, phone numbers and more) into a .csv file that can downloaded and used with other applications.\nHow To Get This Add-On\n• Websites with the VIP Add-Ons Club automatically have this add-on available:\nJoin The VIP Add-Ons Club\n• Purchase Individually: Export Member Data Add-On\nUsing the Add-On — This tool helps export members with ease. With this tool, one will be able to filter certain members and export the member's information. To use this simply follow these steps:\nIn the admin dashboard go to My Members » Search Members. Filter the members if needed, hover over List Actions and click Export List of Current Member Results to export the search results:\nSelect the fields to export or simply tick Select All Fields, then click Continue with Export:\nThe whole flow, from List Actions to Continue with Export:\nOn the next export, the previously selected fields will be remembered for future exports. These fields will be displayed in Selected Fields, with the number of selected fields beside the heading:\nImportant Note: If the Multi-Location Listing Add-On is active on the site, a field will become available for the admin to select and include them in the export file:\nAll service areas will be included in parenthesis and will be comma separated:\nImportant Note: If the Member Credits System Add-On is active and the enable_credit_system setting is on, a member_credit_balance field becomes available. It exports each member's current credit balance, and members without a billing re"
             }
           ]
         }
@@ -3369,11 +3555,11 @@
         {
           "id": "R001a",
           "requirement": "R001",
-          "description": "Implement configuration — Please export member data.",
+          "description": "Implement configuration — Start with Export Member Data. Confirm plan access before implementing.",
           "dependencies": [],
-          "low": 1,
-          "likely": 2,
-          "high": 4,
+          "low": 1.5,
+          "likely": 3,
+          "high": 6,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -3389,9 +3575,9 @@
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
-          "likely": 1,
-          "high": 2,
+          "low": 0.25,
+          "likely": 0.75,
+          "high": 1.5,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -3407,7 +3593,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -3434,14 +3620,14 @@
         "outside": []
       },
       "totals": {
-        "low": 2,
-        "likely": 3,
-        "high": 6
+        "low": 1.75,
+        "likely": 3.75,
+        "high": 7.5
       },
       "rate": 90.0,
-      "cost": 270.0,
-      "delta_hours": 3,
-      "delta_cost": 270.0,
+      "cost": 337.5,
+      "delta_hours": 3.75,
+      "delta_cost": 337.5,
       "additional": 0.0,
       "previous": null
     },
@@ -3455,7 +3641,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 327.63,
+    "ms": 321.22,
     "calls": [],
     "model": null
   },
@@ -3474,7 +3660,10 @@
         ],
         "constraints": [],
         "implicit": [],
-        "questions": [],
+        "questions": [
+          "Confirm product fit for R001",
+          "Confirm product fit for R002"
+        ],
         "conflicts": [],
         "needs": [
           {
@@ -3483,7 +3672,9 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We want a new claim form.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           },
           {
@@ -3492,10 +3683,16 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We want help text for it.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -3504,7 +3701,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We want a new claim form.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 23
@@ -3515,7 +3714,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We want help text for it.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R002",
           "meeting": 23
@@ -3523,40 +3724,28 @@
       ],
       "capabilities": [
         {
-          "approach": "configuration",
-          "reason": "Emails » Forms Inbox",
+          "approach": "investigate",
+          "reason": "Capability needs confirmation",
           "id": "R001",
-          "sources": [
-            {
-              "title": "Emails » Forms Inbox",
-              "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000673655-emails-forms-inbox",
-              "excerpt": "Messages can be sorted by Any Status, New Inquiries, or Archived."
-            }
-          ]
+          "sources": []
         },
         {
-          "approach": "configuration",
-          "reason": "How To Import Members Via CSV File",
+          "approach": "investigate",
+          "reason": "Capability needs confirmation",
           "id": "R002",
-          "sources": [
-            {
-              "title": "How To Import Members Via CSV File",
-              "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000558475-how-to-import-members-via-csv-file",
-              "excerpt": "Overview — Importing members can be a bit of a tricky process due to the fact that all of the data entered must be simple, clean text (no formatting, line breaks, or other things that can break a CSV file), and the data must all be in the proper columns in order to import properly.\nTo start, here are some files that will help with understanding how the import process works:\n• Import template with ALL fields and explanations of each field\n• Import template with only the simple / basic required fields\n• Example of a completed import file with ALL fields\n• Example of a completed simple / basic import file\nThe template and example files that have \"ALL fields\" included show all of the different fields that can be filled out for a member during import.\nHowever, not all imports will need to make use of all of these fields, so we also included a simple / basic version of each that has the most commonly used fields. Importing custom variables is also possible.\nDownloading the File — • Download one of the CSV import templates shown above.\nIn row 1 of this file, one will see all of the headers required to import the data. Make sure not to edit the spelling of any of these headers, as doing so will cause the import to fail. In rows 2 to 4 of this file, one will see an explanation of what kind of text should be added into each column (in the listing_type column, rows 2 and 3 show its only two values, Company and Individual).\n• Once the required content for each column is understood, delete rows 2 to 4 from the spreadsheet (if they are not removed, the explanations will be imported as members of the site!)\n• Enter all of the member data into the correct columns\n• Delete any empty columns from the spreadsheet - for example, if no data is entered"
-            }
-          ]
+          "sources": []
         }
       ],
       "tasks": [
         {
           "id": "R001a",
           "requirement": "R001",
-          "description": "Implement configuration — We want a new claim form.",
+          "description": "Investigate feasibility — We want a new claim form.",
           "dependencies": [],
-          "low": 1,
-          "likely": 2,
-          "high": 4,
-          "complexity": "low",
+          "low": 2,
+          "likely": 4,
+          "high": 8,
+          "complexity": "medium",
           "risks": [
             "Access and plan limits"
           ],
@@ -3567,11 +3756,11 @@
         {
           "id": "R001b",
           "requirement": "R001",
-          "description": "Verify against acceptance criteria — We want a new claim form.",
+          "description": "Validate feasibility findings — We want a new claim form.",
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
+          "low": 0.5,
           "likely": 1,
           "high": 2,
           "complexity": "low",
@@ -3585,12 +3774,12 @@
         {
           "id": "R002a",
           "requirement": "R002",
-          "description": "Implement configuration — We want help text for it.",
+          "description": "Investigate feasibility — We want help text for it.",
           "dependencies": [],
-          "low": 1,
-          "likely": 2,
-          "high": 4,
-          "complexity": "low",
+          "low": 2,
+          "likely": 4,
+          "high": 8,
+          "complexity": "medium",
           "risks": [
             "Access and plan limits"
           ],
@@ -3601,11 +3790,11 @@
         {
           "id": "R002b",
           "requirement": "R002",
-          "description": "Verify against acceptance criteria — We want help text for it.",
+          "description": "Validate feasibility findings — We want help text for it.",
           "dependencies": [
             "R002a"
           ],
-          "low": 1,
+          "low": 0.5,
           "likely": 1,
           "high": 2,
           "complexity": "low",
@@ -3619,11 +3808,14 @@
       ],
       "review": {
         "issues": [],
-        "questions": [],
+        "questions": [
+          "Confirm product fit for R001",
+          "Confirm product fit for R002"
+        ],
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -3651,14 +3843,14 @@
         "outside": []
       },
       "totals": {
-        "low": 4,
-        "likely": 6,
-        "high": 12
+        "low": 5.0,
+        "likely": 10.0,
+        "high": 20.0
       },
       "rate": 90.0,
-      "cost": 540.0,
-      "delta_hours": 6,
-      "delta_cost": 540.0,
+      "cost": 900.0,
+      "delta_hours": 10.0,
+      "delta_cost": 900.0,
       "additional": 0.0,
       "previous": null
     },
@@ -3672,7 +3864,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 309.71,
+    "ms": 300.87,
     "calls": [],
     "model": null
   },
@@ -3694,7 +3886,8 @@
           "Possibly add calendars someday."
         ],
         "questions": [
-          "Possibly add calendars someday."
+          "Possibly add calendars someday.",
+          "Confirm product fit for R001"
         ],
         "conflicts": [],
         "needs": [
@@ -3704,10 +3897,16 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We need an event page.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -3716,7 +3915,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We need an event page.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 24
@@ -3724,28 +3925,22 @@
       ],
       "capabilities": [
         {
-          "approach": "configuration",
-          "reason": "How to Set a Default Social Media Image",
+          "approach": "investigate",
+          "reason": "Capability needs confirmation",
           "id": "R001",
-          "sources": [
-            {
-              "title": "How to Set a Default Social Media Image",
-              "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000001016-how-to-set-a-default-social-media-image",
-              "excerpt": "How to Set a Default Social Media Image — When a page of the website is shared on social media such as Facebook, LinkedIn or X, an image appears with the shared link. General Settings has an option to choose the image that is shared by default when a page has no more specific image of its own.\nThese are the images the website looks for, in order of precedence:\n• Specific image for a static page\n• For member profile pages: the member's own Listing Social Meta Image, then the member's cover photo, logo or profile photo\n• Post image or album photo (for posts like events, articles and coupons, the post's image or a video's thumbnail; for albums like photo albums, properties and classifieds, the album's first photo)\n• The Social Media Shared Image of the page's SEO template\n• Default Social Media Image\n• Image from the Default Homepage Slideshow\n• The homepage Hero Background Image (Settings > Design Settings > Homepage tab)\n• Website Logo\nThe system searches down the list to see if each of those items exists. If #1 exists, it is used; if not, the system checks #2, and so on. Items #6 to #8 are used only when no Default Social Media Image has been set.\nSo the default social media image is used only when nothing more specific i\nHow to Set a Default Social Media Image — ms #6 to #8 are used only when no Default Social Media Image has been set.\nSo the default social media image is used only when nothing more specific is available for that page. An SEO template's Social Media Shared Image is also a fallback: it never replaces a post's own image, a member's photo or logo, or an album photo. Setting it up is covered in \"How To Edit The SEO For Social Media Sharing for SEO Templates\".\nSome example scenarios:\n• Sharing a profile page uses the member's own Listing Social Meta Image when one is set; otherwise it uses the member's profile photo or logo, depending on whether the listing is for an individual or a company\n• Sharing a coupon uses the image the member uploaded f"
-            }
-          ]
+          "sources": []
         }
       ],
       "tasks": [
         {
           "id": "R001a",
           "requirement": "R001",
-          "description": "Implement configuration — We need an event page.",
+          "description": "Investigate feasibility — We need an event page.",
           "dependencies": [],
-          "low": 1,
-          "likely": 2,
-          "high": 4,
-          "complexity": "low",
+          "low": 2,
+          "likely": 4,
+          "high": 8,
+          "complexity": "medium",
           "risks": [
             "Access and plan limits"
           ],
@@ -3756,11 +3951,11 @@
         {
           "id": "R001b",
           "requirement": "R001",
-          "description": "Verify against acceptance criteria — We need an event page.",
+          "description": "Validate feasibility findings — We need an event page.",
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
+          "low": 0.5,
           "likely": 1,
           "high": 2,
           "complexity": "low",
@@ -3775,12 +3970,13 @@
       "review": {
         "issues": [],
         "questions": [
-          "Possibly add calendars someday."
+          "Possibly add calendars someday.",
+          "Confirm product fit for R001"
         ],
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -3807,14 +4003,14 @@
         "outside": []
       },
       "totals": {
-        "low": 2,
-        "likely": 3,
-        "high": 6
+        "low": 2.5,
+        "likely": 5.0,
+        "high": 10.0
       },
       "rate": 90.0,
-      "cost": 270.0,
-      "delta_hours": 3,
-      "delta_cost": 270.0,
+      "cost": 450.0,
+      "delta_hours": 5.0,
+      "delta_cost": 450.0,
       "additional": 0.0,
       "previous": null
     },
@@ -3828,7 +4024,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 347.87,
+    "ms": 299.83,
     "calls": [],
     "model": null
   },
@@ -3855,7 +4051,11 @@
           "Confirm the empty scope before proceeding."
         ],
         "conflicts": [],
-        "needs": []
+        "needs": [],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [],
       "capabilities": [],
@@ -3869,7 +4069,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -3894,13 +4094,13 @@
         "outside": []
       },
       "totals": {
-        "low": 0,
-        "likely": 0,
-        "high": 0
+        "low": 0.0,
+        "likely": 0.0,
+        "high": 0.0
       },
       "rate": 90.0,
       "cost": 0.0,
-      "delta_hours": 0,
+      "delta_hours": 0.0,
       "delta_cost": 0.0,
       "additional": 0.0,
       "previous": null
@@ -3916,7 +4116,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 48.22,
+    "ms": 16.17,
     "calls": [],
     "model": null
   },
@@ -3947,7 +4147,9 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We need a directory header.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           },
           {
@@ -3956,10 +4158,16 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We need a directory footer.",
+            "acceptance": "Check the agreed footer labels and link destinations on desktop and mobile.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -3968,7 +4176,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We need a directory header.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 26
@@ -3979,7 +4189,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We need a directory footer.",
+          "acceptance": "Check the agreed footer labels and link destinations on desktop and mobile.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R002",
           "meeting": 26
@@ -4019,11 +4231,11 @@
         {
           "id": "R001b",
           "requirement": "R001",
-          "description": "Verify against acceptance criteria — We need a directory header.",
+          "description": "Validate feasibility findings — We need a directory header.",
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
+          "low": 0.5,
           "likely": 1,
           "high": 2,
           "complexity": "low",
@@ -4053,11 +4265,11 @@
         {
           "id": "R002b",
           "requirement": "R002",
-          "description": "Verify against acceptance criteria — We need a directory footer.",
+          "description": "Validate feasibility findings — We need a directory footer.",
           "dependencies": [
             "R002a"
           ],
-          "low": 1,
+          "low": 0.5,
           "likely": 1,
           "high": 2,
           "complexity": "low",
@@ -4078,7 +4290,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -4106,13 +4318,13 @@
         "outside": []
       },
       "totals": {
-        "low": 6,
-        "likely": 10,
-        "high": 20
+        "low": 5.0,
+        "likely": 10.0,
+        "high": 20.0
       },
       "rate": 90.0,
       "cost": 900.0,
-      "delta_hours": 10,
+      "delta_hours": 10.0,
       "delta_cost": 900.0,
       "additional": 0.0,
       "previous": null
@@ -4127,7 +4339,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 335.48,
+    "ms": 300.22,
     "calls": [],
     "model": null
   },
@@ -4155,10 +4367,16 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for Please enable coupon codes.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -4167,7 +4385,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for Please enable coupon codes.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 27
@@ -4176,13 +4396,13 @@
       "capabilities": [
         {
           "approach": "configuration",
-          "reason": "Easy Coupon Codes",
+          "reason": "Start with Easy Coupon Codes. Confirm plan access before implementing.",
           "id": "R001",
           "sources": [
             {
               "title": "Easy Coupon Codes",
               "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000032881-easy-coupon-codes",
-              "excerpt": "Overview — Want to generate more revenue and grow the website community? The Easy Coupon Codes add-on is an incredibly simple way to give members additional discounts when signing up to the website.\nProvide the members with percentage-based and dollar-value discount codes and track the usage of all of the active coupon codes. Coupons can even be created with set start and expiration dates!\nHow To Get This Add-On\n• Websites with the VIP Add-Ons Club automatically have this add-on available:\nJoin The VIP Add-Ons Club\n• Purchase Individually: Easy Coupon Codes\nWhat can be done with this add-on?\n• Track usage to see which codes are converting best.\n• Create marketing campaigns with coupon code discounts.\n• Increase the reach by distributing coupon codes to affiliate marketers.\n• Increase member signups by motivating them to save money using coupon codes.\n• Promote the discount codes on coupon sharing websites to increase online visibility.\n• Use coupon codes for member upgrades. Free to Paid or Paid --> Paid Memberships.\n• Use coupons for one-time purchase as well such as: leads, pay per post, and digital products.\n• Membership plans, choose if it will only work with certain billing cycles: mont\nOverview — purchase as well such as: leads, pay per post, and digital products.\n• Membership plans, choose if it will only work with certain billing cycles: monthly, yearly, semi-annually etc.\nEnabling the Add-On — The coupon codes add-on is found in the admin, under Finance » Coupon Codes:\nNOTE: This tab will appear only if the Coupon codes add-on is active or if the VIP Add-Ons are enabled on the website.\nThe status menu (Show All by default) filters the list to Active or Expired coupons, or back to Show All:\nTo create a coupon, click on the \"New Coupon Code\" button at the top right:\nIt will open the \"Add Coupon Code\" form:\nEnter Coupon Code — Add the name of the coupon:\nFor example: If it is a Facebook promo cod"
+              "excerpt": "##\nEnter Coupon Code — Add the name of the coupon:\nFor example: If it is a Facebook promo cod\nOverview — Want to generate more revenue and grow the website community? The Easy Coupon Codes add-on is an incredibly simple way to give members additional discounts when signing up to the website.\nProvide the members with percentage-based and dollar-value discount codes and track the usage of all of the active coupon codes. Coupons can even be created with set start and expiration dates!\nHow To Get This Add-On\n• Websites with the VIP Add-Ons Club automatically have this add-on available:\nJoin The VIP Add-Ons Club\n• Purchase Individually: Easy Coupon Codes\nWhat can be done with this add-on?\n• Track usage to see which codes are converting best.\n• Create marketing campaigns with coupon code discounts.\n• Increase the reach by distributing coupon codes to affiliate marketers.\n• Increase member signups by motivating them to save money using coupon codes.\n• Promote the discount codes on coupon sharing websites to increase online visibility.\n• Use coupon codes for member upgrades. Free to Paid or Paid --> Paid Memberships.\n• Use coupons for one-time purchase as well such as: leads, pay per post, and digital products.\n• Membership plans, choose if it will only work with certain billing cycles: mont\nOverview — purchase as well such as: leads, pay per post, and digital products.\n• Membership plans, choose if it will only work with certain billing cycles: monthly, yearly, semi-annually etc.\nEnabling the Add-On — The coupon codes add-on is found in the admin, under Finance » Coupon Codes:\nNOTE: This tab will appear only if the Coupon codes add-on is active or if the VIP Add-Ons are enabled on the website.\nThe status menu (Show All by default) filters the list to Active or Expired coupons, or back to Show All:\nTo create a coupon, click on the \"New Coupon Code\" button at the top right:\nIt will open the \"Add Coupon Code\" form:"
             }
           ]
         }
@@ -4191,11 +4411,11 @@
         {
           "id": "R001a",
           "requirement": "R001",
-          "description": "Implement configuration — Please enable coupon codes.",
+          "description": "Implement configuration — Start with Easy Coupon Codes. Confirm plan access before implementing.",
           "dependencies": [],
-          "low": 1,
-          "likely": 2,
-          "high": 4,
+          "low": 0.5,
+          "likely": 1,
+          "high": 2,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -4211,9 +4431,9 @@
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
-          "likely": 1,
-          "high": 2,
+          "low": 0.25,
+          "likely": 0.25,
+          "high": 0.5,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -4229,7 +4449,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -4256,14 +4476,14 @@
         "outside": []
       },
       "totals": {
-        "low": 2,
-        "likely": 3,
-        "high": 6
+        "low": 0.75,
+        "likely": 1.25,
+        "high": 2.5
       },
       "rate": 90.0,
-      "cost": 270.0,
-      "delta_hours": 3,
-      "delta_cost": 270.0,
+      "cost": 112.5,
+      "delta_hours": 1.25,
+      "delta_cost": 112.5,
       "additional": 0.0,
       "previous": null
     },
@@ -4277,7 +4497,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 332.44,
+    "ms": 374.32,
     "calls": [],
     "model": null
   },
@@ -4307,7 +4527,9 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We need an invitation email.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           },
           {
@@ -4316,10 +4538,16 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We need an invitation email.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -4328,7 +4556,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We need an invitation email.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 28
@@ -4362,11 +4592,11 @@
         {
           "id": "R001b",
           "requirement": "R001",
-          "description": "Verify against acceptance criteria — We need an invitation email.",
+          "description": "Validate feasibility findings — We need an invitation email.",
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
+          "low": 0.5,
           "likely": 1,
           "high": 2,
           "complexity": "low",
@@ -4386,7 +4616,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -4413,13 +4643,13 @@
         "outside": []
       },
       "totals": {
-        "low": 3,
-        "likely": 5,
-        "high": 10
+        "low": 2.5,
+        "likely": 5.0,
+        "high": 10.0
       },
       "rate": 90.0,
       "cost": 450.0,
-      "delta_hours": 5,
+      "delta_hours": 5.0,
       "delta_cost": 450.0,
       "additional": 0.0,
       "previous": null
@@ -4434,7 +4664,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 324.93,
+    "ms": 301.03,
     "calls": [],
     "model": null
   },
@@ -4455,6 +4685,7 @@
         "constraints": [],
         "implicit": [],
         "questions": [
+          "Confirm product fit for R001",
           "Confirm product fit for R002"
         ],
         "conflicts": [],
@@ -4465,7 +4696,9 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We need an address field.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           },
           {
@@ -4474,10 +4707,16 @@
             "line": 1302,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We need a phone field.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -4486,7 +4725,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We need an address field.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 29
@@ -4497,7 +4738,9 @@
           "line": 1302,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We need a phone field.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R002",
           "meeting": 29
@@ -4505,16 +4748,10 @@
       ],
       "capabilities": [
         {
-          "approach": "configuration",
-          "reason": "Settings » General Settings » Social Media Tab",
+          "approach": "investigate",
+          "reason": "Capability needs confirmation",
           "id": "R001",
-          "sources": [
-            {
-              "title": "Settings » General Settings » Social Media Tab",
-              "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000558389-settings-general-settings-social-media-tab",
-              "excerpt": "Settings » General Settings » Social Media Tab — The Social Media tab of the General Settings page holds the links to the website's own social media pages. Members and visitors can then reach every profile the website has, which links the website to its social media presence.\nOpen it from Settings » General Settings, then click the Social Media tab. All the links are in its Brand Social Links section. The layout of the page and how changes are saved are explained in Settings » General Settings Tab.\nEntering the Links — Paste the full link to each page, EG https://www.facebook.com/CompanyFacebook. When the link is typed without https://, EG www.facebook.com/CompanyFacebook, it is added automatically. Leave a field empty for a social media site the website does not use.\nA link that is not a full web address is not saved, and a message under the field says what to fix:\n• Remove the spaces from this link. when the link contains a space.\n• Enter a full link that starts with https:// or http:// when the link is not a web address, EG it has no domain such as facebook.com.\nSocial Media Links — • Facebook: EG https://www.facebook.com/CompanyFacebook\n• Instagram: EG https://www.instagram.com/CompanyInstagram\n• YouTube: EG https://www.youtube.com/@CompanyYouTube\n• TikTok: EG https://www.tiktok.com/@name\n• LinkedIn: EG https://www.linkedin.com/company/CompanyLinkedIn\n• X (formerly Twitter): EG https://x.com/CompanyX\n• WhatsApp: EG https://wa.me/1XXXXXXXXXX\n• Pinterest: EG https://www.pinterest.com/CompanyPinterest\n• Snapchat: EG https://www.snapchat.com/@username\n• Blog or RSS Feed: a link to the website's blog or RSS feed, EG https://www.yourwebsite.com/blog\nWhere Do These Links Appear? — Each saved link shows as an icon in the footer of the website. In this example, Facebook,"
-            }
-          ]
+          "sources": []
         },
         {
           "approach": "investigate",
@@ -4527,12 +4764,12 @@
         {
           "id": "R001a",
           "requirement": "R001",
-          "description": "Implement configuration — We need an address field.",
+          "description": "Investigate feasibility — We need an address field.",
           "dependencies": [],
-          "low": 1,
-          "likely": 2,
-          "high": 4,
-          "complexity": "low",
+          "low": 2,
+          "likely": 4,
+          "high": 8,
+          "complexity": "medium",
           "risks": [
             "Access and plan limits"
           ],
@@ -4543,11 +4780,11 @@
         {
           "id": "R001b",
           "requirement": "R001",
-          "description": "Verify against acceptance criteria — We need an address field.",
+          "description": "Validate feasibility findings — We need an address field.",
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
+          "low": 0.5,
           "likely": 1,
           "high": 2,
           "complexity": "low",
@@ -4577,11 +4814,11 @@
         {
           "id": "R002b",
           "requirement": "R002",
-          "description": "Verify against acceptance criteria — We need a phone field.",
+          "description": "Validate feasibility findings — We need a phone field.",
           "dependencies": [
             "R002a"
           ],
-          "low": 1,
+          "low": 0.5,
           "likely": 1,
           "high": 2,
           "complexity": "low",
@@ -4596,12 +4833,13 @@
       "review": {
         "issues": [],
         "questions": [
+          "Confirm product fit for R001",
           "Confirm product fit for R002"
         ],
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -4629,14 +4867,14 @@
         "outside": []
       },
       "totals": {
-        "low": 5,
-        "likely": 8,
-        "high": 16
+        "low": 5.0,
+        "likely": 10.0,
+        "high": 20.0
       },
       "rate": 90.0,
-      "cost": 720.0,
-      "delta_hours": 8,
-      "delta_cost": 720.0,
+      "cost": 900.0,
+      "delta_hours": 10.0,
+      "delta_cost": 900.0,
       "additional": 0.0,
       "previous": null
     },
@@ -4650,7 +4888,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 363.18,
+    "ms": 348.17,
     "calls": [],
     "model": null
   },
@@ -4681,7 +4919,9 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We need a profile card.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           },
           {
@@ -4690,10 +4930,16 @@
             "line": 1302,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for We need a profile card.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -4702,7 +4948,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We need a profile card.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 30
@@ -4736,11 +4984,11 @@
         {
           "id": "R001b",
           "requirement": "R001",
-          "description": "Verify against acceptance criteria — We need a profile card.",
+          "description": "Validate feasibility findings — We need a profile card.",
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
+          "low": 0.5,
           "likely": 1,
           "high": 2,
           "complexity": "low",
@@ -4760,7 +5008,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -4787,13 +5035,13 @@
         "outside": []
       },
       "totals": {
-        "low": 3,
-        "likely": 5,
-        "high": 10
+        "low": 2.5,
+        "likely": 5.0,
+        "high": 10.0
       },
       "rate": 90.0,
       "cost": 450.0,
-      "delta_hours": 5,
+      "delta_hours": 5.0,
       "delta_cost": 450.0,
       "additional": 0.0,
       "previous": null
@@ -4808,7 +5056,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 338.72,
+    "ms": 355.94,
     "calls": [],
     "model": null
   },
@@ -4842,10 +5090,16 @@
             "line": 1,
             "action": "remove",
             "target": "R002",
-            "acceptance": "Demonstrate in staging and obtain sign-off for Remove R002.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -4854,7 +5108,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We need to edit the footer.",
+          "acceptance": "Check the agreed footer labels and link destinations on desktop and mobile.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 31
@@ -4863,13 +5119,13 @@
       "capabilities": [
         {
           "approach": "configuration",
-          "reason": "How to Edit the Footer",
+          "reason": "Start with How to Edit the Footer. Confirm plan access before implementing.",
           "id": "R001",
           "sources": [
             {
               "title": "How to Edit the Footer",
               "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000033058-how-to-edit-the-footer",
-              "excerpt": "How to Edit the Footer — The footer of every Brilliant Directories website is controlled through the Menu Manager. This article covers editing the footer content, links, and column layout.\nTo edit the content in the footer or add additional links, follow the steps below.\n1. Go to Toolbox >> Menu Manager and click Customize on the Footer Menu:\n2. Click the green button to collapse the menu items:\n3. Click, hold, and drag the bottom corner of the text box to make it larger, allowing the text to be edited more easily:\n4. The links can be edited in the highlighted text area:\n5. The order and position of the columns can be adjusted in the Outer <li> CSS Class field:\nAdditional information: How to Edit the Options for Menu Links\n6. Inside the Actions drop-down, menu items can be added, cloned, or deleted:\n7. Hide Item, this will hide the option from showing in the frontend, allowing to still keep the content in the menu."
+              "excerpt": "The footer of every Brilliant Directories website is controlled through the Menu Manager. This article covers editing the footer content, links, and column layout.\nTo edit the content in the footer or add additional links, follow the steps below.\n1. Go to Toolbox >> Menu Manager and click Customize on the Footer Menu:\n2. Click the green button to collapse the menu items:\n3. Click, hold, and drag the bottom corner of the text box to make it larger, allowing the text to be edited more easily:\n4. The links can be edited in the highlighted text area:\n5. The order and position of the columns can be adjusted in the Outer <li> CSS Class field:\nAdditional information: How to Edit the Options for Menu Links\n6. Inside the Actions drop-down, menu items can be added, cloned, or deleted:\n7. Hide Item, this will hide the option from showing in the frontend, allowing to still keep the content in the menu."
             }
           ]
         }
@@ -4878,11 +5134,11 @@
         {
           "id": "R001a",
           "requirement": "R001",
-          "description": "Implement configuration — We need to edit the footer.",
+          "description": "Implement configuration — Start with How to Edit the Footer. Confirm plan access before implementing.",
           "dependencies": [],
-          "low": 1,
-          "likely": 2,
-          "high": 4,
+          "low": 0.5,
+          "likely": 1,
+          "high": 2,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -4898,9 +5154,9 @@
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
-          "likely": 1,
-          "high": 2,
+          "low": 0.25,
+          "likely": 0.25,
+          "high": 0.5,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -4916,7 +5172,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -4945,14 +5201,14 @@
         "outside": []
       },
       "totals": {
-        "low": 2,
-        "likely": 3,
-        "high": 6
+        "low": 0.75,
+        "likely": 1.25,
+        "high": 2.5
       },
       "rate": 90.0,
-      "cost": 270.0,
-      "delta_hours": -3,
-      "delta_cost": -270.0,
+      "cost": 112.5,
+      "delta_hours": -1.25,
+      "delta_cost": -112.5,
       "additional": 0.0,
       "previous": 31
     },
@@ -4967,7 +5223,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 346.85,
+    "ms": 311.2,
     "calls": [],
     "model": null
   },
@@ -5003,10 +5259,16 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for Add an events map.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -5015,7 +5277,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We need to edit the footer.",
+          "acceptance": "Check the agreed footer labels and link destinations on desktop and mobile.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 33
@@ -5026,7 +5290,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We need member analytics.",
+          "acceptance": "Record a test interaction and confirm that the authorized user sees it in the agreed report.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R002",
           "meeting": 33
@@ -5037,7 +5303,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for Add an events map.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R003",
           "meeting": 34
@@ -5046,25 +5314,25 @@
       "capabilities": [
         {
           "approach": "configuration",
-          "reason": "How to Edit the Footer",
+          "reason": "Start with How to Edit the Footer. Confirm plan access before implementing.",
           "id": "R001",
           "sources": [
             {
               "title": "How to Edit the Footer",
               "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000033058-how-to-edit-the-footer",
-              "excerpt": "How to Edit the Footer — The footer of every Brilliant Directories website is controlled through the Menu Manager. This article covers editing the footer content, links, and column layout.\nTo edit the content in the footer or add additional links, follow the steps below.\n1. Go to Toolbox >> Menu Manager and click Customize on the Footer Menu:\n2. Click the green button to collapse the menu items:\n3. Click, hold, and drag the bottom corner of the text box to make it larger, allowing the text to be edited more easily:\n4. The links can be edited in the highlighted text area:\n5. The order and position of the columns can be adjusted in the Outer <li> CSS Class field:\nAdditional information: How to Edit the Options for Menu Links\n6. Inside the Actions drop-down, menu items can be added, cloned, or deleted:\n7. Hide Item, this will hide the option from showing in the frontend, allowing to still keep the content in the menu."
+              "excerpt": "The footer of every Brilliant Directories website is controlled through the Menu Manager. This article covers editing the footer content, links, and column layout.\nTo edit the content in the footer or add additional links, follow the steps below.\n1. Go to Toolbox >> Menu Manager and click Customize on the Footer Menu:\n2. Click the green button to collapse the menu items:\n3. Click, hold, and drag the bottom corner of the text box to make it larger, allowing the text to be edited more easily:\n4. The links can be edited in the highlighted text area:\n5. The order and position of the columns can be adjusted in the Outer <li> CSS Class field:\nAdditional information: How to Edit the Options for Menu Links\n6. Inside the Actions drop-down, menu items can be added, cloned, or deleted:\n7. Hide Item, this will hide the option from showing in the frontend, allowing to still keep the content in the menu."
             }
           ]
         },
         {
           "approach": "configuration",
-          "reason": "Member Profile Analytics",
+          "reason": "Start with Member Profile Analytics. Confirm plan access before implementing.",
           "id": "R002",
           "sources": [
             {
               "title": "Member Profile Analytics",
               "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000619186-member-profile-analytics",
-              "excerpt": "Member Profile Analytics — The Member Profile Analytics add-on is a click tracking tool, provides insights for admins and members with valuable data such as profile views, clicks to their website, visits to their social media profiles and member posts – all broken down by day, month and year.\nUse these statistics to show the members how they are analytically benefiting from the website.\nHow To Get This Add-On\n• Websites with the VIP Add-Ons Club automatically have this add-on available:\nJoin The VIP Add-Ons Club\n• Purchase Individually: Member Profile Analytics Add-On\nEnabling the Add-On — Select which membership plan is allowed to view Profile Stats in Finance > Membership Plans:\nClick Edit to enable the statistics inside the plan settings:\nOpen the Member's Dashboard tab:\nScroll down to the option for \"Enable Profile Statistics\" and select the option that the admin wishes to have:\n• Enable Only For Admin\n• Enable For Member And Admin\n• Disabled\nTracked Links — Here is a list of the links that the website tracks in the Profile Analytics for members.\nMember Profile Clicks — • Profile Visit\n• Phone Number\n• Member Website URL\n• Member Social Media Links\n• Contact Form (Send Message): counted once per submission, whichever option the form uses under What Happens After Form Submitted (Display Success Pop-Up Message, Display Success Alert Message or Redirect to Another Page).\n• Private Chat Messages (first interaction)\nThe option that decides what happens after a contact form is submitted is set per form in Toolbox > Form Manager, by clicking Edit Form Settings on the form. Contact Form submissions are counted with any of the three options in the What Happens After Form Submitted dropdown:"
+              "excerpt": "The Member Profile Analytics add-on is a click tracking tool, provides insights for admins and members with valuable data such as profile views, clicks to their website, visits to their social media profiles and member posts – all broken down by day, month and year.\nUse these statistics to show the members how they are analytically benefiting from the website.\nHow To Get This Add-On\n• Websites with the VIP Add-Ons Club automatically have this add-on available:\nJoin The VIP Add-Ons Club\n• Purchase Individually: Member Profile Analytics Add-On\nTracked Links — Here is a list of the links that the website tracks in the Profile Analytics for members.\nEnabling the Add-On — Select which membership plan is allowed to view Profile Stats in Finance > Membership Plans:\nClick Edit to enable the statistics inside the plan settings:\nOpen the Member's Dashboard tab:\nScroll down to the option for \"Enable Profile Statistics\" and select the option that the admin wishes to have:\n• Enable Only For Admin\n• Enable For Member And Admin\n• Disabled\nMember Profile Clicks — • Profile Visit\n• Phone Number\n• Member Website URL\n• Member Social Media Links\n• Contact Form (Send Message): counted once per submission, whichever option the form uses under What Happens After Form Submitted (Display Success Pop-Up Message, Display Success Alert Message or Redirect to Another Page).\n• Private Chat Messages (first interaction)\nThe option that decides what happens after a contact form is submitted is set per form in Toolbox > Form Manager, by clicking Edit Form Settings on the form. Contact Form submissions are counted with any of the three options in the What Happens After Form Submitted dropdown:"
             }
           ]
         },
@@ -5079,11 +5347,11 @@
         {
           "id": "R001a",
           "requirement": "R001",
-          "description": "Implement configuration — We need to edit the footer.",
+          "description": "Implement configuration — Start with How to Edit the Footer. Confirm plan access before implementing.",
           "dependencies": [],
-          "low": 1,
-          "likely": 2,
-          "high": 4,
+          "low": 0.5,
+          "likely": 1,
+          "high": 2,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -5099,9 +5367,9 @@
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
-          "likely": 1,
-          "high": 2,
+          "low": 0.25,
+          "likely": 0.25,
+          "high": 0.5,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -5113,11 +5381,11 @@
         {
           "id": "R002a",
           "requirement": "R002",
-          "description": "Implement configuration — We need member analytics.",
+          "description": "Implement configuration — Start with Member Profile Analytics. Confirm plan access before implementing.",
           "dependencies": [],
-          "low": 1,
-          "likely": 2,
-          "high": 4,
+          "low": 0.5,
+          "likely": 1,
+          "high": 2,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -5133,9 +5401,9 @@
           "dependencies": [
             "R002a"
           ],
-          "low": 1,
-          "likely": 1,
-          "high": 2,
+          "low": 0.25,
+          "likely": 0.25,
+          "high": 0.5,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -5163,11 +5431,11 @@
         {
           "id": "R003b",
           "requirement": "R003",
-          "description": "Verify against acceptance criteria — Add an events map.",
+          "description": "Validate feasibility findings — Add an events map.",
           "dependencies": [
             "R003a"
           ],
-          "low": 1,
+          "low": 0.5,
           "likely": 1,
           "high": 2,
           "complexity": "low",
@@ -5189,7 +5457,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -5221,13 +5489,13 @@
         ]
       },
       "totals": {
-        "low": 7,
-        "likely": 11,
-        "high": 22
+        "low": 4.0,
+        "likely": 7.5,
+        "high": 15.0
       },
       "rate": 90.0,
-      "cost": 990.0,
-      "delta_hours": 5,
+      "cost": 675.0,
+      "delta_hours": 5.0,
       "delta_cost": 450.0,
       "additional": 450.0,
       "previous": 33
@@ -5243,7 +5511,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 622.8,
+    "ms": 595.51,
     "calls": [],
     "model": null
   },
@@ -5279,10 +5547,16 @@
             "line": 1,
             "action": "modify",
             "target": "R001",
-            "acceptance": "Demonstrate in staging and obtain sign-off for Change R001 to a blue footer instead.",
+            "acceptance": "Check the agreed footer labels and link destinations on desktop and mobile.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -5291,7 +5565,9 @@
           "line": 1,
           "action": "modify",
           "target": "R001",
-          "acceptance": "Demonstrate in staging and obtain sign-off for Change R001 to a blue footer instead.",
+          "acceptance": "Check the agreed footer labels and link destinations on desktop and mobile.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 36
@@ -5302,7 +5578,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We need member analytics.",
+          "acceptance": "Record a test interaction and confirm that the authorized user sees it in the agreed report.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R002",
           "meeting": 35
@@ -5311,13 +5589,13 @@
       "capabilities": [
         {
           "approach": "configuration",
-          "reason": "Member Profile Analytics",
+          "reason": "Start with Member Profile Analytics. Confirm plan access before implementing.",
           "id": "R002",
           "sources": [
             {
               "title": "Member Profile Analytics",
               "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000619186-member-profile-analytics",
-              "excerpt": "Member Profile Analytics — The Member Profile Analytics add-on is a click tracking tool, provides insights for admins and members with valuable data such as profile views, clicks to their website, visits to their social media profiles and member posts – all broken down by day, month and year.\nUse these statistics to show the members how they are analytically benefiting from the website.\nHow To Get This Add-On\n• Websites with the VIP Add-Ons Club automatically have this add-on available:\nJoin The VIP Add-Ons Club\n• Purchase Individually: Member Profile Analytics Add-On\nEnabling the Add-On — Select which membership plan is allowed to view Profile Stats in Finance > Membership Plans:\nClick Edit to enable the statistics inside the plan settings:\nOpen the Member's Dashboard tab:\nScroll down to the option for \"Enable Profile Statistics\" and select the option that the admin wishes to have:\n• Enable Only For Admin\n• Enable For Member And Admin\n• Disabled\nTracked Links — Here is a list of the links that the website tracks in the Profile Analytics for members.\nMember Profile Clicks — • Profile Visit\n• Phone Number\n• Member Website URL\n• Member Social Media Links\n• Contact Form (Send Message): counted once per submission, whichever option the form uses under What Happens After Form Submitted (Display Success Pop-Up Message, Display Success Alert Message or Redirect to Another Page).\n• Private Chat Messages (first interaction)\nThe option that decides what happens after a contact form is submitted is set per form in Toolbox > Form Manager, by clicking Edit Form Settings on the form. Contact Form submissions are counted with any of the three options in the What Happens After Form Submitted dropdown:"
+              "excerpt": "The Member Profile Analytics add-on is a click tracking tool, provides insights for admins and members with valuable data such as profile views, clicks to their website, visits to their social media profiles and member posts – all broken down by day, month and year.\nUse these statistics to show the members how they are analytically benefiting from the website.\nHow To Get This Add-On\n• Websites with the VIP Add-Ons Club automatically have this add-on available:\nJoin The VIP Add-Ons Club\n• Purchase Individually: Member Profile Analytics Add-On\nTracked Links — Here is a list of the links that the website tracks in the Profile Analytics for members.\nEnabling the Add-On — Select which membership plan is allowed to view Profile Stats in Finance > Membership Plans:\nClick Edit to enable the statistics inside the plan settings:\nOpen the Member's Dashboard tab:\nScroll down to the option for \"Enable Profile Statistics\" and select the option that the admin wishes to have:\n• Enable Only For Admin\n• Enable For Member And Admin\n• Disabled\nMember Profile Clicks — • Profile Visit\n• Phone Number\n• Member Website URL\n• Member Social Media Links\n• Contact Form (Send Message): counted once per submission, whichever option the form uses under What Happens After Form Submitted (Display Success Pop-Up Message, Display Success Alert Message or Redirect to Another Page).\n• Private Chat Messages (first interaction)\nThe option that decides what happens after a contact form is submitted is set per form in Toolbox > Form Manager, by clicking Edit Form Settings on the form. Contact Form submissions are counted with any of the three options in the What Happens After Form Submitted dropdown:"
             }
           ]
         },
@@ -5332,11 +5610,11 @@
         {
           "id": "R002a",
           "requirement": "R002",
-          "description": "Implement configuration — We need member analytics.",
+          "description": "Implement configuration — Start with Member Profile Analytics. Confirm plan access before implementing.",
           "dependencies": [],
-          "low": 1,
-          "likely": 2,
-          "high": 4,
+          "low": 0.5,
+          "likely": 1,
+          "high": 2,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -5352,9 +5630,9 @@
           "dependencies": [
             "R002a"
           ],
-          "low": 1,
-          "likely": 1,
-          "high": 2,
+          "low": 0.25,
+          "likely": 0.25,
+          "high": 0.5,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -5382,11 +5660,11 @@
         {
           "id": "R001b",
           "requirement": "R001",
-          "description": "Verify against acceptance criteria — Change R001 to a blue footer instead.",
+          "description": "Validate feasibility findings — Change R001 to a blue footer instead.",
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
+          "low": 0.5,
           "likely": 1,
           "high": 2,
           "complexity": "low",
@@ -5408,7 +5686,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -5439,15 +5717,15 @@
         ]
       },
       "totals": {
-        "low": 5,
-        "likely": 8,
-        "high": 16
+        "low": 3.25,
+        "likely": 6.25,
+        "high": 12.5
       },
       "rate": 90.0,
-      "cost": 720.0,
-      "delta_hours": 2,
-      "delta_cost": 180.0,
-      "additional": 180.0,
+      "cost": 562.5,
+      "delta_hours": 3.75,
+      "delta_cost": 337.5,
+      "additional": 337.5,
       "previous": 35
     },
     "checks": {
@@ -5461,7 +5739,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 633.96,
+    "ms": 604.99,
     "calls": [],
     "model": null
   },
@@ -5489,7 +5767,9 @@
         ],
         "constraints": [],
         "implicit": [],
-        "questions": [],
+        "questions": [
+          "Confirm the bespoke work in R003 after checking supported extensions and integration options."
+        ],
         "conflicts": [],
         "needs": [
           {
@@ -5498,7 +5778,9 @@
             "line": 1,
             "action": "remove",
             "target": "R002",
-            "acceptance": "Demonstrate in staging and obtain sign-off for Remove R002.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           },
           {
@@ -5507,10 +5789,16 @@
             "line": 1,
             "action": "add",
             "target": "",
-            "acceptance": "Demonstrate in staging and obtain sign-off for Add a custom warehouse feed.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -5519,7 +5807,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We need to edit the footer.",
+          "acceptance": "Check the agreed footer labels and link destinations on desktop and mobile.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 37
@@ -5530,7 +5820,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for Add a custom warehouse feed.",
+          "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R003",
           "meeting": 38
@@ -5539,13 +5831,13 @@
       "capabilities": [
         {
           "approach": "configuration",
-          "reason": "How to Edit the Footer",
+          "reason": "Start with How to Edit the Footer. Confirm plan access before implementing.",
           "id": "R001",
           "sources": [
             {
               "title": "How to Edit the Footer",
               "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000033058-how-to-edit-the-footer",
-              "excerpt": "How to Edit the Footer — The footer of every Brilliant Directories website is controlled through the Menu Manager. This article covers editing the footer content, links, and column layout.\nTo edit the content in the footer or add additional links, follow the steps below.\n1. Go to Toolbox >> Menu Manager and click Customize on the Footer Menu:\n2. Click the green button to collapse the menu items:\n3. Click, hold, and drag the bottom corner of the text box to make it larger, allowing the text to be edited more easily:\n4. The links can be edited in the highlighted text area:\n5. The order and position of the columns can be adjusted in the Outer <li> CSS Class field:\nAdditional information: How to Edit the Options for Menu Links\n6. Inside the Actions drop-down, menu items can be added, cloned, or deleted:\n7. Hide Item, this will hide the option from showing in the frontend, allowing to still keep the content in the menu."
+              "excerpt": "The footer of every Brilliant Directories website is controlled through the Menu Manager. This article covers editing the footer content, links, and column layout.\nTo edit the content in the footer or add additional links, follow the steps below.\n1. Go to Toolbox >> Menu Manager and click Customize on the Footer Menu:\n2. Click the green button to collapse the menu items:\n3. Click, hold, and drag the bottom corner of the text box to make it larger, allowing the text to be edited more easily:\n4. The links can be edited in the highlighted text area:\n5. The order and position of the columns can be adjusted in the Outer <li> CSS Class field:\nAdditional information: How to Edit the Options for Menu Links\n6. Inside the Actions drop-down, menu items can be added, cloned, or deleted:\n7. Hide Item, this will hide the option from showing in the frontend, allowing to still keep the content in the menu."
             }
           ]
         },
@@ -5560,11 +5852,11 @@
         {
           "id": "R001a",
           "requirement": "R001",
-          "description": "Implement configuration — We need to edit the footer.",
+          "description": "Implement configuration — Start with How to Edit the Footer. Confirm plan access before implementing.",
           "dependencies": [],
-          "low": 1,
-          "likely": 2,
-          "high": 4,
+          "low": 0.5,
+          "likely": 1,
+          "high": 2,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -5580,9 +5872,9 @@
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
-          "likely": 1,
-          "high": 2,
+          "low": 0.25,
+          "likely": 0.25,
+          "high": 0.5,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -5630,11 +5922,13 @@
         "issues": [
           "Confirm additional scope R003"
         ],
-        "questions": [],
+        "questions": [
+          "Confirm the bespoke work in R003 after checking supported extensions and integration options."
+        ],
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -5667,15 +5961,15 @@
         ]
       },
       "totals": {
-        "low": 12,
-        "likely": 23,
-        "high": 46
+        "low": 10.75,
+        "likely": 21.25,
+        "high": 42.5
       },
       "rate": 90.0,
-      "cost": 2070.0,
-      "delta_hours": 17,
-      "delta_cost": 1530.0,
-      "additional": 1530.0,
+      "cost": 1912.5,
+      "delta_hours": 18.75,
+      "delta_cost": 1687.5,
+      "additional": 1687.5,
       "previous": 37
     },
     "checks": {
@@ -5689,7 +5983,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 616.82,
+    "ms": 603.04,
     "calls": [],
     "model": null
   },
@@ -5728,10 +6022,16 @@
             "line": 1,
             "action": "add",
             "target": "R001",
-            "acceptance": "Demonstrate in staging and obtain sign-off for Keep R001.",
+            "acceptance": "Demonstrate in staging and obtain sign-off on this outcome.",
+            "kind": "functional",
+            "edited": false,
             "dependencies": []
           }
-        ]
+        ],
+        "problems": [],
+        "rules": [],
+        "risks": [],
+        "assumptions": []
       },
       "requirements": [
         {
@@ -5740,7 +6040,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We need to edit the footer.",
+          "acceptance": "Check the agreed footer labels and link destinations on desktop and mobile.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R001",
           "meeting": 39
@@ -5751,7 +6053,9 @@
           "line": 1,
           "action": "add",
           "target": "",
-          "acceptance": "Demonstrate in staging and obtain sign-off for We need member analytics.",
+          "acceptance": "Record a test interaction and confirm that the authorized user sees it in the agreed report.",
+          "kind": "functional",
+          "edited": false,
           "dependencies": [],
           "id": "R002",
           "meeting": 39
@@ -5760,25 +6064,25 @@
       "capabilities": [
         {
           "approach": "configuration",
-          "reason": "How to Edit the Footer",
+          "reason": "Start with How to Edit the Footer. Confirm plan access before implementing.",
           "id": "R001",
           "sources": [
             {
               "title": "How to Edit the Footer",
               "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000033058-how-to-edit-the-footer",
-              "excerpt": "How to Edit the Footer — The footer of every Brilliant Directories website is controlled through the Menu Manager. This article covers editing the footer content, links, and column layout.\nTo edit the content in the footer or add additional links, follow the steps below.\n1. Go to Toolbox >> Menu Manager and click Customize on the Footer Menu:\n2. Click the green button to collapse the menu items:\n3. Click, hold, and drag the bottom corner of the text box to make it larger, allowing the text to be edited more easily:\n4. The links can be edited in the highlighted text area:\n5. The order and position of the columns can be adjusted in the Outer <li> CSS Class field:\nAdditional information: How to Edit the Options for Menu Links\n6. Inside the Actions drop-down, menu items can be added, cloned, or deleted:\n7. Hide Item, this will hide the option from showing in the frontend, allowing to still keep the content in the menu."
+              "excerpt": "The footer of every Brilliant Directories website is controlled through the Menu Manager. This article covers editing the footer content, links, and column layout.\nTo edit the content in the footer or add additional links, follow the steps below.\n1. Go to Toolbox >> Menu Manager and click Customize on the Footer Menu:\n2. Click the green button to collapse the menu items:\n3. Click, hold, and drag the bottom corner of the text box to make it larger, allowing the text to be edited more easily:\n4. The links can be edited in the highlighted text area:\n5. The order and position of the columns can be adjusted in the Outer <li> CSS Class field:\nAdditional information: How to Edit the Options for Menu Links\n6. Inside the Actions drop-down, menu items can be added, cloned, or deleted:\n7. Hide Item, this will hide the option from showing in the frontend, allowing to still keep the content in the menu."
             }
           ]
         },
         {
           "approach": "configuration",
-          "reason": "Member Profile Analytics",
+          "reason": "Start with Member Profile Analytics. Confirm plan access before implementing.",
           "id": "R002",
           "sources": [
             {
               "title": "Member Profile Analytics",
               "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000619186-member-profile-analytics",
-              "excerpt": "Member Profile Analytics — The Member Profile Analytics add-on is a click tracking tool, provides insights for admins and members with valuable data such as profile views, clicks to their website, visits to their social media profiles and member posts – all broken down by day, month and year.\nUse these statistics to show the members how they are analytically benefiting from the website.\nHow To Get This Add-On\n• Websites with the VIP Add-Ons Club automatically have this add-on available:\nJoin The VIP Add-Ons Club\n• Purchase Individually: Member Profile Analytics Add-On\nEnabling the Add-On — Select which membership plan is allowed to view Profile Stats in Finance > Membership Plans:\nClick Edit to enable the statistics inside the plan settings:\nOpen the Member's Dashboard tab:\nScroll down to the option for \"Enable Profile Statistics\" and select the option that the admin wishes to have:\n• Enable Only For Admin\n• Enable For Member And Admin\n• Disabled\nTracked Links — Here is a list of the links that the website tracks in the Profile Analytics for members.\nMember Profile Clicks — • Profile Visit\n• Phone Number\n• Member Website URL\n• Member Social Media Links\n• Contact Form (Send Message): counted once per submission, whichever option the form uses under What Happens After Form Submitted (Display Success Pop-Up Message, Display Success Alert Message or Redirect to Another Page).\n• Private Chat Messages (first interaction)\nThe option that decides what happens after a contact form is submitted is set per form in Toolbox > Form Manager, by clicking Edit Form Settings on the form. Contact Form submissions are counted with any of the three options in the What Happens After Form Submitted dropdown:"
+              "excerpt": "The Member Profile Analytics add-on is a click tracking tool, provides insights for admins and members with valuable data such as profile views, clicks to their website, visits to their social media profiles and member posts – all broken down by day, month and year.\nUse these statistics to show the members how they are analytically benefiting from the website.\nHow To Get This Add-On\n• Websites with the VIP Add-Ons Club automatically have this add-on available:\nJoin The VIP Add-Ons Club\n• Purchase Individually: Member Profile Analytics Add-On\nTracked Links — Here is a list of the links that the website tracks in the Profile Analytics for members.\nEnabling the Add-On — Select which membership plan is allowed to view Profile Stats in Finance > Membership Plans:\nClick Edit to enable the statistics inside the plan settings:\nOpen the Member's Dashboard tab:\nScroll down to the option for \"Enable Profile Statistics\" and select the option that the admin wishes to have:\n• Enable Only For Admin\n• Enable For Member And Admin\n• Disabled\nMember Profile Clicks — • Profile Visit\n• Phone Number\n• Member Website URL\n• Member Social Media Links\n• Contact Form (Send Message): counted once per submission, whichever option the form uses under What Happens After Form Submitted (Display Success Pop-Up Message, Display Success Alert Message or Redirect to Another Page).\n• Private Chat Messages (first interaction)\nThe option that decides what happens after a contact form is submitted is set per form in Toolbox > Form Manager, by clicking Edit Form Settings on the form. Contact Form submissions are counted with any of the three options in the What Happens After Form Submitted dropdown:"
             }
           ]
         }
@@ -5787,11 +6091,11 @@
         {
           "id": "R001a",
           "requirement": "R001",
-          "description": "Implement configuration — We need to edit the footer.",
+          "description": "Implement configuration — Start with How to Edit the Footer. Confirm plan access before implementing.",
           "dependencies": [],
-          "low": 1,
-          "likely": 2,
-          "high": 4,
+          "low": 0.5,
+          "likely": 1,
+          "high": 2,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -5807,9 +6111,9 @@
           "dependencies": [
             "R001a"
           ],
-          "low": 1,
-          "likely": 1,
-          "high": 2,
+          "low": 0.25,
+          "likely": 0.25,
+          "high": 0.5,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -5821,11 +6125,11 @@
         {
           "id": "R002a",
           "requirement": "R002",
-          "description": "Implement configuration — We need member analytics.",
+          "description": "Implement configuration — Start with Member Profile Analytics. Confirm plan access before implementing.",
           "dependencies": [],
-          "low": 1,
-          "likely": 2,
-          "high": 4,
+          "low": 0.5,
+          "likely": 1,
+          "high": 2,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -5841,9 +6145,9 @@
           "dependencies": [
             "R002a"
           ],
-          "low": 1,
-          "likely": 1,
-          "high": 2,
+          "low": 0.25,
+          "likely": 0.25,
+          "high": 0.5,
           "complexity": "low",
           "risks": [
             "Access and plan limits"
@@ -5861,7 +6165,7 @@
         "revise": false
       },
       "proposal": {
-        "summary": "Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
+        "summary": " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only.",
         "milestones": [
           "Confirm access and scope",
           "Configure and implement",
@@ -5889,13 +6193,13 @@
         "outside": []
       },
       "totals": {
-        "low": 4,
-        "likely": 6,
-        "high": 12
+        "low": 1.5,
+        "likely": 2.5,
+        "high": 5.0
       },
       "rate": 90.0,
-      "cost": 540.0,
-      "delta_hours": 0,
+      "cost": 225.0,
+      "delta_hours": 0.0,
       "delta_cost": 0.0,
       "additional": 0.0,
       "previous": 39
@@ -5911,7 +6215,7 @@
     },
     "passed": true,
     "explanation": "All listed checks passed",
-    "ms": 326.15,
+    "ms": 362.59,
     "calls": [],
     "model": null
   }

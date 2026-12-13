@@ -24,11 +24,11 @@ Create a project and select the discovery transcript. Show an exact line, a capa
 
 ## 7:30–8:45 · Evaluation
 
-Show the evaluation screen, baseline files, final summary and style comparison. Explain the limited keyword checks and why a larger index dropped the knowledge result from 32/33 to 27/33. If model results are available show their actual cost, quality, p95 and model IDs. Otherwise say that Claude performance is pending. Do not attribute offline timings to Claude.
+Show the evaluation screen, baseline files, final summary and style comparison. Explain the limited keyword checks and how the earlier full-index failures exposed ranking and chunk selection problems. If model results are available show their actual cost, quality, p95 and model IDs. Otherwise say that Claude performance is pending. Do not attribute offline timings to Claude.
 
 ## 8:45–9:30 · Show a failure
 
-Open case 32 in `results/offline-task1-knowledge-brain.json`. The member and category comparison retrieved a related mandatory-fields guide. Compare the expected and actual URLs. Ask the two import questions separately, verify the direct article and explain the human hold on uncertain replies. The full crawl and the excerpt fixture can rank differently.
+Ask for a better website search without mentioning a specific issue. Show the clarification about relevance, filters, location and speed. Show the ticket and explain what a reviewer must verify before teaching the Brain. Use the comparison of member and category imports to show a two-source response.
 
 ## 9:30–9:45 · Close
 

@@ -9,15 +9,16 @@ Spend five minutes tracing the diagram, ten minutes on the three workflows, five
 | docker-compose.yml, scripts/start.sh | Health checks, startup order, URLs and state directories. |
 | common/core.py, common/model.py | Settings, database creation, request limits, model tool calls and usage reservations. |
 | task1-knowledge-brain/app/web.py | Allowed hosts, DNS check, robots, retries, sitemap and article extraction. |
-| app/sync.py, store.py, vision.py | Source checkpoints, chunk creation, removal and screenshot descriptions. |
+| app/sync.py, store.py, vision.py, upload.py | Source checkpoints, chunk creation, removal, screenshot descriptions and isolated PDF parsing. |
 | app/search.py, main.py | Vector snapshot, ranking, grounding, ticket revisions and FastAPI schemas. |
 | task2-inbox-agent/src/types.ts, brain.ts | Strict incoming, label and evidence contracts. HTTP integration. |
 | src/agent.ts, claude.ts | Risk floors, draft construction, consent, delivery, model validation and metering. |
 | src/learning.ts, store.ts | Style examples, regression, version rollback, SQLite transactions and audit. |
+| src/transport.ts | Recipient confirmation, dispatch reservations and duplicate protection for Resend. |
 | src/server.ts, ui.ts, ui.css | Same-origin API gateway, dashboard, browser controls and responsive layouts. |
 | task3-meeting-scope/agents/contracts.py, workflow.py | Pydantic handoffs, transcript windows, changes, capability queries and bounded review. |
 | app/main.py, app/export.py | Background jobs, approval transaction and shared output formatting. |
-| scripts/evaluate.py, browser.py, permissions.py | Disposable live HTTP processes, score calculation and end-to-end assertions. |
+| scripts/evaluate.py, browser.py, permissions.py, workflows.py | Disposable HTTP processes, case checks, project links, revised quotes and approvals. |
 | scripts/brain_mcp.py, studio_mcp.py | Narrow read-only MCP tools over HTTP. |
 
 ## Questions to rehearse
@@ -33,14 +34,14 @@ Spend five minutes tracing the diagram, ten minutes on the three workflows, five
 9. **How are images linked?** The parent metadata holds references. Valid bytes and the selected model form a cache key. Successful descriptions get separate chunks with the parent and image URL.
 10. **What is RAG here?** Retrieve ranked passages, supply them as numbered evidence and require structured citations. The server maps valid indices to canonical sources. The demo quotes indexed text.
 11. **How does vector search work?** Fit TF-IDF over normalized terms and reduce it with truncated SVD. Save the vocabulary, IDF, components and normalized vectors. A query is projected into that same space. Dot products compare direction.
-12. **Why combine keywords?** Exact control names and short UI labels matter. Title and body overlap help when latent concepts are too broad. Full scans suit this prototype's scale.
+12. **Why combine keywords?** Exact control names and short UI labels matter. The ranker combines strong vector matches with a lookup of passages containing the query terms. Setup guides get priority for configuration questions.
 13. **Is confidence a probability?** No. It is a bounded retrieval score reduced to the weakest cited match. A validated index alone cannot prove a factual claim.
 14. **What prevents a false expert correction?** The operator must explicitly approve it. Feedback is separate. Previous answers remain in revisions, with rollback and revocation. Real teams still need authenticated reviewer identities.
 15. **How does a message enter?** Parse and validate JSON or CSV, hash the identity fields for deduplication, obtain the matching sender's thread, classify, query evidence and draft.
 16. **What if the Brain is down?** The agent holds the message and leaves the operator a manual path. The consultant records uncertainty and investigation work.
 17. **What does same kind mean?** The exact business, intent, risk and first source title form the key. A source revision invalidates existing permissions. A source title can still be broad, so split broad categories before real-world use.
 18. **What is an unchanged reply?** Normalize CRLF, trailing spaces and final newline characters. Preserve internal spacing, punctuation, case and numbers.
-19. **Why 20 approvals?** It is the specified minimum. Only eligible unchanged human sends count. The administrator must still enable the category and each new draft must pass the gate.
+19. **Why 20 approvals?** It is the specified minimum. Only eligible unchanged human sends count. The administrator must still enable the category and each new draft must pass the gate. Automation is limited to simulated mail. Every external send requires a person to confirm the recipient.
 20. **How can automation stop?** Reject, edit, flag negative feedback, change policy, activate guidance or press the stop switch. The audit records those decisions. Automated sends never extend the human streak.
 21. **What does learning change?** It retrieves approved style summaries and counts repeated corrections. A style candidate must improve held-out results before human activation. No training updates model weights.
 22. **How is privacy limited?** Only allowlisted style phrases and lengths cross conversations. The same sender and thread supply context. Plaintext storage and live provider access remain explicit risks.
@@ -56,7 +57,7 @@ Spend five minutes tracing the diagram, ten minutes on the three workflows, five
 32. **What makes model routing provisional?** No paid comparison has run. The live script pins every role to each candidate to compare complete workflows. Isolating a single role requires fixing other model choices in a separate experiment.
 33. **How are costs bounded?** A transaction reserves estimated input and maximum output cost before each attempt. Measured usage replaces the reserve. Unknown usage retains a conservative hold. Provider limits are the final control.
 34. **How do you test without an API key?** Run deterministic adapters, a local test HTTP server, mocked invalid outputs, then the real local stack. Distinguish these from a paid prompt evaluation.
-35. **What failed in evaluation?** One combined CSV query selected the mandatory-fields article. The right category guide alone did not satisfy exact citation matching. Separate the two needs and inspect sources.
+35. **What failed in evaluation?** An earlier combined CSV query selected the mandatory-fields article. Splitting the question recovered both import guides. The revised search passed all 33 checks on the full index. Those checks cover known source sets and keywords, and cannot establish how well answers handle new requests.
 36. **Where would this break at scale?** SVD rebuilds, synchronous SQLite work, sequential capability calls, a shared admin identity and a large dashboard response limit concurrency. Use incremental embeddings, per-user access control and queues before scaling.
 
 ## Five changes to practice
