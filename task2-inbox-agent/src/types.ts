@@ -2,7 +2,12 @@ import { z } from "zod";
 export const incoming = z.object({
   sender: z.email().max(254),
   name: z.string().max(90).default(""),
-  subject: z.string().trim().min(1).max(240),
+  subject: z
+    .string()
+    .regex(/^[^\r\n]+$/)
+    .trim()
+    .min(1)
+    .max(240),
   body: z.string().trim().min(1).max(4500),
   thread: z.string().max(150).optional(),
   date: z.iso.datetime({ offset: true }).optional(),
@@ -31,7 +36,11 @@ export const classification = z.object({
   risk: z.enum(["low", "medium", "high"]),
   urgency: z.enum(["routine", "urgent"]),
   sentiment: z.enum(["positive", "neutral", "negative"]),
-  actions: z.array(z.string()).max(8),
+  actions: z.array(z.string().max(300)).max(8),
+  intents: z.array(z.enum(categories)).max(8),
+  objective: z.string().max(500),
+  missing: z.array(z.string().max(240)).max(6),
+  questions: z.array(z.string().max(350)).max(3),
 });
 export type Label = z.infer<typeof classification>;
 export const cite = z.object({
@@ -73,6 +82,13 @@ export interface Mail extends Incoming {
   usage: number[];
   examples: string[];
   revision: number;
+  project?: number;
+  correction?: string[];
+  receipt?: string;
+  pendingText?: string;
+  evidenceNote?: string;
+  draftPolicy?: string;
+  learningTicket?: number;
 }
 export interface Policy {
   key: string;

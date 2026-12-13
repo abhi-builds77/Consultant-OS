@@ -30,12 +30,12 @@ def render(name: str, version: int, s: Scope, kind: str, decision: str = "") -> 
     text = [
         f"# {titles[kind]}",
         f"{name} / Version {version}",
-        f"{total['likely']} hours likely ({total['low']}–{total['high']} range) at USD {s.rate:,.2f}/hour. Estimated total USD {s.cost:,.2f}.",
+        f"{total['likely']:g} hours likely ({total['low']:g}–{total['high']:g} range) at USD {s.rate:,.2f}/hour. Estimated total USD {s.cost:,.2f}.",
     ]
     if kind in ("changes", "proposal") and s.previous:
         text += [
             "## Change from approved version " + str(s.previous),
-            f"{s.delta_hours:+d} hours / USD {s.delta_cost:+,.2f}. Additional quote USD {s.additional:,.2f}.",
+            f"{s.delta_hours:+g} hours / USD {s.delta_cost:+,.2f}. Additional quote USD {s.additional:,.2f}.",
         ]
         for k, v in s.changes.items():
             text += [k.capitalize() + " — " + (", ".join(v) or "None")]
@@ -44,6 +44,7 @@ def render(name: str, version: int, s: Scope, kind: str, decision: str = "") -> 
             text += [
                 f"## {t.id} / {t.requirement} / {t.complexity}",
                 t.description,
+                "Approach — " + next(c.approach for c in s.capabilities if c.id == t.requirement),
                 f"Hours low / likely / high — {t.low} / {t.likely} / {t.high}",
                 "Depends on " + (", ".join(t.dependencies) or "no prior work"),
                 *lines(t.risks + t.assumptions),
@@ -53,14 +54,17 @@ def render(name: str, version: int, s: Scope, kind: str, decision: str = "") -> 
             s.proposal.summary,
             "## Objectives",
             *lines(s.discovery.objectives),
+            *(["## Customer problems", *lines(s.discovery.problems)] if s.discovery.problems else []),
+            *(["## Business rules", *lines(s.discovery.rules)] if s.discovery.rules else []),
             "## Deliverables and acceptance",
         ]
         for r in s.requirements:
             cap = next(c for c in s.capabilities if c.id == r.id)
-            text += [f"### {r.id} / {cap.approach}", r.text, r.acceptance]
+            text += [f"### {r.id} / {cap.approach} / {r.kind}", r.text, "Acceptance — " + r.acceptance]
             if kind == "scope":
                 text += [
-                    f"Evidence — meeting {r.meeting}, line {r.line}",
+                    f"Original evidence — meeting {r.meeting}, line {r.line}"
+                    + (" · revised by reviewer" if r.edited else ""),
                     cap.reason,
                     *lines([c.url for c in cap.sources]),
                 ]
@@ -70,10 +74,12 @@ def render(name: str, version: int, s: Scope, kind: str, decision: str = "") -> 
             ("Constraints", s.discovery.constraints),
             ("Milestones", s.proposal.milestones),
             ("Exclusions", s.proposal.exclusions),
-            ("Assumptions", s.proposal.assumptions),
-            ("Risks", s.proposal.risks),
+            ("Assumptions", s.proposal.assumptions + s.discovery.assumptions),
+            ("Risks", s.proposal.risks + s.discovery.risks),
         ]:
             text += ["## " + label, *lines(values)]
+        if kind == "scope" and s.review.questions:
+            text += ["## Clarifications for review", *lines(s.review.questions)]
         if decision:
             text += ["## Review decisions", decision]
         text += [

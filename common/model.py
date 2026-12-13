@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import math
 import os
 import time
 from typing import Any, TypeVar, cast
@@ -24,7 +25,8 @@ def reserve(task: str, reason: str, model: str, version: str, attempt: int, limi
         spent = usage.execute(
             "select coalesce(sum(cost),0) from calls where at>=?", (now()[:10],)
         ).fetchone()[0]
-        if limit <= 0 or spent + limit > float(os.getenv("MAX_DAILY_COST_USD", "5")):
+        budget = float(os.getenv("MAX_DAILY_COST_USD", "5"))
+        if not math.isfinite(limit) or not math.isfinite(budget) or limit <= 0 or spent + limit > budget:
             raise ValueError("Daily cap or invalid pricing")
         rid = usage.execute(
             "insert into calls(at,task,reason,model,version,attempt,cost,status) values(?,?,?,?,?,?,?,'pending')",
@@ -46,7 +48,7 @@ async def ask(
     payload: Any,
     trace: list[dict[str, Any]],
     image: Any = None,
-    version: str = "v1",
+    version: str = "v2",
     tool: str = "submit_result",
 ) -> T:
     if not LIVE:
@@ -58,11 +60,13 @@ async def ask(
         + prompt
     )
     text = json.dumps(payload, ensure_ascii=False)
+    if len(text.encode()) > 320000:
+        raise ValueError("Context too large")
     spec = schema.model_json_schema()
     blocks = [{"type": "text", "text": text}]
     if image:
         blocks.insert(0, image)
-    maxout = 4096
+    maxout = {"screenshot": 950, "lookup": 1200, "estimate": 8192, "analyst": 6144}.get(reason, 4096)
     for attempt in range(1 + min(3, max(0, int(os.getenv("MAX_MODEL_RETRIES", "1"))))):
         tier = route if not attempt or route == "VISION" else ("REASONING" if route == "FAST" else "FAST")
         model = os.environ["CLAUDE_" + tier + "_MODEL"]

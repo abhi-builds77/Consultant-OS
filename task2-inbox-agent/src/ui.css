@@ -1095,3 +1095,194 @@ dialog::backdrop {
     opacity: 0.4;
   }
 }
+
+.chatlayout {
+  display: grid;
+  grid-template-columns: minmax(185px, 24%) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.history {
+  position: sticky;
+  top: 85px;
+  display: block;
+  min-width: 0;
+  max-height: 66vh;
+  overflow: auto;
+  width: auto;
+  background: white;
+  padding: 0;
+}
+.history .mailrow {
+  display: block;
+  text-align: left;
+  line-height: 1.45;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  padding: 15px;
+}
+.history .chosen {
+  box-shadow: inset 3px 0 var(--violet);
+  background: var(--soft);
+}
+.chatlayout .conversation {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+}
+.starters {
+  padding: 50px 10px;
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+.starters .tile {
+  height: 42px;
+  width: 42px;
+}
+.starters button {
+  text-align: left;
+  line-height: 1.45;
+}
+.starters p {
+  margin: 0 0 10px;
+}
+.conversation .prose {
+  line-height: 1.72;
+  font-size: 14px;
+}
+.conversation .ask {
+  position: sticky;
+  bottom: 12px;
+  box-shadow: 0 2px 14px #28294b10;
+}
+.history .bar {
+  padding: 18px;
+}
+.scopebar,
+.brief,
+.insights {
+  background: #f7f7fc;
+  border: 1px solid #eaeaf4;
+  padding: 16px 18px;
+  border-radius: 12px;
+  margin: 16px 0;
+}
+.scopebar strong {
+  font-size: 20px;
+  letter-spacing: -0.04em;
+  font-weight: 620;
+}
+.screenstats,
+.hours {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+.screenstats strong {
+  font-size: 22px;
+  font-weight: 600;
+}
+.hours {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0 0 16px;
+}
+.hours label,
+.hours input {
+  min-width: 0;
+}
+dialog:has([data-form="revise"]) {
+  width: min(760px, 94vw);
+}
+.revisionbar {
+  position: sticky;
+  bottom: -1px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 16px 0;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+}
+progress {
+  width: 100%;
+  accent-color: var(--violet);
+}
+ins,
+del {
+  border-radius: 4px;
+  background: #daf6ea;
+  color: #136849;
+  text-decoration: none;
+}
+del {
+  background: #ffe8e5;
+  color: #a32c2e;
+  text-decoration: line-through;
+}
+.diff {
+  padding: 14px;
+  border: 1px solid var(--line);
+  margin-top: 14px;
+  border-radius: 10px;
+}
+:focus-visible {
+  outline: 3px solid #8263fd;
+  outline-offset: 3px;
+}
+[data-action^="up"]::after {
+  content: "Helpful";
+}
+[data-action^="down"]::after {
+  content: "Needs work";
+}
+main > .panel + .panel {
+  margin-top: 16px;
+}
+.chatlayout .panel + .panel,
+.split .panel + .panel {
+  margin-top: 0;
+}
+@media (max-width: 850px) {
+  .chatlayout {
+    grid-template-columns: 100%;
+  }
+  .chatlayout .history {
+    display: flex;
+    position: static;
+    transform: none;
+    width: 100%;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    overflow: auto;
+    min-height: 0;
+    height: auto;
+  }
+  .history .mailrow {
+    min-width: 154px;
+    max-width: 180px;
+    flex-shrink: 0;
+    padding: 10px 12px;
+  }
+  .history .bar {
+    display: none;
+  }
+  .history b {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .screenstats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .starters {
+    padding: 20px 0;
+  }
+}
+.conversation article {
+  scroll-margin-top: 82px;
+}

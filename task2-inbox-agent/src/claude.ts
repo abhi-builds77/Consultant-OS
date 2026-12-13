@@ -49,7 +49,8 @@ export async function call<T extends z.ZodType>(
           .prepare(
             "insert into calls(at,task,reason,model,version,attempt,cost,status) values(?,'inbox',?,?,?,?,?,'pending')",
           )
-          .run(now(), reason, model, "v" + version, a, charge).lastInsertRowid,
+          .run(now(), reason, model, "v2." + version, a, charge)
+          .lastInsertRowid,
       );
       usage.exec("commit");
       trace.push(id);

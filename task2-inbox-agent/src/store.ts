@@ -43,7 +43,12 @@ export function save(m: Mail) {
 }
 export function policy(key: string): Policy {
   return (
-    policies().find((p) => p.key === key) ?? {
+    (JSON.parse(
+      String(
+        db.prepare("select data from policies where id=?").get(key)?.data ??
+          "null",
+      ),
+    ) as Policy | null) ?? {
       key,
       streak: 0,
       enabled: false,
@@ -82,6 +87,7 @@ export function reconcile(rev: number) {
     [
       rev,
       env.VOICE,
+      env.TRANSPORT,
       business,
       env.CLAUDE_FAST_MODEL,
       env.CLAUDE_REASONING_MODEL,

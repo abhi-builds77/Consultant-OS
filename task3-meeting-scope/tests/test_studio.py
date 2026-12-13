@@ -107,3 +107,11 @@ async def test_brain_failure_does_not_claim_feature(monkeypatch):
     )
     assert outcome.capabilities[0].approach == "investigate"
     assert outcome.review.questions and outcome.totals["likely"] == 5
+
+
+def test_vague_search_and_dependencies():
+    discovery = parse([(1, "Client: We need to make the website search better.")])
+    assert not merge(discovery, [], 1)[0]
+    assert "filters" in discovery.questions[0] and "mobile" in discovery.questions[0]
+    rule = parse([(1, "Pia: We need private profiles without showing addresses.")])
+    assert rule.needs[0].action == "add" and rule.needs[0].kind == "non-functional"

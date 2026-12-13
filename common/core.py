@@ -1,4 +1,6 @@
+import base64
 import hashlib
+import hmac
 import json
 import os
 import sqlite3
@@ -9,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -39,11 +42,24 @@ def log(event: str, **kw: Any) -> None:
     print(json.dumps(dict(at=now(), event=event, **kw)), flush=True)
 
 
+def auth_headers() -> dict[str, str]:
+    pin = os.getenv("ADMIN_PIN", "")
+    return {"Authorization": "Basic " + base64.b64encode(("admin:" + pin).encode()).decode()} if pin else {}
+
+
 def guard(app: FastAPI) -> None:
     clients: dict[str, deque[float]] = defaultdict(deque)
 
     @app.middleware("http")
     async def protect(request: Request, call_next: Any) -> Any:
+        expected = auth_headers().get("Authorization", "")
+        if request.url.path != "/health" and (LIVE or expected):
+            if not expected or not hmac.compare_digest(
+                expected.encode(), request.headers.get("authorization", "").encode()
+            ):
+                return JSONResponse(
+                    {"detail": "Administrator access required"}, 401, headers={"WWW-Authenticate": "Basic"}
+                )
         start = time.monotonic()
         queue = clients[request.client.host if request.client else "unknown"]
         while queue and start - queue[0] > 60:
@@ -56,6 +72,7 @@ def guard(app: FastAPI) -> None:
         if request.method != "GET" and request.headers.get("sec-fetch-site") == "cross-site":
             return JSONResponse({}, 403)
         response = await call_next(request)
+        response.headers["Cache-Control"] = "private, no-store"
         log(
             "request",
             route=getattr(request.scope.get("route"), "path", "none"),
@@ -68,3 +85,10 @@ def guard(app: FastAPI) -> None:
     async def safe(_: Request, error: Exception) -> JSONResponse:
         log("failure", kind=type(error).__name__)
         return JSONResponse({"detail": "Operation failed. Check configuration and retry."}, 503)
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid(_: Request, error: RequestValidationError) -> JSONResponse:
+        fields = ", ".join(".".join(map(str, e["loc"][1:]))[:80] for e in error.errors()[:3])
+        return JSONResponse(
+            {"detail": "Check the format and limits for " + (fields or "this request")}, 422
+        )

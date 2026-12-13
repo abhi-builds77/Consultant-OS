@@ -1,6 +1,6 @@
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, field_serializer, model_validator
 
 
 class Need(BaseModel):
@@ -10,6 +10,8 @@ class Need(BaseModel):
     action: Literal["add", "modify", "remove", "idea"] = "add"
     target: str = ""
     acceptance: str = ""
+    kind: Literal["functional", "non-functional", "business rule"] = "functional"
+    edited: bool = False
     dependencies: list[str] = []
 
 
@@ -21,6 +23,10 @@ class Discovery(BaseModel):
     questions: list[str] = []
     conflicts: list[str] = []
     needs: list[Need]
+    problems: list[str] = []
+    rules: list[str] = []
+    risks: list[str] = []
+    assumptions: list[str] = []
 
 
 class Requirement(Need):
@@ -60,12 +66,16 @@ class Task(BaseModel):
     requirement: str
     description: str
     dependencies: list[str] = []
-    low: int = Field(ge=1, le=5000)
-    likely: int
-    high: int = Field(le=5000)
+    low: float = Field(ge=0.25, le=5000, multiple_of=0.25)
+    likely: float = Field(ge=0.25, le=5000, multiple_of=0.25)
+    high: float = Field(ge=0.25, le=5000, multiple_of=0.25)
     complexity: Literal["low", "medium", "high"]
     risks: list[str]
     assumptions: list[str]
+
+    @field_serializer("low", "likely", "high")
+    def hours(self, value: float) -> int | float:
+        return int(value) if value.is_integer() else value
 
     @model_validator(mode="after")
     def ordered(self) -> "Task":
@@ -85,7 +95,7 @@ class Review(BaseModel):
 
 
 class Proposal(BaseModel):
-    summary: str
+    summary: str = Field(min_length=3, max_length=8000)
     milestones: list[str]
     exclusions: list[str]
     assumptions: list[str]
@@ -100,10 +110,10 @@ class Scope(BaseModel):
     review: Review
     proposal: Proposal
     changes: dict[str, list[str]]
-    totals: dict[str, int]
+    totals: dict[str, float]
     rate: float
     cost: float
-    delta_hours: int
+    delta_hours: float
     delta_cost: float
     additional: float
     previous: int | None

@@ -2,13 +2,14 @@ import os
 import re
 import time
 from collections.abc import Callable
+from decimal import ROUND_HALF_UP, Decimal
 from functools import partial
 from typing import Any, TypeVar
 
 import httpx
 from pydantic import BaseModel
 
-from common.core import LIVE, ROOT
+from common.core import LIVE, ROOT, auth_headers
 from common.model import ask
 
 from .contracts import (
@@ -86,6 +87,37 @@ def parts(text: str, size: int = 8500) -> list[list[tuple[int, str]]]:
     return groups
 
 
+def vague_search(text: str) -> bool:
+    return bool(
+        re.search(r"\bsearch\b", text, re.I)
+        and re.search(r"\b(better|improve|enhance|upgrade|fix)\b", text, re.I)
+        and not re.search(
+            r"filter|relevan|rank|auto.?complete|latency|faster|mobile|radius|categor|location|suggest|keyword",
+            text,
+            re.I,
+        )
+    )
+
+
+SEARCH_QUESTION = "What would improve search most — relevance, filters, location or category matching, faster results, mobile layout or suggestions? Share a failing query and expected result."
+
+
+def acceptance(text: str) -> str:
+    if re.search(r"\bimport\b", text, re.I):
+        return "Run a small approved sample in staging, reconcile row counts and report rejected rows."
+    if re.search(r"footer", text, re.I):
+        return "Check the agreed footer labels and link destinations on desktop and mobile."
+    if re.search(r"analytics", text, re.I):
+        return (
+            "Record a test interaction and confirm that the authorized user sees it in the agreed report."
+        )
+    if re.search(r"search", text, re.I):
+        return "Run client-supplied example searches and compare results with the agreed matches."
+    if re.search(r"private|restricted", text, re.I):
+        return "Check the approved user role can view the content and an anonymous visitor cannot."
+    return "Demonstrate in staging and obtain sign-off on this outcome."
+
+
 def parse(lines: list[tuple[int, str]]) -> Discovery:
     d = Discovery(needs=[])
     for n, line in lines:
@@ -102,6 +134,19 @@ def parse(lines: list[tuple[int, str]]) -> Discovery:
             ):
                 d.questions.append("Check suspicious instructions at line " + str(n))
                 continue
+            if vague_search(s):
+                d.problems.append(s)
+                d.questions.append(SEARCH_QUESTION)
+                continue
+            if re.search(r"struggl|problem|cannot|doesn.t|fail|frustrat|too slow", s, re.I):
+                d.problems.append(s)
+            if re.search(r"\bonly\b|must not|unless|prohibited|not allowed", s, re.I):
+                d.rules.append(s)
+            if re.search("assume|assuming|presume", s, re.I):
+                d.assumptions.append(s)
+                continue
+            if re.search("risk|concern|blocker|depends on|waiting for", s, re.I):
+                d.risks.append(s)
             if re.search("goal|objective|aim to", s, re.IGNORECASE):
                 d.objectives.append(s)
                 continue
@@ -117,7 +162,7 @@ def parse(lines: list[tuple[int, str]]) -> Discovery:
                 d.questions.append(s)
                 d.implicit.append(s)
                 continue
-            if re.search(r"\b(no longer|drop|remove|cancel|exclude|without)\b", s, re.IGNORECASE):
+            if re.search(r"\b(no longer|drop|remove|cancel|exclude)\b", s, re.IGNORECASE):
                 action = "remove"
             elif re.search(r"\b(change|modify|update|replace|instead|revise)\b", s, re.IGNORECASE):
                 action = "modify"
@@ -136,9 +181,19 @@ def parse(lines: list[tuple[int, str]]) -> Discovery:
                         text=s[:800],
                         quote=s[:800],
                         line=n,
+                        kind="business rule"
+                        if s in d.rules
+                        else "non-functional"
+                        if re.search(
+                            "security|accessib|uptime|performance|mobile|latency|private|seconds|responsive",
+                            s,
+                            re.I,
+                        )
+                        else "functional",
+                        dependencies=[s.split("depends on", 1)[1].strip()] if "depends on" in s else [],
                         action=action,
                         target=target[0] if target else "",
-                        acceptance="Demonstrate in staging and obtain sign-off for " + s[:350],
+                        acceptance=acceptance(s),
                     )
                 )
             )
@@ -180,7 +235,7 @@ def merge(
             rid = need.target
             score = 1.0
         if need.action in ("remove", "modify") and (old or need.action == "remove"):
-            if score < 0.22 or (not need.target and len(ranks) > 1 and score == ranks[1][0]):
+            if score < 0.36 or (not need.target and len(ranks) > 1 and score - ranks[1][0] < 0.12):
                 d.questions.append("Which item changes? " + need.text)
                 continue
             if rid in changes["new"] + changes["modified"]:
@@ -205,7 +260,7 @@ def merge(
 
 
 async def product(q: Lookup) -> Evidence:
-    async with httpx.AsyncClient(timeout=115) as client:
+    async with httpx.AsyncClient(timeout=115, headers=auth_headers()) as client:
         response = await client.post(
             os.getenv("BRAIN_URL", "http://127.0.0.1:8101") + "/api/v1/knowledge/query",
             json=dict(question=q.question, escalate=False),
@@ -217,22 +272,32 @@ async def product(q: Lookup) -> Evidence:
 def estimate(reqs: list[Requirement], caps: list[Capability]) -> Estimate:
     tasks = []
     for r, c in zip(reqs, caps, strict=True):
-        hours = {"custom": 16, "investigate": 4, "integration": 8}.get(c.approach, 2)
+        hours = {"custom": 16.0, "investigate": 4.0, "integration": 8.0, "setting": 0.25}.get(
+            c.approach, 1.0
+        )
+        if c.approach == "configuration" and re.search("import|migration|export", r.text, re.I):
+            hours = 3
         for suffix, work, h in [
             (
                 "a",
                 "Investigate feasibility" if c.approach == "investigate" else "Implement " + c.approach,
                 hours,
             ),
-            ("b", "Verify against acceptance criteria", max(1, hours // 4)),
+            (
+                "b",
+                "Validate feasibility findings"
+                if c.approach == "investigate"
+                else "Verify against acceptance criteria",
+                max(0.25, hours / 4),
+            ),
         ]:
             tasks.append(
                 Task(
                     id=r.id + suffix,
                     requirement=r.id,
-                    description=work + " — " + r.text,
+                    description=work + " — " + (c.reason if suffix == "a" and c.sources else r.text),
                     dependencies=r.dependencies if suffix == "a" else [r.id + "a"],
-                    low=max(1, h // 2),
+                    low=max(0.25, int(h * 2) / 4),
                     likely=h,
                     high=h * 2,
                     complexity="high" if h > 8 else "medium" if h > 3 else "low",
@@ -241,6 +306,12 @@ def estimate(reqs: list[Requirement], caps: list[Capability]) -> Estimate:
                 )
             )
     return Estimate(tasks=tasks)
+
+
+def price(hours: float, rate: float) -> float:
+    return float(
+        (Decimal(str(hours)) * Decimal(str(rate))).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    )
 
 
 class Workflow:
@@ -256,7 +327,7 @@ class Workflow:
         trace: list[dict[str, Any]] = []
         start = time.monotonic()
         self.progress(name, self.trace)
-        row: dict[str, Any] = dict(name=name, input=payload, version="v1", valid=False, usage=trace)
+        row: dict[str, Any] = dict(name=name, input=payload, version="v2", valid=False, usage=trace)
         try:
             if LIVE:
                 result = await ask(
@@ -303,14 +374,26 @@ class Workflow:
                 line = next((n for n, s in window if need.quote in s), None)
                 if line:
                     need.line = line
-                    verified.append(need)
+                    need.edited = False
+                    if vague_search(need.quote):
+                        d.questions.append(SEARCH_QUESTION)
+                    else:
+                        verified.append(need)
                 else:
                     d.questions.append("Verify missing transcript evidence for " + need.text)
             d.needs = verified
             chunks.append(d)
         discovery = reduce_windows(chunks)
         if base:
-            for field in ["objectives", "constraints", "stakeholders"]:
+            for field in [
+                "objectives",
+                "constraints",
+                "stakeholders",
+                "rules",
+                "problems",
+                "risks",
+                "assumptions",
+            ]:
                 setattr(
                     discovery,
                     field,
@@ -329,24 +412,37 @@ class Workflow:
                 "lookup",
                 Lookup,
                 dict(requirement=r.text),
-                partial(Lookup, question=r.text[:350]),
+                partial(
+                    Lookup,
+                    question=re.sub(r"\bR\d{3,}\b|\S+@\S+|\b\d{6,}\b", "", r.text[:350], flags=re.I).strip()
+                    or "Product fit",
+                ),
                 "FAST",
             )
             try:
                 facts = await product(tool)
             except (httpx.HTTPError, ValueError):
                 facts = Evidence(status="unavailable", answer="", citations=[], confidence=0)
-            known = facts.status == "answered" and bool(facts.citations) and facts.confidence >= 0.42
+            known = facts.status == "answered" and bool(facts.citations) and facts.confidence >= 0.52
             custom = bool(re.search(r"\b(custom|bespoke|proprietary)\b", r.text, re.IGNORECASE))
 
             def local(custom=custom, known=known, facts=facts) -> Assessment:
-                if custom:
+                if known and not custom:
+                    title = facts.citations[0].title
+                    simple = bool(
+                        re.search(
+                            "button colors|color sets|logo designer|default social media image", title, re.I
+                        )
+                    )
+                    return Assessment(
+                        approach="setting" if simple else "configuration",
+                        reason="Start with " + title + ". Confirm plan access before implementing.",
+                    )
+                if custom and facts.status != "unavailable":
                     return Assessment(
                         approach="custom",
                         reason="Explicit bespoke request. Confirm a native alternative first.",
                     )
-                if known:
-                    return Assessment(approach="configuration", reason=facts.citations[0].title)
                 return Assessment(approach="investigate", reason="No verified fit")
 
             decision = await self.step(
@@ -356,6 +452,21 @@ class Workflow:
                 decision.approach == "custom" and not custom
             ):
                 decision = Assessment(approach="investigate", reason="Capability needs confirmation")
+            if (
+                facts.status != "answered"
+                and decision.approach == "custom"
+                and facts.status == "unavailable"
+            ):
+                decision = Assessment(
+                    approach="investigate",
+                    reason="Product evidence unavailable. Check existing integrations first.",
+                )
+            if decision.approach == "custom":
+                discovery.questions.append(
+                    "Confirm the bespoke work in "
+                    + r.id
+                    + " after checking supported extensions and integration options."
+                )
             if decision.approach == "investigate":
                 discovery.questions.append("Confirm product fit for " + r.id)
             additions.append(
@@ -370,11 +481,15 @@ class Workflow:
         )
         review = Review(questions=[], issues=[], revise=False)
         for _cycle in range(2):
-            estimate_result = await self.step(
-                "estimate",
-                Estimate,
-                {**payload, "feedback": review.issues},
-                lambda: estimate(fresh, additions),
+            estimate_result = (
+                Estimate(tasks=[])
+                if not fresh
+                else await self.step(
+                    "estimate",
+                    Estimate,
+                    {**payload, "feedback": review.issues},
+                    lambda: estimate(fresh, additions),
+                )
             )
             all_tasks = tasks + estimate_result.tasks
             invalid = {t.requirement for t in estimate_result.tasks} != {r.id for r in fresh} or len(
@@ -407,22 +522,42 @@ class Workflow:
             raise ValueError("Invalid task coverage")
         review.questions = list(dict.fromkeys(review.questions + discovery.questions + discovery.conflicts))
         totals = {k: sum(getattr(t, k) for t in all_tasks) for k in ("low", "likely", "high")}
-        cost = round(totals["likely"] * rate, 2)
+        cost = price(totals["likely"], rate)
         delta = round(cost - (base.cost if base else 0), 2)
         proposal = await self.step(
             "proposal",
             Proposal,
-            dict(**report, objectives=discovery.objectives, review=review.model_dump()),
+            dict(
+                **report,
+                objectives=discovery.objectives,
+                problems=discovery.problems,
+                rules=discovery.rules,
+                review=review.model_dump(),
+                previous_proposal=base.proposal.model_dump() if base else None,
+            ),
             lambda: Proposal(
-                summary="Deliver the agreed requirements in stages, starting with existing product settings. Investigation items cover discovery only.",
-                milestones=[
+                summary=(
+                    base.proposal.summary
+                    if base
+                    else " ".join(discovery.objectives[:1])
+                    + " Start with documented product options and confirm the proposed changes in staging. Investigation covers feasibility only."
+                ),
+                milestones=base.proposal.milestones
+                if base
+                else [
                     "Confirm access and scope",
                     "Configure and implement",
                     "Client acceptance testing and handoff",
                 ],
-                exclusions=["Third-party fees and unlisted work", "Implementation of investigation items"],
-                assumptions=["Client supplies access, sample data and a reviewer."],
-                risks=["Plan availability and third-party integration changes."],
+                exclusions=base.proposal.exclusions
+                if base
+                else ["Third-party fees and unlisted work", "Implementation of investigation items"],
+                assumptions=base.proposal.assumptions
+                if base
+                else ["Client supplies access, sample data and a reviewer."],
+                risks=base.proposal.risks
+                if base
+                else ["Plan availability and third-party integration changes."],
             ),
         )
         return Scope(

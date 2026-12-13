@@ -18,12 +18,14 @@ class Project(BaseModel):
 class Approved(BaseModel):
     id: int
     deliverables: dict[str, str]
-    hours: int
+    hours: float
     cost: float
 
 
 async def load(project_id: int, path: str = "") -> dict:
-    async with httpx.AsyncClient(timeout=15) as client:
+    async with httpx.AsyncClient(
+        auth=("admin", os.environ["ADMIN_PIN"]) if os.getenv("ADMIN_PIN") else None, timeout=15
+    ) as client:
         r = await client.get(
             os.getenv("STUDIO_URL", "http://127.0.0.1:8103") + f"/projects/{project_id}" + path
         )

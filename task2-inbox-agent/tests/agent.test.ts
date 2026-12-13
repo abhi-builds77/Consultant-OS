@@ -118,3 +118,38 @@ test("malicious mail, outage and closed sends", async () => {
   expect(() => api.review(outage.id, "send", "Hello", "")).toThrow();
   spy.mockRestore();
 });
+
+test("mixed intents stop automation and approved examples contain no customer content", async () => {
+  const m = await api.ingest(
+    sample(61, "How do I edit the footer? Please refund the charge today."),
+  );
+  expect(m.label.intents).toContain("Refund");
+  expect(m.label.intents).toContain("How-to");
+  expect(m.label.risk).toBe("high");
+  expect(m.eligible).toBe(false);
+  api.review(
+    m.id,
+    "send",
+    "Hi,\nPersonal project SecretCedar\nThanks,",
+    "incorrect policy",
+  );
+  expect(store.get(m.id)?.correction).toContain("Verify facts or policy");
+  expect(learn.examples(m.key, "Footer").join()).not.toContain("SecretCedar");
+});
+test("repeat structure edits influence new drafts only after test and approval", async () => {
+  const input = (i: number) => ({
+    ...sample(i),
+    subject: "Separators",
+    body: "Where is the separator?",
+  });
+  const record = await api.ingest(input(71));
+  const p = store.policy(record.key);
+  p.candidate = "Use numbered steps";
+  expect(() => learn.change(p, false)).toThrow();
+  learn.regression(p);
+  expect(p.result?.passed).toBe(true);
+  learn.change(p, false);
+  expect((await api.ingest(input(72))).draft).toContain("1. Use the Menu");
+  learn.change(p, true);
+  expect((await api.ingest(input(73))).draft).not.toContain("1. Use the Menu");
+});

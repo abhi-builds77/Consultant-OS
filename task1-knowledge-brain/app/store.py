@@ -41,7 +41,7 @@ def split(body: str) -> list[tuple[str, str]]:
         (h, b[i : i + n].strip())
         for h, b in pairs
         for i in range(0, len(b.strip()), step)
-        if len(b[i : i + n].strip()) > 10 or (not h and len(parts) == 1)
+        if b[i : i + n].strip() and (i == 0 or len(b[i : i + n].strip()) > 10)
     ]
 
 
@@ -60,14 +60,28 @@ def index(url: str, title: str, body: str, kind: str = "article", **meta: Any) -
         for im in meta.get("images", [])
         if im.get("description")
     )
+    # Preserve the document identity and vectors for unchanged passages on image refresh.
+    prior = con.execute("select title from docs where url=?", (url,)).fetchone()
     con.execute("begin immediate")
     try:
-        drop(url)
+        con.execute("update state set v=v+1 where k='revision'")
+        old = (
+            {
+                (c["section"], c["body"], c["image"]): c["vector"]
+                for c in rows("select section,body,image,vector from chunks where url=?", url)
+            }
+            if prior and prior["title"] == title
+            else {}
+        )
+        con.execute("delete from chunks where url=?", (url,))
         con.execute(
-            "insert into docs values(?,?,?,?,?,?,?)",
+            "insert into docs values(?,?,?,?,?,?,?) on conflict(url) do update set kind=excluded.kind,title=excluded.title,body=excluded.body,meta=excluded.meta,hash=excluded.hash,updated=excluded.updated",
             (url, kind, title, body, json.dumps(meta), signature, now()),
         )
-        con.executemany("insert into chunks(url,section,body,image) values(?,?,?,?)", chunks)
+        con.executemany(
+            "insert into chunks(url,section,body,image,vector) values(?,?,?,?,?)",
+            [(*c, old.get(c[1:])) for c in chunks],
+        )
         con.commit()
     except Exception:
         con.rollback()

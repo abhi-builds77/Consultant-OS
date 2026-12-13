@@ -1,12 +1,13 @@
 import express from "express";
-import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 import helmet from "helmet";
 import { readFileSync, existsSync } from "node:fs";
 import { z } from "zod";
 import { parse } from "csv-parse/sync";
 import { timingSafeEqual } from "node:crypto";
-import { brain, read } from "./brain.js";
-import { ingest, review, escalate } from "./agent.js";
+import { brain, read, headers } from "./brain.js";
+import { deliveryReady, DeliveryError } from "./transport.js";
+import { ingest, review, escalate, sendReal, linkProject } from "./agent.js";
 import { change, regression } from "./learning.js";
 import { incoming } from "./types.js";
 import {
@@ -70,6 +71,7 @@ app.use((req, res, next) => {
     res.sendStatus(403);
     return;
   }
+  res.set("Cache-Control", "private, no-store");
   res.on("finish", () =>
     console.log(
       JSON.stringify({
@@ -93,6 +95,8 @@ for (const [base, url] of [
     )
       return next();
     if (
+      req.url.startsWith("//") ||
+      req.url.includes("\\") ||
       !["GET", "POST"].includes(req.method) ||
       !/^\/[\w/.-]*(\?[^#]*)?$/.test(req.path) ||
       req.path.includes("..")
@@ -105,7 +109,7 @@ for (const [base, url] of [
       {
         method: req.method,
         body: req.method === "POST" ? JSON.stringify(req.body) : undefined,
-        headers: { "content-type": "application/json" },
+        headers,
         redirect: "error",
         signal: AbortSignal.timeout(360000),
       },
@@ -120,20 +124,33 @@ for (const [base, url] of [
 app.get("/api/workspace", async (_, res) => {
   const [stats, projects] = await Promise.all([
     read("knowledge/stats").catch(() => null),
-    fetch(studio + "/projects", { signal: AbortSignal.timeout(4000) })
+    fetch(studio + "/projects", {
+      headers,
+      redirect: "error",
+      signal: AbortSignal.timeout(4000),
+    })
       .then((r) => r.json())
       .catch(() => null),
   ]);
   const current = z.object({ revision: z.number() }).safeParse(stats);
-  if (current.success) reconcile(current.data.revision);
+  reconcile(current.success ? current.data.revision : -1);
   const results = existsSync("../results/offline-summary.json")
     ? JSON.parse(readFileSync("../results/offline-summary.json", "utf8"))
     : null;
   res.json({
-    stats,
-    projects,
+    stats: current.success ? stats : null,
+    projects: Array.isArray(projects) ? projects : null,
     business,
     live,
+    delivery: deliveryReady(),
+    transportRequested: env.TRANSPORT === "resend",
+    configured: Boolean(
+      env.ANTHROPIC_API_KEY &&
+      env.CLAUDE_FAST_MODEL &&
+      env.CLAUDE_REASONING_MODEL &&
+      env.MODEL_PRICES &&
+      env.MODEL_PRICES !== "{}",
+    ),
     voice: env.VOICE || "Warm and concise",
     models: [
       env.CLAUDE_FAST_MODEL,
@@ -187,9 +204,14 @@ app.post("/api/mail/:id", async (req, res) => {
         "regenerate",
         "expert",
         "remind",
+        "dispatch",
+        "link",
+        "teach",
       ]),
       text: z.string().max(12000).default(""),
       feedback: z.string().max(500).default(""),
+      recipient: z.string().max(254).default(""),
+      project: z.number().int().nonnegative().default(0),
       follow: z.union([z.iso.date(), z.literal("")]).optional(),
     })
     .parse(req.body);
@@ -207,15 +229,72 @@ app.post("/api/mail/:id", async (req, res) => {
     res.json(await escalate(id));
     return;
   }
-  if (body.action === "send") {
+  if (body.action === "teach") {
+    res.json(await escalate(id, true));
+    return;
+  }
+  if (body.action === "link") {
+    if (
+      body.project &&
+      !(
+        await fetch(studio + "/projects/" + body.project, {
+          headers,
+          signal: AbortSignal.timeout(5000),
+          redirect: "error",
+        })
+      ).ok
+    )
+      throw Error();
+    res.json(linkProject(id, body.project));
+    return;
+  }
+  if (body.action === "send" || body.action === "dispatch") {
     const rev = await read("knowledge/stats")
       .then((d) => z.object({ revision: z.number() }).parse(d).revision)
       .catch(() => -1);
     reconcile(rev);
-    if (rev !== m.revision || rev === -1)
+    if (
+      rev !== m.revision ||
+      rev === -1 ||
+      m.draftPolicy !== config("policy")
+    ) {
+      if (
+        body.action === "dispatch" &&
+        !m.pendingText &&
+        m.draft &&
+        body.text === m.draft
+      ) {
+        res.status(409).json({
+          detail:
+            "The evidence has changed. Check current sources and regenerate or write a reviewed reply.",
+        });
+        return;
+      }
       body.feedback = body.feedback || "Recheck evidence";
+    }
   }
-  res.json(review(id, body.action, body.text, body.feedback, body.follow));
+  if (body.action === "send" && deliveryReady()) {
+    res.status(409).json({ detail: "Confirm the delivery address to send." });
+    return;
+  }
+  const result =
+    body.action === "dispatch"
+      ? await sendReal(id, body.text, body.recipient, body.feedback)
+      : review(id, body.action, body.text, body.feedback, body.follow);
+  if (
+    ["send", "dispatch"].includes(body.action) &&
+    result.final &&
+    result.correction?.includes("Verify facts or policy") &&
+    !result.learningTicket
+  ) {
+    try {
+      res.json(await escalate(id, true));
+      return;
+    } catch {
+      audit("Retry expert review", id);
+    }
+  }
+  res.json(result);
 });
 app.post("/api/policy", (req, res) => {
   const { key, action } = z
@@ -245,6 +324,7 @@ app.post("/api/policy", (req, res) => {
     change(p, action === "rollback");
   else if (action === "disable") reset(p, "Admin");
   else if (
+    !deliveryReady() &&
     p.streak >= 20 &&
     config("kill") !== "1" &&
     mails().some(
@@ -270,9 +350,12 @@ const errors: express.ErrorRequestHandler = (err, _req, res, _next) => {
   const invalid = err instanceof z.ZodError || err instanceof SyntaxError;
   console.error(JSON.stringify({ event: "error", type: err.name }));
   res.status(invalid ? 422 : 409).json({
-    detail: invalid
-      ? "Check required fields and formats."
-      : "Action unavailable. Check service status or refresh your view.",
+    detail:
+      err instanceof DeliveryError
+        ? err.message
+        : invalid
+          ? "Check required fields and formats."
+          : "Action unavailable. Check service status or refresh your view.",
   });
 };
 app.use(errors);

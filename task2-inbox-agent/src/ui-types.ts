@@ -13,6 +13,7 @@ export type Stats = {
   syncing: boolean;
   questions: number;
   descriptions: number;
+  daily: boolean;
 };
 export type Project = {
   name: string;
@@ -22,6 +23,9 @@ export type Project = {
 };
 export type Workspace = {
   business: string;
+  delivery: boolean;
+  transportRequested: boolean;
+  configured: boolean;
   live: boolean;
   voice: string;
   models: string[];
@@ -66,7 +70,12 @@ export type Article = {
   kind: string;
   images: number;
   meta: {
-    images?: { url: string; description?: string; status: string }[];
+    images?: {
+      url: string;
+      description?: string;
+      status: string;
+      alt?: string;
+    }[];
     breadcrumb?: string[];
   };
 };
@@ -88,6 +97,8 @@ type Requirement = {
   meeting: number;
   line: number;
   acceptance: string;
+  kind?: string;
+  edited?: boolean;
 };
 type Trace = {
   name: string;
@@ -103,7 +114,17 @@ export type Version = {
   preview: string;
   prior?: Requirement[];
   trace: Trace[];
+  project: number;
   scope?: {
+    proposal: {
+      summary: string;
+      milestones: string[];
+      exclusions: string[];
+      assumptions: string[];
+      risks: string[];
+    };
+    discovery: Record<string, string[]>;
+    rate: number;
     requirements: Requirement[];
     capabilities: {
       id: string;
@@ -120,6 +141,8 @@ export type Version = {
       high: number;
       complexity: string;
       dependencies: string[];
+      risks: string[];
+      assumptions: string[];
     }[];
     trace: Trace[];
     changes: Record<string, string[]>;

@@ -1,1 +1,1 @@
-Request product evidence for this one requirement by calling search_knowledge. Phrase a concise product question without client names, meeting details or identifiers.
+Call search_knowledge once with a concise question about the underlying product operation. Preserve the discriminating feature, constraint, integration name and intended result. Search the baseline product capability even for bespoke requests. Exclude client identifiers, transcript lines, credentials, price and scheduling.

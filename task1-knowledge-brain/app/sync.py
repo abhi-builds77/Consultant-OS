@@ -4,7 +4,7 @@ import os
 
 import httpx
 
-from common.core import LIVE, log, now
+from common.core import log, now
 
 from .store import con, drop, index, rows
 from .web import Web, canonical, extract
@@ -71,17 +71,13 @@ async def sync(urls: list[str] | None = None, web: Web | None = None) -> None:
                 else:
                     doc = extract(page.text, str(page.url))
                 doc["stamp"] = stamp
-                if LIVE:
-                    from .vision import describe
-
-                    for im in doc["images"]:
-                        try:
-                            im.update(await describe(crawler, im["url"]))
-                        except Exception as exc:
-                            im.pop("description", None)
-                            im["status"] = "failed"
-                            counts["images_failed"] += 1
-                            log("image_failed", kind=type(exc).__name__)
+                if page.status_code != 304:
+                    prior = rows("select meta from docs where url=?", doc["url"])
+                    if prior:
+                        previous = {i["url"]: i for i in json.loads(prior[0]["meta"]).get("images", [])}
+                        for im in doc["images"]:
+                            saved = previous.get(im["url"], {})
+                            im.update({k: v for k, v in saved.items() if k not in ("url", "alt")})
                 if index(**doc):
                     counts["updated"] += 1
                 if prev and prev["url"] != doc["url"]:

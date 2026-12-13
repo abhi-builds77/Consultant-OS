@@ -198,12 +198,97 @@ let ws: Workspace,
   samples: Record<string, string> = {},
   timer = 0;
 const session = () => localStorage.session || "main";
+let threadList: { session: string; question: string; created: string }[] = [];
+let viewed: Version | null = null;
+type Screens = {
+  refs: number;
+  unique_images: number;
+  running: boolean;
+  available: boolean;
+  mode: string;
+  checked: number;
+  total: number;
+  ocr: number;
+  analyzed: number;
+  failures: number;
+  notice: string;
+};
+function screenPanel(v: Screens) {
+  return `<section class="panel pad"><div class="row spread"><h2>Screenshot processing</h2>${badge(v.mode)}</div>
+  <div class="screenstats">${[
+    ["References", v.refs],
+    ["Unique images", v.unique_images],
+    ["Claude vision", v.analyzed],
+    ["OCR text", v.ocr],
+    ["Retry", v.failures],
+  ]
+    .map(([label, n]) => `<div><strong>${n}</strong><p>${label}</p></div>`)
+    .join("")}</div>
+  ${v.running ? `<progress max="${v.total || 1}" value="${v.checked}"></progress><p>Checked ${v.checked} of ${v.total}</p>` : v.available ? btn("screens", "Process next 25") : "<p>Configure vision in live mode or install Tesseract for demo OCR.</p>"}
+  <p>${e(v.notice) || (v.mode === "Claude" ? "Image analysis uses the shared daily budget." : "Local OCR reads text. Verify labels against the original screen.")}</p></section>`;
+}
+function editor(v: Version) {
+  const s = v.scope!;
+  const hours = (label: string, k: string, value: number, step = ".25") =>
+    `<label>${label}<input required name="${k}" type="number" min="${step}" step="${step}" value="${value}"></label>`;
+  return form(
+    "revise",
+    `<p>Save a new version for human review. Approved exports stay unchanged until the revision is approved.</p>
+ <h3>Requirements</h3>${s.requirements.map((r, i) => area("r" + i, e(r.id), r.text, 2) + area("a" + i, "Acceptance criteria", r.acceptance, 2)).join("")}
+ <h3>Effort & pricing</h3>${hours("Hourly rate (USD)", "rate", s.rate, ".01")}
+ ${s.tasks.map((t, i) => area("t" + i, e(t.id), t.description, 2) + `<div class="hours">${hours("Low", "l" + i, t.low)}${hours("Likely", "m" + i, t.likely)}${hours("High", "h" + i, t.high)}</div>`).join("")}
+ <h3>Client proposal</h3>${area("summary", "Executive summary", s.proposal.summary, 4)}
+ ${Object.entries(s.proposal)
+   .filter(([k]) => k !== "summary")
+   .map(([k, value]) =>
+     area(
+       k,
+       e(k[0].toUpperCase() + k.slice(1)) + " · one per line",
+       (value as string[]).join("\n"),
+       3,
+       k === "milestones",
+     ),
+   )
+   .join("")}
+ ${field("editor", "Edited by")}${field("note", "Reason for revision")}<div class="revisionbar"><b id="subtotal"></b>${submit("Save new version")}</div>`,
+  );
+}
+function totalPreview() {
+  const el = document.querySelector("#subtotal");
+  if (!el || !viewed?.scope) return;
+  const data = asForm("revise");
+  const total = viewed.scope.tasks.reduce(
+    (n, _, i) => n + Number(data["m" + i]),
+    0,
+  );
+  el.textContent = total + "h · " + money(total * Number(data.rate));
+}
+function projectLink(m: Email) {
+  const p = ws.projects?.find((x) => x.id === m.project);
+  const approved = p?.versions.find((v) => v.status === "approved");
+  return `<div class="row spread">${p && approved ? go("/studio/" + p.id + "/" + approved.id + "/proposal", "Approved scope v" + approved.id, "link") : ""}${p ? go("/studio/" + p.id, icon("folder") + " " + e(p.name), "link") : ""}${btn("linkproject", p ? "Change link" : "Link to project")}</div>`;
+}
+function diffView(m: Email) {
+  if (!m.diff) return "";
+  const parts = JSON.parse(m.diff) as {
+    value: string;
+    added?: boolean;
+    removed?: boolean;
+  }[];
+  return `<div class="prose diff">${parts.map((p) => (p.added ? "<ins>" + e(p.value) + "</ins>" : p.removed ? "<del>" + e(p.value) + "</del>" : e(p.value))).join("")}</div>`;
+}
 async function request<T>(path: string, data?: unknown): Promise<T> {
   const r = await fetch(path, {
     method: data === undefined ? "GET" : "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(data),
   });
+  if (!r.headers.get("content-type")?.includes("json"))
+    throw Error(
+      r.status === 413
+        ? "This file is too large."
+        : "Service unavailable. Check your connection and try again.",
+    );
   const result = await r.json();
   if (!r.ok)
     throw Error(
@@ -349,7 +434,14 @@ function overview() {
       !!s,
       "/knowledge",
     ],
-    ["Inbox Agent", "inbox", "blue", "Simulated delivery", true, "/inbox"],
+    [
+      "Inbox Agent",
+      "inbox",
+      "blue",
+      ws.delivery ? "Resend · human confirmation" : "Simulated delivery",
+      true,
+      "/inbox",
+    ],
     [
       "Meeting Studio",
       "mic",
@@ -375,8 +467,8 @@ function overview() {
 function cites(data: Citation[]) {
   return data
     .map(
-      (c) =>
-        `<details class="cite"><summary>${icon("book-open")}${e(c.title)}</summary><p>${e(c.excerpt)}</p>${/^https:\/\/|^\/(knowledge\/library|review)#/.test(c.url) ? `<a target="_blank" rel="noopener" href="${e(c.url)}">Open source ${icon("external-link")}</a>` : ""}${c.image?.startsWith("https://") ? `<a target="_blank" rel="noopener" href="${e(c.image)}">Screenshot</a>` : ""}</details>`,
+      (c, i) =>
+        `<details class="cite"><summary>${icon("book-open")}[${i + 1}] ${e(c.title)}</summary><p>${e(c.excerpt)}</p>${/^https:\/\/|^\/(knowledge\/library|review)#/.test(c.url) ? `<a target="_blank" rel="noopener" href="${e(c.url)}">Open source ${icon("external-link")}</a>` : ""}${c.image?.startsWith("https://") ? `<a target="_blank" rel="noopener" href="${e(c.image)}">Screenshot</a>` : ""}</details>`,
     )
     .join("");
 }
@@ -393,14 +485,22 @@ async function knowledge() {
     docs = await request<Article[]>(k + "documents");
     return (
       h +
-      `<section class="panel"><div class="bar"><h2>${s.documents} documents · ${s.descriptions} analyzed screenshots</h2>${btn("urls", "Import URLs")}</div><input class="filter" aria-label="Filter library" placeholder="Find a document…">${docs.map((d) => btn("doc:" + d.id, tile("file-text") + '<b class="grow">' + e(d.title) + "</b>" + pill(d.kind) + icon("chevron-right"), "mailrow find")).join("")}</section>`
+      `<section class="panel"><div class="bar"><h2>${s.documents} documents · ${s.descriptions} screen records</h2>${btn("urls", "Import URLs")}</div><input class="filter" aria-label="Filter library" placeholder="Find a document…">${docs.map((d) => btn("doc:" + d.id, tile("file-text") + '<b class="grow">' + e(d.title) + "</b>" + pill(d.kind) + icon("chevron-right"), "mailrow find")).join("")}</section>`
     );
   }
   if (sub === "sync") {
-    const history = await request<Sync[]>(k + "sync-history");
+    const [history, screen] = await Promise.all([
+      request<Sync[]>(k + "sync-history"),
+      request<Screens>(k + "screens"),
+    ]);
+    if (s.syncing || screen.running)
+      timer = window.setTimeout(() => {
+        if (!dialog.open) void load();
+      }, 3500);
     return (
       h +
-      `<section class="panel pad"><div class="row spread"><h2>Help center sync</h2>${btn("sync", icon("refresh-cw") + (s.syncing ? "Refresh progress" : "Sync now"), "primary")}</div><p>${ws.live ? "Daily checks are enabled." : "Manual sync fetches public pages. Vision is disabled in demo mode."}</p>${
+      screenPanel(screen) +
+      `<section class="panel pad"><div class="row spread"><h2>Help center sync</h2>${btn("sync", icon("refresh-cw") + (s.syncing ? "Refresh progress" : "Sync now"), "primary")}</div><p>${s.daily ? "Daily documentation checks are enabled." : "Manual sync fetches public articles. Enable DAILY_SYNC for automatic checks."}</p>${
         history
           .map(
             (x) =>
@@ -414,10 +514,14 @@ async function knowledge() {
       }</section>`
     );
   }
-  const chats = await request<Chat[]>(k + "chat/" + session());
+  const [chats, history] = await Promise.all([
+    request<Chat[]>(k + "chat/" + encodeURIComponent(session())),
+    request<typeof threadList>(k + "sessions"),
+  ]);
+  threadList = history;
   return (
     h +
-    `<div class="panel pad conversation"><div class="row spread"><h2>${s.documents} sources</h2>${btn("clear", "New chat")}</div>${chats.map((c) => `<article><div class="bubble">${e(c.question)}</div><h3>${tile("sparkles")} Knowledge Brain ${badge(c.response.status)}</h3><p class="prose">${e(c.response.answer)}</p>${cites(c.response.citations)}<div class="row">${c.response.expert_ticket_id ? go("/review#" + c.response.expert_ticket_id, "Review ticket #" + c.response.expert_ticket_id, "link") : "Evidence score " + Math.round(c.response.confidence * 100) + "%"}${btn("up:" + c.id, icon("thumbs-up"), "plain")}${btn("down:" + c.id, icon("thumbs-down"), "plain")}</div></article>`).join("") || empty("Ask a product question. Answers link to indexed evidence.")}${askBox()}</div>`
+    `<div class="chatlayout"><div class="panel history"><div class="bar"><h2>Conversations</h2></div>${threadList.map((c, i) => btn("session:" + i, `<div><b>${e(c.question.slice(0, 68))}</b><p>${fmt(c.created)}</p></div>`, "mailrow " + (session() === c.session ? "chosen" : ""))).join("") || empty("Your questions will appear here.")}</div><div class="panel pad conversation"><div class="row spread"><h2>${s.documents} sources</h2>${btn("clear", "New chat")}</div>${chats.map((c) => `<article><div class="bubble">${e(c.question)}</div><h3>${tile("sparkles")} Knowledge Brain ${badge(c.response.status === "unknown" && !c.response.expert_ticket_id ? "Clarify" : c.response.status)}</h3><p class="prose">${e(c.response.answer)}</p>${cites(c.response.citations)}<div class="row">${c.response.expert_ticket_id ? go("/review#" + c.response.expert_ticket_id, "Review ticket #" + c.response.expert_ticket_id, "link") : c.response.citations.length ? "Evidence score " + Math.round(c.response.confidence * 100) + "%" : ""}${btn("up:" + c.id, icon("thumbs-up"), "plain")}${btn("down:" + c.id, icon("thumbs-down"), "plain")}</div></article>`).join("") || `<div class="starters">${tile("sparkles")}<h2>What are you working on?</h2><p>Get an answer with sources or send a knowledge gap to an expert.</p>${["My customers cannot pay for their membership.", "How do I import members via CSV?", "How do I edit the footer and manage a sidebar?"].map((q) => btn("ask:" + q, e(q))).join("")}</div>`}${askBox()}</div></div>`
   );
 }
 
@@ -425,9 +529,13 @@ function inbox() {
   const h =
     heading(
       "Inbox Agent",
-      "Simulated delivery · " +
+      (ws.delivery
+        ? "Real delivery · manual approval · "
+        : "Simulated delivery · ") +
         (ws.live
-          ? "Claude drafting"
+          ? ws.configured
+            ? "Claude drafting"
+            : "Claude setup required"
           : "Synthetic demo inbox and offline drafts"),
       btn("import", "Import") +
         btn("mail", icon("plus") + "Add email", "primary"),
@@ -441,7 +549,7 @@ function inbox() {
     const automation = sub === "automation";
     return (
       h +
-      `<section class="panel pad"><div class="row spread"><h2>${automation ? "20 consecutive unchanged approvals" : "Category guidance"}</h2>${automation ? btn(ws.kill ? "resume" : "stop", ws.kill ? "Resume manual controls" : "Emergency stop", "danger") : ""}</div><p>${automation ? "Only supported single-intent, low-risk how-to drafts can qualify." : "Repeated edits suggest a greeting or closing. Test it before activation."}</p>${ws.policies.map((p, i) => `<article><b>${e(p.key)}</b><div class="row">${automation ? pill(p.streak + " / 20") + badge(p.enabled ? "Enabled" : p.streak >= 20 ? "Eligible" : "Manual") + (p.enabled ? btn("disable:" + i, "Disable") : p.streak >= 20 && !ws.kill ? btn("enable:" + i, "Enable simulation") : "") : pill("v" + p.version) + e(p.guidance || "Default guidance") + (p.candidate ? pill("Suggestion · " + p.candidate, "blue") + btn("test:" + i, "Test") + (p.result?.passed ? btn("approve:" + i, "Apply") : "") : "") + (p.history.length ? btn("rollback:" + i, "Roll back") : "")}</div>${!automation && p.result ? `<p>Style matches · ${p.result.baseline} → ${p.result.improved} of ${p.result.total}</p>` : ""}</article>`).join("") || empty("No reviewed categories yet")}</section>`
+      `<section class="panel pad"><div class="row spread"><h2>${automation ? "20 consecutive unchanged approvals" : "Category guidance"}</h2>${automation ? btn(ws.kill ? "resume" : "stop", ws.kill ? "Resume manual controls" : "Emergency stop", "danger") : ""}</div><p>${automation ? "Only supported single-intent, low-risk how-to drafts can qualify." : "Repeated edits suggest changes to tone, steps, questions or paragraph structure. Test and approve each change. Customer details stay in the thread."}</p>${ws.policies.map((p, i) => `<article><b>${e(p.key)}</b><div class="row">${automation ? pill(p.streak + " / 20") + badge(p.enabled ? "Enabled" : p.streak >= 20 ? "Eligible" : "Manual") + (p.enabled ? btn("disable:" + i, "Disable") : p.streak >= 20 && !ws.kill && !ws.delivery ? btn("enable:" + i, "Enable simulation") : "") : pill("v" + p.version) + e(p.guidance || "Default guidance") + (p.candidate ? pill("Suggestion · " + p.candidate, "blue") + btn("test:" + i, "Test") + (p.result?.passed ? btn("approve:" + i, "Apply") : "") : "") + (p.history.length ? btn("rollback:" + i, "Roll back") : "")}</div>${!automation && p.result ? `<p>Style matches · ${p.result.baseline} → ${p.result.improved} of ${p.result.total}</p>` : ""}</article>`).join("") || empty("No reviewed categories yet")}</section>`
     );
   }
   if (sub === "audit")
@@ -450,23 +558,35 @@ function inbox() {
       `<div class="panel pad">${ws.events.map((a) => `<article>${e(fmt(a.time))} · <b>${e(a.event)}</b><p>${e(a.id)} · ${e(a.detail)}</p></article>`).join("")}</div>`
     );
   const m = ws.mails.find((x) => x.id === item);
-  const list = `<section class="panel"><div class="bar"><input class="filter" placeholder="Search messages…" aria-label="Search messages"><select aria-label="Status" id="status"><option value="">All</option>${["review", "sent", "automatic", "rejected", "unavailable"].map((s) => "<option>" + s + "</option>").join("")}</select></div>${ws.mails.map((x, i) => `<div data-status="${x.status}" data-desc="${e(x.sender + " " + x.body)}" class="find ${x === m ? "chosen" : ""}">${listmail(x, i)}${m ? "" : `<div class="mini">${badge(x.status)} ${e(x.sender)} · ${fmt(x.date)} ${x.follow ? " · Follow up " + e(x.follow) : ""}</div>`}</div>`).join("") || empty("Add an email or import JSON")}</section>`;
+  const today = new Date().toISOString().slice(0, 10);
+  const due = ws.mails.filter(
+    (x) => x.follow && x.follow <= today && x.status !== "rejected",
+  );
+  const list = `<section class="panel"><div class="bar"><input class="filter" placeholder="Search messages…" aria-label="Search messages"><select aria-label="Status" id="status"><option value="">All</option><option value="due">Due · ${due.length}</option>${["review", "sent", "automatic", "rejected", "unavailable"].map((s) => "<option>" + s + "</option>").join("")}</select></div>${ws.mails.map((x, i) => `<div data-status="${x.status}" data-due="${due.includes(x)}" data-desc="${e(x.sender + " " + x.body)}" class="find ${x === m ? "chosen" : ""}">${listmail(x, i)}${m ? "" : `<div class="mini">${badge(x.status)} ${e(x.sender)} · ${fmt(x.date)} ${x.follow ? " · Follow up " + e(x.follow) : ""}</div>`}</div>`).join("") || empty("Add an email or import JSON")}</section>`;
   if (!m) return h + list;
   return (
     h +
     `<div class="split"><div class="narrow">${list}</div><section class="panel pad">${go("/inbox", "← All messages", "link")}<h2>${e(m.subject)}</h2><div class="row">${badge(m.label.intent)}${badge(m.label.risk)}${badge(m.status)}${e(m.label.sentiment)} · ${e(m.label.urgency)}</div>${ws.mails
       .filter((x) => x.thread === m.thread && x.sender === m.sender)
-      .reverse()
+      .sort((a, b) => a.date.localeCompare(b.date))
       .map(
         (t) =>
           `<article><b>${e(t.name)} · ${e(t.sender)}</b><p>${fmt(t.date)}</p><p class="prose">${e(t.body)}</p>${t.final ? '<p class="bubble prose">' + e(t.final) + "</p>" : ""}</article>`,
       )
       .join("")}
- <p>${e(m.reason)} · ${e(m.label.actions.join(" · "))}</p>${cites(m.citations)}
- <div class="row">${pill(m.model, "purple")} ${Math.round(m.confidence * 100)}% evidence · v${m.version} ${m.ticket ? go("/review", "Ticket #" + m.ticket, "link") : ""}</div>
- ${!m.final ? form("reply", area("text", "Reply editor", m.draft, 8) + field("feedback", "Feedback or regeneration instructions", "", "text", false) + `<div class="row">${m.status === "rejected" ? "" : submit(icon("send") + " Approve & simulate") + btn("blank", "Write my own") + btn("reject", "Reject", "danger")}${btn("regen", "Regenerate")}${btn("expert", "Ask expert")}</div>`) : btn("negative", "Flag negative feedback", "danger")}
+ ${projectLink(m)}
+ <div class="brief"><div class="row"><b>Review brief</b>${(
+   m.label.intents || []
+ )
+   .filter((i) => i !== m.label.intent)
+   .map((i) => badge(i))
+   .join("")}</div>
+ <p>${e(m.label.objective)}</p>${m.label.missing?.map((s) => `<p><b>Clarify</b> · ${e(s)}</p>`).join("") || ""}
+ <p>${e(m.reason)} · ${e(m.label.actions.join(" · "))}</p></div>${cites(m.citations)}
+ <div class="row">${pill(m.model, "purple")} ${Math.round(m.confidence * 100)}% evidence · v${m.version} ${m.ticket ? go("/review#" + m.ticket, "Ticket #" + m.ticket, "link") : ""}</div>
+ ${!m.final ? form("reply", (m.pendingText ? "<p>Delivery unconfirmed. Check the provider before retrying the same reply.</p>" : "") + area("text", "Reply editor", m.pendingText || m.draft, 8) + (ws.delivery ? field("recipient", "Confirm recipient by typing the email address", "", "email") : "") + field("feedback", "Feedback or regeneration instructions", "", "text", false) + `<div class="row">${m.status === "rejected" ? "" : submit(icon("send") + (ws.delivery ? " Approve & send real email" : " Approve & simulate")) + btn("blank", "Write my own") + btn("reject", "Reject", "danger")}${btn("regen", "Regenerate")}${btn("expert", "Ask expert")}</div>`) : `<div class="row">${badge(m.receipt ? "Provider accepted" : "Simulated")}${btn("negative", "Flag negative feedback", "danger")}${m.learningTicket ? go("/review#" + m.learningTicket, "Correction #" + m.learningTicket, "link") : btn("teach", "Verify correction")}</div>`}
  ${form("remind", field("follow", "Follow-up date", m.follow, "date", false) + submit("Save reminder"), "row")}
- <details><summary>Learning record</summary><p class="prose">Original draft · ${e(m.original)}</p><p>Style examples · ${e(m.examples.join(" / ") || "None")}</p><p>${e(m.feedback)}</p><p>${e(m.diff)}</p></details></section></div>`
+ <details><summary>Learning record</summary><p class="prose">Original draft · ${e(m.original)}</p><p>Style examples · ${e(m.examples.join(" / ") || "None")}</p><p>${e(m.feedback)}</p><div class="row">${(m.correction || []).map((v) => pill(v, "blue")).join("")}</div>${diffView(m)}</details></section></div>`
   );
 }
 async function reviewQueue() {
@@ -502,7 +622,7 @@ async function studio() {
   if (!p)
     return (
       h +
-      `<div class="panel">${ws.projects.map((p) => go("/studio/" + p.id, tile("folder") + `<div class="grow"><b>${e(p.name)}</b><p>${p.versions.length} meetings · ${money(p.rate)}/hr</p></div>` + badge(p.versions[0]?.status || "New") + icon("chevron-right"), "mailrow")).join("") || empty("Start a new project to import a transcript")}</div>`
+      `<div class="panel">${ws.projects.map((p) => go("/studio/" + p.id, tile("folder") + `<div class="grow"><b>${e(p.name)}</b><p>${p.versions.length} versions · ${money(p.rate)}/hr</p></div>` + badge(p.versions[0]?.status || "New") + icon("chevron-right"), "mailrow")).join("") || empty("Start a new project to import a transcript")}</div>`
     );
   samples = await request<Record<string, string>>(st + "samples");
   const info = await request<{
@@ -514,6 +634,10 @@ async function studio() {
     }[];
   }>(st + "projects/" + p.id);
   const v = item ? await request<Version>(st + "versions/" + item) : null;
+  viewed = v;
+  if (v && v.project !== p.id)
+    return h + empty("This version belongs to a different project.");
+  const linked = ws.mails.filter((m) => m.project === p.id);
   const versions = p.versions
     .map((x) =>
       go(
@@ -523,7 +647,7 @@ async function studio() {
       ),
     )
     .join("");
-  const left = `<div class="stack"><div class="panel pad">${go("/studio", "← All projects", "link")}<h2>${e(p.name)}</h2><p>${money(p.rate)}/hour</p>${go("/studio/" + p.id, icon("plus") + "Add meeting", "button")}</div><div class="panel">${versions}</div><details class="panel pad"><summary>Approval history</summary>${info.audit.map((a) => `<p>v${a.version} · ${e(a.action)} by ${e(a.reviewer)} · ${e(a.note)}</p>`).join("")}</details></div>`;
+  const left = `<div class="stack"><div class="panel pad">${go("/studio", "← All projects", "link")}<h2>${e(p.name)}</h2><p>Approved or default rate · ${money(p.rate)}/hour</p>${go("/studio/" + p.id, icon("plus") + "Add meeting", "button")}</div><div class="panel">${versions}</div>${linked.length ? `<div class="panel"><div class="bar"><h2>Linked conversations</h2></div>${linked.map((m) => go("/inbox/message/" + m.id, icon("inbox") + e(m.subject), "mailrow")).join("")}</div>` : ""}<details class="panel pad"><summary>Approval history</summary>${info.audit.map((a) => `<p>v${a.version} · ${e(a.action)} by ${e(a.reviewer)} · ${e(a.note)}</p>`).join("")}</details></div>`;
   return (
     h +
     `<div class="split">${left}<section class="panel pad">${
@@ -554,18 +678,19 @@ function versionView(p: Project, v: Version) {
     );
   }
   const rows = (a: string[]) => a.map((q) => "<p>• " + e(q) + "</p>").join("");
-  const total = `<div class="row spread"><strong>${scope.totals.likely}h · ${money(scope.cost)}</strong><p>Range ${scope.totals.low}–${scope.totals.high}h</p></div>`;
+  const overview = `<details class="insights"><summary>Meeting insights</summary>${["objectives", "problems", "stakeholders", "rules", "constraints", "risks", "assumptions", "implicit", "conflicts"].map((k) => (scope.discovery[k]?.length ? `<h3>${k[0].toUpperCase() + k.slice(1)}</h3>${rows(scope.discovery[k])}` : "")).join("")}</details>`;
+  const total = `<div class="row spread scopebar"><strong>${scope.totals.likely}h · ${money(scope.cost)}</strong><p>Range ${scope.totals.low}–${scope.totals.high}h at ${money(scope.rate)}/hr</p>${["draft", "clarification", "review", "approved"].includes(v.status) && scope.requirements.length ? btn("revise", "Edit version") : ""}</div>`;
   const extra = `<article><h3>Consultant review</h3>${rows([...scope.review.questions, ...scope.review.issues]) || "<p>No open questions recorded</p>"}</article>`;
   const body =
     tab === "estimate"
       ? scope.tasks
           .map(
             (t) =>
-              `<article><b>${e(t.id)} · ${e(t.description)}</b><p>${t.low} / ${t.likely} / ${t.high} hours · ${e(t.complexity)} · Depends on ${e(t.dependencies.join(", ") || "—")}</p></article>`,
+              `<article><b>${e(t.id)} · ${e(t.description)}</b><p>${t.low} / ${t.likely} / ${t.high} hours · ${e(t.complexity)} · Depends on ${e(t.dependencies.join(", ") || "—")}</p><p>${e(t.assumptions.join(" · "))} · ${e(t.risks.join(" · "))}</p></article>`,
           )
           .join("")
       : tab === "comparison"
-        ? `<h3>${scope.delta_hours}h change · ${money(scope.additional)} additional</h3>${Object.entries(
+        ? `<h3>${scope.delta_hours}h change · ${money(scope.delta_cost)} net · ${money(scope.additional)} additional</h3>${Object.entries(
             scope.changes,
           )
             .map(([a, b]) => `<p>${e(a)} · ${e(b.join(", ") || "—")}</p>`)
@@ -584,7 +709,7 @@ function versionView(p: Project, v: Version) {
             : scope.requirements
                 .map((r) => {
                   const c = scope.capabilities.find((c) => c.id === r.id)!;
-                  return `<article><h3>${e(r.id)} · ${e(r.text)}</h3>${badge(c.approach)} ${e(c.reason)}<p>${e(r.acceptance)}</p><p>Meeting ${r.meeting}, line ${r.line} · “${e(r.quote)}”</p>${cites(c.sources)}</article>`;
+                  return `<article><h3>${e(r.id)} · ${e(r.text)}</h3>${badge(c.approach)} ${pill(r.kind || "functional")} ${r.edited ? pill("Human edit", "blue") : ""} ${e(c.reason)}<p>${e(r.acceptance)}</p><p>Meeting ${r.meeting}, line ${r.line} · “${e(r.quote)}”</p>${cites(c.sources)}</article>`;
                 })
                 .join("");
   const actions =
@@ -607,6 +732,7 @@ function versionView(p: Project, v: Version) {
   return (
     h +
     total +
+    overview +
     tabs(
       "studio/" + p.id + "/" + v.id,
       ["Requirements", "Estimate", "Comparison", "Proposal", "Workflow"],
@@ -624,18 +750,23 @@ function secondary() {
         "Settings",
         "Workspace configuration is managed through the environment.",
       ) +
-      `<div class="panel pad">${Object.entries({
-        Business: ws.business,
-        Mode: ws.live
-          ? "Live"
-          : "Demo · simulated email and synthetic meetings",
-        "Company voice": ws.voice,
-        "Default hourly rate": money(ws.rate),
-        "Daily model budget": money(Number(ws.budget)),
-        "Fast model": ws.models[0],
-        "Reasoning model": ws.models[1],
-        "Vision model": ws.models[2],
-      })
+      `<div class="panel pad"><h2>${ws.configured ? (ws.live ? "Live Claude configuration supplied" : "Claude configured · demo active") : "Claude setup"}</h2>
+      <p>Set MODE=live, ADMIN_PIN, ANTHROPIC_API_KEY, the fast, reasoning and vision model IDs and MODEL_PRICES in .env. Choose a daily budget and restart. Sign in as admin.</p>
+      <h3>${ws.delivery ? "Resend · real delivery" : ws.transportRequested ? "Real delivery unavailable · simulation only" : "Email simulation"}</h3>
+      <p>${ws.delivery ? "Every real email needs confirmation of the recipient." : "For real sends set TRANSPORT=resend, MAIL_FROM, RESEND_API_KEY and AUTHORIZE_DELIVERY=yes in live mode."}</p></div><div class="panel pad">${Object.entries(
+        {
+          Business: ws.business,
+          Mode: ws.live
+            ? "Live"
+            : "Demo · simulated email and synthetic meetings",
+          "Company voice": ws.voice,
+          "Default hourly rate": money(ws.rate),
+          "Daily model budget": money(Number(ws.budget)),
+          "Fast model": ws.models[0],
+          "Reasoning model": ws.models[1],
+          "Vision model": ws.models[2],
+        },
+      )
         .map(
           ([k, v]) =>
             `<article class="row spread"><b>${k}</b>${e(v || "Not configured")}</article>`,
@@ -663,6 +794,7 @@ function secondary() {
 async function load() {
   clearTimeout(timer);
   dialog.close();
+  dialog.replaceChildren();
   [route = "", sub = "", item = "", tab = ""] = location.pathname
     .slice(1)
     .split("/");
@@ -683,7 +815,9 @@ async function load() {
                 : overview();
     draw();
     if (route === "knowledge" && (!sub || sub === "chat"))
-      $(".ask")?.scrollIntoView({ block: "nearest" });
+      $(".conversation article:last-of-type")?.scrollIntoView({
+        block: "start",
+      });
     if (location.hash && route === "review")
       await action("ticket:" + location.hash.slice(1));
     if (location.hash && sub === "library") {
@@ -720,6 +854,7 @@ async function run(fn: () => Promise<void>) {
   }
 }
 async function ask(question: string) {
+  if (route !== "knowledge") localStorage.session = crypto.randomUUID();
   await request(k + "query", { question, session: session() });
   await navigate("/knowledge/chat");
 }
@@ -743,6 +878,7 @@ async function action(raw: string) {
   }
   if (a === "close") {
     dialog.close();
+    dialog.replaceChildren();
     return;
   }
   if (a === "new")
@@ -786,7 +922,8 @@ async function action(raw: string) {
       ) +
         go("/inbox", pending().length + " emails awaiting review", "mailrow") +
         ws.mails
-          .filter((m) => m.follow)
+          .filter((m) => m.follow && m.status !== "rejected")
+          .sort((a, b) => a.follow.localeCompare(b.follow))
           .slice(0, 6)
           .map((m) =>
             go(
@@ -797,6 +934,39 @@ async function action(raw: string) {
           )
           .join(""),
     );
+  if (a === "revise" && viewed) {
+    modal("Revise version " + viewed.id, editor(viewed));
+    totalPreview();
+    return;
+  }
+  if (a === "screens") {
+    if (
+      ws.live &&
+      !confirm("Use the daily Claude budget for up to 25 screenshots?")
+    )
+      return;
+    await request(k + "screens?limit=25", {});
+    return load();
+  }
+  if (a === "session") {
+    localStorage.session = threadList[Number(id)].session;
+    return load();
+  }
+  if (a === "linkproject")
+    return modal(
+      "Link conversation",
+      form(
+        "linkproject",
+        `<label>Client project<select name="project"><option value="0">No project</option>${ws.projects?.map((p) => `<option value="${p.id}">${e(p.name)}</option>`).join("") || ""}</select></label>` +
+          submit("Save link"),
+      ) + btn("project", "New project"),
+    );
+  if (a === "teach") {
+    if (!confirm("Ask an expert to verify this correction before sharing it?"))
+      return;
+    await request("/api/mail/" + item, { action: "teach" });
+    return load();
+  }
   if (a === "ask") return ask(id);
   if (a === "clear") {
     localStorage.session = crypto.randomUUID();
@@ -808,7 +978,8 @@ async function action(raw: string) {
       form(
         "doc",
         field("title", "Title") +
-          area("body", "Verified document") +
+          `<label>Upload a policy or guide<input type="file" id="knowledgeFile" accept=".txt,.md,.pdf"></label>` +
+          area("body", "Or paste verified text", "", 5, false) +
           submit("Index document"),
       ),
     );
@@ -835,7 +1006,8 @@ async function action(raw: string) {
           : "") +
         (d.meta.images || [])
           .map(
-            (im) => `<p>Screenshot · ${e(im.status)} ${e(im.description)}</p>`,
+            (im) =>
+              `<p class="prose">${im.url.startsWith("https://") ? `<a href="${e(im.url)}" target="_blank" rel="noopener" class="link">Screenshot ↗</a>` : "Screenshot"} · ${e(im.status)} ${e(im.description || im.alt)}</p>`,
           )
           .join(""),
     );
@@ -885,9 +1057,16 @@ async function action(raw: string) {
   if (["regen", "reject", "negative", "expert"].includes(a)) {
     if (a === "reject" && !confirm("Reject this draft and reset its streak?"))
       return;
+    const feedback =
+      a === "negative"
+        ? prompt(
+            "What went wrong? This will suspend automation for this category.",
+          )
+        : ($<HTMLInputElement>("[name=feedback]")?.value ?? "");
+    if (feedback === null) return;
     await request("/api/mail/" + item, {
       action: a === "regen" ? "regenerate" : a,
-      feedback: $<HTMLInputElement>("[name=feedback]")?.value ?? "",
+      feedback,
     });
     toast("Review updated");
   }
@@ -933,7 +1112,10 @@ async function action(raw: string) {
     if (!t) return;
     return modal(
       "Expert ticket #" + id,
-      `<h3>${e(t.question)}</h3><p>${e(t.context)}</p>` +
+      `<h3>${e(t.question)}</h3><p>${e(t.context)}</p>${ws.mails
+        .filter((m) => m.ticket === t.id || m.learningTicket === t.id)
+        .map((m) => go("/inbox/message/" + m.id, e(m.subject) + " →", "link"))
+        .join("")}` +
         form(
           "resolve:" + id,
           field("expert", "Expert name") +
@@ -969,9 +1151,73 @@ async function sendForm(name: string) {
   switch (name.split(":")[0]) {
     case "ask":
       return ask(data.question);
-    case "doc":
-      await request(k + "documents", data);
+    case "revise": {
+      const v = viewed!,
+        s = v.scope!;
+      const list = (key: string) =>
+        data[key]
+          .split("\n")
+          .map((x) => x.trim())
+          .filter(Boolean);
+      const revision = await request<{ id: number }>(
+        st + "versions/" + v.id + "/revise",
+        {
+          editor: data.editor,
+          note: data.note,
+          status: v.status,
+          rate: Number(data.rate),
+          requirements: s.requirements.map((r, i) => ({
+            id: r.id,
+            text: data["r" + i],
+            acceptance: data["a" + i],
+          })),
+          tasks: s.tasks.map((t, i) => ({
+            id: t.id,
+            description: data["t" + i],
+            low: Number(data["l" + i]),
+            likely: Number(data["m" + i]),
+            high: Number(data["h" + i]),
+          })),
+          proposal: {
+            summary: data.summary,
+            milestones: list("milestones"),
+            assumptions: list("assumptions"),
+            risks: list("risks"),
+            exclusions: list("exclusions"),
+          },
+        },
+      );
+      return navigate("/studio/" + sub + "/" + revision.id);
+    }
+    case "linkproject":
+      await request("/api/mail/" + item, {
+        action: "link",
+        project: Number(data.project),
+      });
+      break;
+    case "doc": {
+      const f = $<HTMLInputElement>("#knowledgeFile").files?.[0];
+      if (f && data.body.trim()) throw Error("Use one file or paste text.");
+      if (f && (f.size > 1400000 || !/[.](pdf|md|txt)$/i.test(f.name)))
+        throw Error("Choose a TXT, MD or PDF file below 1.4 MB.");
+      if (f && /[.]pdf$/i.test(f.name)) {
+        const url = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result));
+          reader.onerror = reject;
+          reader.readAsDataURL(f);
+        });
+        await request(k + "upload", {
+          title: data.title,
+          data: url.split(",")[1],
+        });
+      } else
+        await request(k + "documents", {
+          title: data.title,
+          body: f ? await f.text() : data.body,
+        });
       return navigate("/knowledge/library");
+    }
     case "urls":
       await request(k + "sync", data.urls.trim().split(/\s+/));
       return navigate("/knowledge/sync");
@@ -981,9 +1227,18 @@ async function sendForm(name: string) {
     }
     case "reply":
     case "remind":
-      if (name === "reply" && !confirm("Record this simulated send?")) return;
+      if (
+        name === "reply" &&
+        !confirm(
+          ws.delivery
+            ? "Send this email now to " + data.recipient + "?"
+            : "Record this simulated send?",
+        )
+      )
+        return;
       await request("/api/mail/" + item, {
-        action: name === "reply" ? "send" : "remind",
+        action:
+          name === "reply" ? (ws.delivery ? "dispatch" : "send") : "remind",
         ...data,
       });
       break;
@@ -1010,6 +1265,8 @@ async function sendForm(name: string) {
         ...data,
         rate: Number(data.rate),
       });
+      if (route === "inbox" && item)
+        await request("/api/mail/" + item, { action: "link", project: p.id });
       return navigate("/studio/" + p.id);
     }
     case "meeting": {
@@ -1048,6 +1305,7 @@ document.addEventListener("submit", (evt) => {
 });
 document.addEventListener("input", (evt) => {
   const target = evt.target as HTMLInputElement;
+  if (target.closest('[data-form="revise"]')) totalPreview();
   if (target.matches(".filter,#status")) {
     const root = dialog.open ? dialog : main,
       q = root.querySelector<HTMLInputElement>(".filter")!.value.toLowerCase(),
@@ -1058,12 +1316,19 @@ document.addEventListener("input", (evt) => {
         (x) =>
           (x.hidden =
             !(x.textContent + " " + x.dataset.desc).toLowerCase().includes(q) ||
-            (!!status && x.dataset.status !== status)),
+            (!!status &&
+              (status === "due"
+                ? x.dataset.due !== "true"
+                : x.dataset.status !== status))),
       );
   }
 });
 document.addEventListener("change", (evt) => {
   const t = evt.target as HTMLInputElement;
+  if (t.id === "knowledgeFile" && t.files?.[0]) {
+    const title = $<HTMLInputElement>('[name="title"]');
+    if (!title.value) title.value = t.files[0].name.replace(/\.\w+$/, "");
+  }
   if (t.id === "samples")
     $<HTMLTextAreaElement>("[name=text]").value = samples[t.value] || "";
   if (t.id === "file" && t.files?.[0]) {

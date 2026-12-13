@@ -64,7 +64,7 @@ async def test_incremental_and_removal():
 
 
 def test_expert_round_trip():
-    index(url+"footer","Edit the footer","Open the sample footer menu to edit its entries.")
+    index(url + "footer", "Edit the footer", "Open the sample footer menu to edit its entries.")
     with TestClient(api.app) as c:
         q = {"question": "Who owns the midnight pager?", "session": "test"}
 
@@ -163,3 +163,26 @@ async def test_real_image_validation_rejects_html():
 
     with pytest.raises(OSError):
         await describe(Page(), "image")
+
+
+def test_auth_chat_and_validation(monkeypatch):
+    monkeypatch.setenv("ADMIN_PIN", "local-only")
+    with TestClient(api.app) as c:
+        assert c.get(api.K + "/stats").status_code == 401
+        assert c.get("/health").status_code == 200
+        c.auth = ("admin", "local-only")
+        assert (
+            c.post(api.K + "/query", json={"question": "Hi", "session": "friendly"}).json()[
+                "expert_ticket_id"
+            ]
+            is None
+        )
+        assert c.get(api.K + "/sessions").json()[0]["session"] == "friendly"
+        assert "private-input" not in c.post(api.K + "/query", json={"question": ["private-input"]}).text
+        assert c.post(api.K + "/upload", json={"title": "bad upload", "data": "fake"}).status_code == 422
+
+
+async def test_ambiguity_and_citation_mismatch():
+    result = await api.query(api.Query(question="We need better search", escalate=False))
+    assert "filters" in result.answer and result.status == "unknown"
+    assert not api.validate(api.Grounded(answer="See [2]", supported=True, sources=[1]), [])
